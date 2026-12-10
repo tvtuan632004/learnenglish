@@ -19,7 +19,28 @@ Build one local FastAPI service and one React client. The API verifies SQLite an
 
 ## Constitution Check
 
-Canonical constitution is still an unfilled template because the Master Specification is unavailable. The approved directive and draft principles govern this limited foundation. Ratification remains a separate review gate.
+Reviewed on 2026-12-11 against constitution v1.0.0 (ratified from Master Specification V0.5).
+
+| Principle | Result |
+| --- | --- |
+| I Simple by default | PASS: one FastAPI service, five runtime Python dependencies, about 500 source lines. |
+| II Spec first / scope | PASS: no business rules, knowledge base or IELTS beyond Coming Soon; demo data is labelled. |
+| III Verified evidence | PASS: pytest, migration, lint, type, build and browser smoke are executed. |
+| IV Zero paid API | PASS: no external calls at runtime. |
+| V Data integrity | FIXED: health created an empty SQLite file when the database was missing. It now opens existing databases only (`mode=rw`), and a test covers this. |
+| VI Progression | N/A: no lessons or progress yet. |
+| VII Content separate | PASS: the demo fixture is isolated in `app/demo.py`. |
+| VIII Security | N/A: no accounts yet; CORS is limited to the local frontend origin with GET only. |
+| IX Learner experience | FIXED: Account, CMS and Storage moved from a second sidebar group into Settings (six-item main sidebar), and a visible `:focus-visible` style was added. OPEN: the UI baseline gate (P02). |
+
+## Complexity Tracking
+
+Deferred to the UI baseline feature (not fixed here, to avoid churn before the design gate):
+
+- `frontend/src/styles.css` is a single 14 KB minified line, and Tailwind is installed but almost unused.
+- `App.tsx` has very long JSX lines and keeps every screen in one file.
+
+Restructure both into tokens, Tailwind and per-screen components when Editorial V4 is finalized.
 
 ## Project Structure
 

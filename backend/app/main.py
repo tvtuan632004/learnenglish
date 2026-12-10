@@ -10,7 +10,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.config import BACKEND_DIR, get_settings
-from app.database import create_database_engine
+from app.database import open_existing_database
 from app.demo import DEMO_CONTENT
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
@@ -37,7 +37,8 @@ def health() -> JSONResponse:
     migration = "unknown"
     engine = None
     try:
-        engine = create_database_engine(get_settings().resolved_database_path())
+        # A missing database is reported, never silently recreated empty (constitution V).
+        engine = open_existing_database(get_settings().resolved_database_path())
         with engine.connect() as connection:
             connection.execute(text("SELECT 1"))
             database = "connected"

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import {
-  ArrowRight, BookOpen, Check, ChevronDown, ChevronRight, CircleHelp, Database,
+  ArrowRight, BookOpen, ChevronDown, ChevronRight, CircleHelp, Database,
   Feather, Home, Layers3, Lightbulb, Menu, Moon, RotateCcw, Settings2, Shield,
   Sparkles, Sun, UserRound, X,
 } from 'lucide-react'
@@ -18,12 +18,13 @@ const mainLinks = [
   { to: '/ielts', label: 'IELTS', icon: Sparkles },
   { to: '/my-learning', label: 'My Learning', icon: Feather },
 ]
-const otherLinks = [
-  { to: '/account', label: 'Account', icon: UserRound },
-  { to: '/settings', label: 'Settings', icon: Settings2 },
-  { to: '/content-management', label: 'Content Management', icon: Shield },
-  { to: '/storage-backup', label: 'Storage & Backup', icon: Database },
+// Account and administration live under Settings, outside the six-item main sidebar (Master Spec §4).
+const settingsLinks = [
+  { to: '/account', label: 'Account', detail: 'Profile, password and sign-out.', icon: UserRound },
+  { to: '/content-management', label: 'Content Management', detail: 'Import, review and publish learning content.', icon: Shield },
+  { to: '/storage-backup', label: 'Storage & Backup', detail: 'Database status, storage paths and backups.', icon: Database },
 ]
+const otherLinks = [{ to: '/settings', label: 'Settings' }, ...settingsLinks]
 
 function DemoLabel() { return <span className="demo-label">Demo Content</span> }
 
@@ -57,10 +58,10 @@ function App() {
     {menuOpen && <button className="mobile-scrim" aria-label="Close navigation" onClick={() => setMenuOpen(false)} />}
     <aside className={`sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
       <div className="brand-row"><Link to="/" className="brand"><span className="brand-mark">e<span>.</span></span><span>English<br /><em>workspace</em></span></Link><button className="close-menu" aria-label="Close navigation" onClick={() => setMenuOpen(false)}><X size={20} /></button></div>
-      <div className="sidebar-content"><p className="nav-caption">YOUR SPACE</p><nav aria-label="Main navigation">{mainLinks.map(({ to, label, icon: Icon }) => <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}><Icon size={18} strokeWidth={1.8} /><span>{label}</span></NavLink>)}</nav><div className="nav-divider" /><p className="nav-caption">WORKSPACE</p><nav aria-label="Secondary navigation">{otherLinks.map(({ to, label, icon: Icon }) => <NavLink key={to} to={to} className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}><Icon size={18} strokeWidth={1.8} /><span>{label}</span></NavLink>)}</nav></div>
-      <div className="sidebar-bottom"><div className="sidebar-note"><span className="note-icon"><Feather size={17} /></span><p>A little progress<br />every day.</p></div><button className="theme-switch" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}>{theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}<span>{theme === 'light' ? 'Dark mode' : 'Light mode'}</span></button></div>
+      <div className="sidebar-content"><p className="nav-caption">YOUR SPACE</p><nav aria-label="Main navigation">{mainLinks.map(({ to, label, icon: Icon }) => <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}><Icon size={18} strokeWidth={1.8} /><span>{label}</span></NavLink>)}</nav></div>
+      <div className="sidebar-bottom"><div className="sidebar-note"><span className="note-icon"><Feather size={17} /></span><p>A little progress<br />every day.</p></div><NavLink to="/settings" className={({ isActive }) => `theme-switch ${isActive ? 'active' : ''}`}><Settings2 size={18} /><span>Settings</span></NavLink><button className="theme-switch" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}>{theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}<span>{theme === 'light' ? 'Dark mode' : 'Light mode'}</span></button></div>
     </aside>
-    <main className="main-area"><div className="topbar"><div className="breadcrumb"><span>English Workspace</span><ChevronRight size={14} /><strong>{mainLinks.concat(otherLinks).find(x => x.to === location.pathname)?.label || 'Lesson'}</strong></div><div className="topbar-right"><span className={`service-pill ${state.kind === 'ready' ? 'connected' : ''}`}><span className="status-dot" />{state.kind === 'ready' ? 'Local service ready' : state.kind === 'loading' ? 'Connecting' : 'Service offline'}</span><span className="avatar">EW</span></div></div>
+    <main className="main-area"><div className="topbar"><div className="breadcrumb"><span>English Workspace</span><ChevronRight size={14} /><strong>{[...mainLinks, ...otherLinks].find(x => x.to === location.pathname)?.label || 'Lesson'}</strong></div><div className="topbar-right"><span className={`service-pill ${state.kind === 'ready' ? 'connected' : ''}`}><span className="status-dot" />{state.kind === 'ready' ? 'Local service ready' : state.kind === 'loading' ? 'Connecting' : 'Service offline'}</span><Link to="/account" className="avatar" aria-label="Account">EW</Link></div></div>
       <div className="page-content"><Routes>
         <Route path="/" element={<HomePage state={state} demo={demo} retry={reload} />} />
         <Route path="/grammar" element={<GrammarPage demo={demo} state={state} retry={reload} />} />
@@ -115,7 +116,7 @@ function ContentPage() { return <><SectionHeading eyebrow="WORKSPACE TOOLS" titl
 
 function StoragePage({ state, retry }: { state: LoadState; retry: () => void }) { return <><SectionHeading eyebrow="WORKSPACE TOOLS" title="Storage & Backup." detail="Local data paths can be configured through the backend environment file." /><div className="settings-panel"><div><Database size={20} /><span><strong>Database connection</strong><small>{state.kind === 'ready' ? `${state.health.database} · migration ${state.health.migration}` : 'Status unavailable'}</small></span><span className={`service-pill ${state.kind === 'ready' ? 'connected' : ''}`}>{state.kind === 'ready' ? 'Ready' : 'Not ready'}</span></div></div><EmptyContent state={state} retry={retry} /><div className="quiet-note"><CircleHelp size={18} /><p>Backup and restore workflows need storage locations and retention policy approval.</p></div></> }
 
-function SettingsPage({ theme, setTheme }: { theme: Theme; setTheme: (theme: Theme) => void }) { return <><SectionHeading eyebrow="MAKE IT YOURS" title="Settings." detail="Choose a comfortable reading appearance for this browser." /><div className="settings-panel"><div><Sun size={20} /><span><strong>Appearance</strong><small>Your selection is saved in this browser.</small></span><button className="choice-button" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>{theme === 'light' ? 'Light' : 'Dark'} <ChevronDown size={15} /></button></div><div><Database size={20} /><span><strong>Local storage</strong><small>Database and media paths are configured in the backend environment.</small></span><Check size={18} className="settings-check" /></div></div></> }
+function SettingsPage({ theme, setTheme }: { theme: Theme; setTheme: (theme: Theme) => void }) { return <><SectionHeading eyebrow="MAKE IT YOURS" title="Settings." detail="Choose a comfortable reading appearance for this browser." /><div className="settings-panel"><div><Sun size={20} /><span><strong>Appearance</strong><small>Your selection is saved in this browser.</small></span><button className="choice-button" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>{theme === 'light' ? 'Light' : 'Dark'} <ChevronDown size={15} /></button></div>{settingsLinks.map(({ to, label, detail, icon: Icon }) => <Link to={to} key={to}><Icon size={20} /><span><strong>{label}</strong><small>{detail}</small></span><ChevronRight size={18} /></Link>)}</div></> }
 
 function ComingSoon({ title, description }: { title: string; description: string }) { return <><SectionHeading eyebrow="ENGLISH WORKSPACE" title={title} /><div className="empty-feature"><span><Sparkles size={25} /></span><h2>Coming soon.</h2><p>{description}</p><Link to="/" className="outline-button">Return home <ArrowRight size={16} /></Link></div></> }
 

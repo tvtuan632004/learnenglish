@@ -5,7 +5,7 @@
 - `200`: `{ "status": "ok", "database": "connected", "migration": "current" }`
 - `503`: `{ "status": "degraded", "database": "unavailable|connected", "migration": "unknown|pending" }`
 
-The endpoint tests the configured SQLite connection and compares the applied Alembic revision with the code head.
+The endpoint tests the configured SQLite connection and compares the applied Alembic revision with the code head. It opens an existing database only: a missing file is reported as `unavailable` and is never created.
 
 ## GET /api/demo
 

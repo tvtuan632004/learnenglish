@@ -26,3 +26,7 @@
 - [X] T008 Complete startup and environment instructions in `README.md`, `scripts/`, and `specs/001-foundation/quickstart.md`.
 - [X] T009 Run backend tests, migrations, frontend lint/type/build, API and UI smoke; repair failures.
 - [X] T010 Run Spec Kit Analyze and Converge, anti-bloat audit, and report remaining decisions.
+
+## Phase 6: Constitution compliance (2026-12-11)
+
+- [X] T011 Review Foundation against constitution v1.0.0. Health no longer creates a missing database, the main sidebar has six entries with admin moved under Settings, and a focus-visible style was added. Tests and smoke were updated and passed; the review is recorded in `plan.md`.

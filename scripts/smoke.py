@@ -51,7 +51,7 @@ def browser_check() -> None:
         ("ielts", "Coming soon", None, "1440,900"),
         ("my-learning", "My Learning", None, "1440,900"),
         ("content-management", "Content Management", None, "1440,900"),
-        ("settings", "Appearance", None, "1440,900"),
+        ("settings", "Content Management", "settings.png", "1440,900"),
         ("storage-backup", "Database connection", None, "1440,900"),
         ("account", "Account", None, "1440,900"),
     ]
@@ -70,6 +70,8 @@ def browser_check() -> None:
                 raise RuntimeError(f"Browser check failed for /{route}: {result.stderr[-300:]}")
             if "Local service ready" not in result.stdout:
                 raise RuntimeError(f"Browser did not show live API status for /{route}")
+            if route == "" and "Content Management" in result.stdout:
+                raise RuntimeError("Main sidebar must hold only the six learning destinations")
     print(f"PASS: Edge rendered {len(routes)} route/viewport cases with live API status")
     print(f"Screenshots: {output}")
 
