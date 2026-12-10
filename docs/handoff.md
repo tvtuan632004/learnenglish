@@ -1,38 +1,52 @@
 # Handoff
 
-Updated: 2026-12-11 (Asia/Bangkok). Keep this file short. The active feature's `tasks.md` is the progress record; this file holds only what a new session needs to take over.
+Updated: 2026-12-11 (Asia/Bangkok). Keep this file short. The active feature's `tasks.md` is the progress record. The feature order and Product Owner decisions are in `docs/roadmap.md`.
 
 | Item | State |
 | --- | --- |
-| Current phase | Foundation V0.1 is complete and verified. Phase 00 governance remains open. |
-| Active feature | `specs/001-foundation` (see `.specify/feature.json`) |
-| Last successful checkpoint | Git commit "Foundation V0.1 checkpoint" on `master` (`git -c safe.directory=C:/Setup/EnglishWorkspace log -1`) |
-| Completed tasks | T001–T010 in `specs/001-foundation/tasks.md`, re-verified on 2026-12-11 |
+| Current phase | Governance is complete: Master Spec V0.5 is in `docs/MASTER_SPEC.md` and the constitution v1.0.0 is ratified. Foundation V0.1 is done and compliant. |
+| Foundation baseline | `09aab9c` (kept unchanged as the baseline). Compliance fixes are in `d834bf5`. |
+| Last successful checkpoint | The latest `master` commit: "docs: P0 roadmap, handoff, start/stop" (`git -c safe.directory=C:/Setup/EnglishWorkspace log -1`) |
+| Active feature | `specs/001-foundation` is complete (T001–T011). No new feature has been created yet. |
 | In progress | None |
-| Pending tasks | None inside the approved Foundation V0.1 scope |
+| Next feature | 002 Account & Authentication, waiting for decision D1. 003 Storage & Backup and 004 UI baseline can start alongside it (see the roadmap). |
 
-## Test results (2026-12-11 re-run)
+## Changes this session
 
-- From `backend/`: `uv run --group dev pytest -q --basetemp=.pytest-tmp` passed 2 tests. The only warning is Starlette's notice about the `httpx` test client.
-- `alembic upgrade head` ran, and `alembic current` reports `0001_foundation (head)`.
-- `npm.cmd run lint`, `typecheck` and `build` in `frontend/` all passed.
-- `backend/.venv/Scripts/python.exe scripts/smoke.py --browser` passed the API, CORS, demo-content and Vite checks. Edge rendered 13 route/viewport cases and showed the offline-backend Retry state. The screenshots in `docs/screenshots/` were refreshed and visually reviewed at desktop and narrow widths.
+- `docs/MASTER_SPEC.md` was added. The constitution was ratified, and `docs/CONSTITUTION_DRAFT.md` was removed because the ratified constitution replaces it.
+- Foundation review fixes:
+  - Health no longer creates a missing database.
+  - The main sidebar has six entries, with Account, CMS and Storage reached from Settings.
+  - A visible focus style was added.
+  - The review is recorded in `specs/001-foundation/plan.md`.
+- `docs/roadmap.md` holds the P0 dependency analysis, the 002–011 backlog and decisions D1–D9. `docs/PHASE_00.md` was trimmed to environment evidence only.
+- Smoke screenshots moved to the git-ignored `backend/runtime/screenshots/`, because committing them on every run would bloat the history. `scripts/stop.ps1` was added.
+
+## Test results (2026-12-11, final state)
+
+- Backend pytest: 2 passed. One test covers the missing-database, pending and current health states.
+- Frontend: lint, typecheck and build passed.
+- Smoke with `--browser`: passed. It covered the API, CORS, demo data, 13 route and viewport cases, the six-item sidebar check and the offline Retry state.
+- `scripts/start.ps1` was tested: `/api/health` returned `ok` and `/` returned 200. `scripts/stop.ps1` stopped both listeners and freed the ports.
 
 ## Known issues
 
-- Plain `git` fails the ownership check because `.git` is owned by `CodexSandboxOffline`. Use `git -c safe.directory=C:/Setup/EnglishWorkspace ...`. No global configuration change was made.
-- Run pytest from `backend/` with `--basetemp=.pytest-tmp`, because the system temp folder may be inaccessible from the sandbox.
-- `npm.ps1` is blocked by the PowerShell execution policy, so use `npm.cmd`.
+- Git: use `git -c safe.directory=C:/Setup/EnglishWorkspace` with every command. No global identity is configured, so commits pass `-c user.name=... -c user.email=...`.
+- Run pytest from `backend/` with `--basetemp=.pytest-tmp`, and use `npm.cmd` instead of `npm`.
+- `start.ps1` runs the migration on every start, so a wrong database path would get a new empty database. This is fixed in feature 003.
+- Complexity debt for feature 004:
+  - `styles.css` is one 14 KB line, and Tailwind is barely used.
+  - `App.tsx` holds every screen.
 
 ## Blockers
 
-- `ENGLISH_WORKSPACE_MASTER_SPEC_V0.5.md` is still missing from `C:\Setup`. No work beyond Foundation V0.1 can be specified until it is present.
-- `.specify/memory/constitution.md` is still the unfilled template. Ratifying it requires the Master Specification.
+None for the next step itself. Features 005–011 need the source materials and the content schema (Knowledge Base) plus decisions D3–D7. Do not start the Knowledge Base or IELTS.
 
 ## Next action
 
-Place the Master Specification in the repository root. Then read it, reconcile `docs/CONSTITUTION_DRAFT.md` with it, and ratify the constitution through `$speckit-constitution`. After that, split the P0 scope into features in the order given in `docs/PHASE_00.md`. Do not start the Knowledge Base or IELTS before then.
+1. Get Product Owner answers on D1 (auth) and D2 (storage paths and backup), or approval of the proposed defaults in `docs/roadmap.md`.
+2. Then run `$speckit-specify` for 002 Account & Authentication and continue through the Spec Kit gates.
 
 ## Decisions requiring Product Owner approval
 
-See "Source and requirement gaps" in `docs/PHASE_00.md`. They cover the Master Specification, learning materials, vocabulary-cycle rules, authentication, the content schema and import format, the UI baseline approval, and the storage locations.
+D1–D9 in `docs/roadmap.md`. D1 and D2 are needed first. D3 (the source materials) unlocks the Knowledge Base work.

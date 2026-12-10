@@ -38,7 +38,7 @@ def browser_check() -> None:
     edge = Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
     if not edge.exists():
         raise RuntimeError("Edge is not available for the browser check")
-    output = ROOT / "docs" / "screenshots"
+    output = ROOT / "backend" / "runtime" / "screenshots"  # git-ignored: avoids history bloat
     output.mkdir(parents=True, exist_ok=True)
     routes = [
         ("", "A quieter place", "home.png", "1440,900"),

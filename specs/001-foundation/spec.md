@@ -2,7 +2,7 @@
 
 **Feature Branch**: `master` (current unborn branch)  
 **Created**: 2026-12-11  
-**Status**: Approved limited scope from Product Owner directive; Master Specification review pending  
+**Status**: Complete and verified; reviewed against constitution v1.0.0 and Master Specification V0.5 on 2026-12-11  
 **Input**: Development directive supplied on 2026-12-11.
 
 ## User Scenarios & Testing
@@ -54,7 +54,7 @@ A developer can reproduce dependencies, migrate a local SQLite database, run tes
 ### Functional Requirements
 
 - **FR-001**: The app MUST run locally on Windows using React, TypeScript, Vite, Tailwind CSS, Python, FastAPI, SQLAlchemy, SQLite, Alembic and uv.
-- **FR-002**: The frontend MUST provide the six main navigation destinations and Account, Settings, Content Management, and Storage & Backup destinations.
+- **FR-002**: The frontend MUST provide the six main navigation destinations. Account, Content Management and Storage & Backup MUST be reached from Settings, not from the main sidebar (Master Spec §4).
 - **FR-003**: The frontend MUST provide representative Home, Grammar Library and Lesson, Vocabulary Weekly Cycle and Word Detail, Tips & Tricks, My Learning, CMS, and Settings screens; IELTS MUST say Coming Soon.
 - **FR-004**: The frontend MUST fetch real backend health and a small, separately identified demo fixture, with loading, empty and error states.
 - **FR-005**: The backend MUST verify SQLite connectivity and applied Alembic revision in its health response.
@@ -78,6 +78,6 @@ A developer can reproduce dependencies, migrate a local SQLite database, run tes
 
 ## Assumptions
 
-- The Product Owner's 2026-12-11 directive overrides the earlier hold for independent foundation work while the Master Specification is unavailable.
+- The Product Owner's 2026-12-11 directive authorized this foundation before the Master Specification was available. It was later reviewed against V0.5 and the constitution, as recorded in `plan.md`.
 - This is a single-machine local foundation. Authentication, assessments, final content schema, import workflows, passing thresholds and retry rules await policy decisions.
 - Configurable runtime paths default under the repository; the Product Owner can later select verified SSD and HDD locations.
