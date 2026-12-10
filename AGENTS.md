@@ -1,10 +1,10 @@
 # Agent guidance
 
-- Read the complete `ENGLISH_WORKSPACE_MASTER_SPEC_V0.5.md` before designing or implementing product features. The file was not visible at the latest Phase 00 check; do not infer its contents from the project brief.
+- Read the complete Master Specification, `docs/MASTER_SPEC.md` (V0.5), before designing or implementing product features. It is the single source for product scope and business rules.
 - Follow the approved product scope, technology stack and storage strategy in the Master Specification. Ask the Product Owner about business-rule, assessment, unlock, storage or scope changes.
 - For significant features, use Spec Kit's constitution, specify, clarify, plan, checklist, tasks, analyze, implement and converge gates. Codex invokes generated skills with `$speckit-...` in chat; they are not shell commands.
-- Treat `.specify/memory/constitution.md` as the canonical principles once ratified. Until then, use `docs/CONSTITUTION_DRAFT.md` only as an input to review.
-- Read `docs/PHASE_00.md` for verified environment status and unresolved decisions. Update it with evidence rather than guessing.
+- `.specify/memory/constitution.md` (ratified v1.0.0) holds the canonical principles.
+- `docs/PHASE_00.md` records the verified environment. `docs/roadmap.md` holds the P0 feature order and the open Product Owner decisions. Update both with evidence rather than guessing.
 
 ## Checkpoint and resume protocol
 
@@ -21,7 +21,7 @@ Git needs a per-command ownership override: `git -c safe.directory=C:/Setup/Engl
 
 **Resume procedure.** Follow it at every session start or after an interruption, and whenever the request is "Continue", "Resume" or "Tiếp tục".
 
-1. Read `AGENTS.md`, the constitution, the Master Specification (if present) and `docs/handoff.md`.
+1. Read `AGENTS.md`, the constitution, `docs/MASTER_SPEC.md` and `docs/handoff.md`.
 2. Identify the active Spec Kit feature, then read its `spec.md`, `plan.md` and `tasks.md`.
 3. Check Git status, the diff and the latest commit.
 4. Compare the documents with the actual code. Do not assume a previous report is accurate: verify completed tasks and inspect unfinished changes.
