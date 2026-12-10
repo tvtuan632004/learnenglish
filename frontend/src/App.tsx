@@ -1,0 +1,122 @@
+import { useEffect, useState } from 'react'
+import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import {
+  ArrowRight, BookOpen, Check, ChevronDown, ChevronRight, CircleHelp, Database,
+  Feather, Home, Layers3, Lightbulb, Menu, Moon, RotateCcw, Settings2, Shield,
+  Sparkles, Sun, UserRound, X,
+} from 'lucide-react'
+import { loadFoundation, type DemoContent, type Health } from './api'
+
+type LoadState = { kind: 'loading' } | { kind: 'error' } | { kind: 'ready'; health: Health; demo: DemoContent }
+type Theme = 'light' | 'dark'
+
+const mainLinks = [
+  { to: '/', label: 'Home', icon: Home },
+  { to: '/grammar', label: 'Grammar', icon: BookOpen },
+  { to: '/vocabulary', label: 'Vocabulary', icon: Layers3 },
+  { to: '/tips', label: 'Tips & Tricks', icon: Lightbulb },
+  { to: '/ielts', label: 'IELTS', icon: Sparkles },
+  { to: '/my-learning', label: 'My Learning', icon: Feather },
+]
+const otherLinks = [
+  { to: '/account', label: 'Account', icon: UserRound },
+  { to: '/settings', label: 'Settings', icon: Settings2 },
+  { to: '/content-management', label: 'Content Management', icon: Shield },
+  { to: '/storage-backup', label: 'Storage & Backup', icon: Database },
+]
+
+function DemoLabel() { return <span className="demo-label">Demo Content</span> }
+
+function SectionHeading({ eyebrow, title, detail }: { eyebrow: string; title: string; detail?: string }) {
+  return <div className="section-heading"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1>{detail && <p className="intro">{detail}</p>}</div>
+}
+
+function EmptyContent({ retry, state }: { retry: () => void; state: LoadState }) {
+  if (state.kind === 'loading') return <div className="message-panel" role="status"><span className="loading-dot" />Connecting to your local workspace…</div>
+  if (state.kind === 'error') return <div className="message-panel" role="alert"><div><strong>Could not reach the local service.</strong><p>Start the backend, run its migration, then try again.</p></div><button className="text-button" onClick={retry}><RotateCcw size={16} /> Retry</button></div>
+  return null
+}
+
+function App() {
+  const [state, setState] = useState<LoadState>({ kind: 'loading' })
+  const [theme, setTheme] = useState<Theme>(() => localStorage.getItem('ew-theme') === 'dark' ? 'dark' : 'light')
+  const [menuOpen, setMenuOpen] = useState(false)
+  const location = useLocation()
+
+  const reload = () => {
+    setState({ kind: 'loading' })
+    loadFoundation().then(data => setState({ kind: 'ready', ...data })).catch(() => setState({ kind: 'error' }))
+  }
+  useEffect(() => { reload() }, [])
+  useEffect(() => { document.documentElement.classList.toggle('dark', theme === 'dark'); localStorage.setItem('ew-theme', theme) }, [theme])
+  useEffect(() => { setMenuOpen(false) }, [location.pathname])
+
+  const demo = state.kind === 'ready' ? state.demo : null
+  return <div className="app-shell antialiased">
+    <button className="mobile-menu" aria-label="Open navigation" onClick={() => setMenuOpen(true)}><Menu size={22} /></button>
+    {menuOpen && <button className="mobile-scrim" aria-label="Close navigation" onClick={() => setMenuOpen(false)} />}
+    <aside className={`sidebar ${menuOpen ? 'sidebar-open' : ''}`}>
+      <div className="brand-row"><Link to="/" className="brand"><span className="brand-mark">e<span>.</span></span><span>English<br /><em>workspace</em></span></Link><button className="close-menu" aria-label="Close navigation" onClick={() => setMenuOpen(false)}><X size={20} /></button></div>
+      <div className="sidebar-content"><p className="nav-caption">YOUR SPACE</p><nav aria-label="Main navigation">{mainLinks.map(({ to, label, icon: Icon }) => <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}><Icon size={18} strokeWidth={1.8} /><span>{label}</span></NavLink>)}</nav><div className="nav-divider" /><p className="nav-caption">WORKSPACE</p><nav aria-label="Secondary navigation">{otherLinks.map(({ to, label, icon: Icon }) => <NavLink key={to} to={to} className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}><Icon size={18} strokeWidth={1.8} /><span>{label}</span></NavLink>)}</nav></div>
+      <div className="sidebar-bottom"><div className="sidebar-note"><span className="note-icon"><Feather size={17} /></span><p>A little progress<br />every day.</p></div><button className="theme-switch" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}>{theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}<span>{theme === 'light' ? 'Dark mode' : 'Light mode'}</span></button></div>
+    </aside>
+    <main className="main-area"><div className="topbar"><div className="breadcrumb"><span>English Workspace</span><ChevronRight size={14} /><strong>{mainLinks.concat(otherLinks).find(x => x.to === location.pathname)?.label || 'Lesson'}</strong></div><div className="topbar-right"><span className={`service-pill ${state.kind === 'ready' ? 'connected' : ''}`}><span className="status-dot" />{state.kind === 'ready' ? 'Local service ready' : state.kind === 'loading' ? 'Connecting' : 'Service offline'}</span><span className="avatar">EW</span></div></div>
+      <div className="page-content"><Routes>
+        <Route path="/" element={<HomePage state={state} demo={demo} retry={reload} />} />
+        <Route path="/grammar" element={<GrammarPage demo={demo} state={state} retry={reload} />} />
+        <Route path="/grammar/lesson" element={<GrammarLesson demo={demo} state={state} retry={reload} />} />
+        <Route path="/vocabulary" element={<VocabularyPage demo={demo} state={state} retry={reload} />} />
+        <Route path="/vocabulary/word" element={<WordPage demo={demo} state={state} retry={reload} />} />
+        <Route path="/tips" element={<TipsPage demo={demo} state={state} retry={reload} />} />
+        <Route path="/ielts" element={<ComingSoon title="IELTS" description="A focused IELTS space is planned for a later release." />} />
+        <Route path="/my-learning" element={<MyLearning />} />
+        <Route path="/account" element={<ComingSoon title="Account" description="Account access will be added after the sign-in policy is approved." />} />
+        <Route path="/settings" element={<SettingsPage theme={theme} setTheme={setTheme} />} />
+        <Route path="/content-management" element={<ContentPage />} />
+        <Route path="/storage-backup" element={<StoragePage state={state} retry={reload} />} />
+        <Route path="*" element={<ComingSoon title="Page not found" description="This page is not part of your workspace." />} />
+      </Routes></div>
+    </main>
+  </div>
+}
+
+function HomePage({ state, demo, retry }: { state: LoadState; demo: DemoContent | null; retry: () => void }) {
+  return <><div className="home-hero"><div><p className="eyebrow">A SPACE TO THINK & GROW</p><h1>A quieter place<br />to <i>learn English.</i></h1><p>Build your understanding, one thoughtful lesson at a time.</p><Link to="/grammar" className="primary-button">Explore grammar <ArrowRight size={17} /></Link></div><div className="hero-art" aria-hidden="true"><div className="art-circle"><span>Words become<br /><i>windows.</i></span></div><span className="art-flower">✳</span><span className="art-line" /></div></div>
+    <div className="home-grid"><section className="home-main"><div className="row-heading"><div><p className="eyebrow">PICK UP WHERE YOU ARE</p><h2>Your learning desk</h2></div><DemoLabel /></div><EmptyContent state={state} retry={retry} />{demo && <div className="lesson-list"><Link to="/grammar/lesson" className="lesson-row"><span className="lesson-icon"><BookOpen size={21} /></span><span><small>GRAMMAR · {demo.grammar[0]?.minutes} MIN READ</small><strong>{demo.grammar[0]?.title}</strong><em>A gentle place to begin</em></span><ArrowRight size={18} /></Link><Link to="/vocabulary" className="lesson-row"><span className="lesson-icon sage"><Layers3 size={21} /></span><span><small>VOCABULARY · WEEKLY CYCLE</small><strong>Words for the week</strong><em>{demo.vocabulary.length} illustrative words to explore</em></span><ArrowRight size={18} /></Link></div>}</section><aside className="home-aside"><div className="quote-block"><span>“</span><p>Language is a habit of noticing.</p><small>A NOTE FOR TODAY</small></div><div className="aside-rule" /><p className="eyebrow">YOUR PACE</p><p className="aside-copy">There is no rush here. Explore what interests you, and come back when you’re ready.</p><Link to="/my-learning" className="inline-link">Visit My Learning <ArrowRight size={15} /></Link></aside></div>
+    <div className="explore-strip"><div><p className="eyebrow">A LITTLE INSPIRATION</p><h2>Make room for a new idea.</h2></div><Link to="/tips" className="outline-button">Browse Tips & Tricks <ArrowRight size={16} /></Link></div>
+  </>
+}
+
+function GrammarPage({ demo, state, retry }: { demo: DemoContent | null; state: LoadState; retry: () => void }) {
+  return <><SectionHeading eyebrow="THE LIBRARY" title="Grammar, made clearer." detail="Explore one idea at a time. These sample lessons show the shape of the future library." /><div className="content-heading"><span>Explore lessons</span><DemoLabel /></div><EmptyContent state={state} retry={retry} />{demo && <div className="library-list">{demo.grammar.map((item, index) => <Link to="/grammar/lesson" className="library-row" key={item.title}><span className="list-number">0{index + 1}</span><span><small>{item.category.toUpperCase()}</small><strong>{item.title}</strong></span><span className="read-time">{item.minutes} min read</span><ArrowRight size={18} /></Link>)}</div>}<div className="quiet-note"><CircleHelp size={18} /><p>Full lessons and practice activities will arrive with the approved knowledge base.</p></div></>
+}
+
+function GrammarLesson({ demo, state, retry }: { demo: DemoContent | null; state: LoadState; retry: () => void }) {
+  const title = demo?.grammar[0]?.title || 'Sample lesson'
+  return <><Link to="/grammar" className="back-link">← Back to Grammar</Link><div className="article-layout"><article className="article"><div className="article-meta"><DemoLabel /><span>GRAMMAR · SAMPLE LESSON</span></div><h1>{title}</h1><p className="article-lead">A first look at how simple patterns help us talk about everyday life.</p><div className="article-rule" /><EmptyContent state={state} retry={retry} />{demo && <><h2>Start with a clear thought.</h2><p>We use the present simple to describe habits and things that are generally true. This short sample shows the reading layout; it is not a complete grammar lesson.</p><div className="example-block"><small>EXAMPLE · DEMO CONTENT</small><p>“I read a little every morning.”</p></div><h2>Try noticing the pattern.</h2><p>Look for a simple subject and a verb. Later lessons will include reviewed explanations and meaningful practice.</p></>}</article><aside className="article-side"><p className="eyebrow">IN THIS LESSON</p><a href="#top">A clear thought</a><a href="#top">The pattern</a><div className="aside-rule" /><p>Illustrative layout only. Assessment rules are not yet defined.</p></aside></div></>
+}
+
+function VocabularyPage({ demo, state, retry }: { demo: DemoContent | null; state: LoadState; retry: () => void }) {
+  return <><SectionHeading eyebrow="WORDS, WITH CONTEXT" title="This week’s words." detail="A small sample of the weekly cycle. Real schedules and review rules await approval." /><div className="week-banner"><div><small>WEEKLY CYCLE · PREVIEW</small><h2>Notice. Understand. Use.</h2><p>Meet each word, then bring it into your own sentence.</p></div><span>01 <i>/</i> 04</span></div><div className="content-heading"><span>Words to explore</span><DemoLabel /></div><EmptyContent state={state} retry={retry} />{demo && <div className="word-grid">{demo.vocabulary.map((item, index) => <Link to="/vocabulary/word" className="word-card" key={item.word}><small>0{index + 1} / {item.partOfSpeech}</small><strong>{item.word}</strong><p>{item.meaning}</p><span>Explore word <ArrowRight size={15} /></span></Link>)}</div>}</>
+}
+
+function WordPage({ demo, state, retry }: { demo: DemoContent | null; state: LoadState; retry: () => void }) {
+  const word = demo?.vocabulary[0]
+  return <><Link to="/vocabulary" className="back-link">← Back to Vocabulary</Link><div className="word-detail"><div><DemoLabel /><p className="eyebrow">WORD DETAIL · SAMPLE</p><h1>{word?.word || 'Word detail'}</h1><p className="pronunciation">{word?.partOfSpeech || 'Vocabulary preview'}</p><EmptyContent state={state} retry={retry} />{word && <div className="definition"><small>MEANING</small><p>{word.meaning}.</p></div>}</div><aside><span className="detail-symbol">“</span><p>Every new word is another way to see the world.</p></aside></div><div className="quiet-note"><CircleHelp size={18} /><p>Examples, audio and review actions will follow the approved content and learning policies.</p></div></>
+}
+
+function TipsPage({ demo, state, retry }: { demo: DemoContent | null; state: LoadState; retry: () => void }) {
+  return <><SectionHeading eyebrow="SMALL IDEAS, LASTING HABITS" title="Tips & Tricks." detail="A place for practical ways to make learning feel more natural." /><EmptyContent state={state} retry={retry} />{demo && <div className="tip-feature"><div><DemoLabel /><p className="eyebrow">FEATURED IDEA</p><h2>{demo.tip.title}</h2><p>{demo.tip.text}</p></div><span aria-hidden="true">✳</span></div>}<div className="quiet-note"><Lightbulb size={18} /><p>More reviewed guidance will be added with the knowledge package.</p></div></>
+}
+
+function MyLearning() { return <><SectionHeading eyebrow="YOUR JOURNEY" title="My Learning." detail="Your personal learning history will live here once accounts and progress rules are approved." /><div className="empty-feature"><span><Feather size={25} /></span><h2>A space for your progress.</h2><p>There are no saved lessons or learning records in Foundation V0.1.</p><Link to="/grammar" className="outline-button">Explore the demo library <ArrowRight size={16} /></Link></div></> }
+
+function ContentPage() { return <><SectionHeading eyebrow="WORKSPACE TOOLS" title="Content Management." detail="A future home for reviewed learning materials." /><div className="empty-feature"><span><BookOpen size={25} /></span><h2>Ready for the knowledge base.</h2><p>Import and editing tools will be shaped around the approved content schema. No official material has been added yet.</p><DemoLabel /></div></> }
+
+function StoragePage({ state, retry }: { state: LoadState; retry: () => void }) { return <><SectionHeading eyebrow="WORKSPACE TOOLS" title="Storage & Backup." detail="Local data paths can be configured through the backend environment file." /><div className="settings-panel"><div><Database size={20} /><span><strong>Database connection</strong><small>{state.kind === 'ready' ? `${state.health.database} · migration ${state.health.migration}` : 'Status unavailable'}</small></span><span className={`service-pill ${state.kind === 'ready' ? 'connected' : ''}`}>{state.kind === 'ready' ? 'Ready' : 'Not ready'}</span></div></div><EmptyContent state={state} retry={retry} /><div className="quiet-note"><CircleHelp size={18} /><p>Backup and restore workflows need storage locations and retention policy approval.</p></div></> }
+
+function SettingsPage({ theme, setTheme }: { theme: Theme; setTheme: (theme: Theme) => void }) { return <><SectionHeading eyebrow="MAKE IT YOURS" title="Settings." detail="Choose a comfortable reading appearance for this browser." /><div className="settings-panel"><div><Sun size={20} /><span><strong>Appearance</strong><small>Your selection is saved in this browser.</small></span><button className="choice-button" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>{theme === 'light' ? 'Light' : 'Dark'} <ChevronDown size={15} /></button></div><div><Database size={20} /><span><strong>Local storage</strong><small>Database and media paths are configured in the backend environment.</small></span><Check size={18} className="settings-check" /></div></div></> }
+
+function ComingSoon({ title, description }: { title: string; description: string }) { return <><SectionHeading eyebrow="ENGLISH WORKSPACE" title={title} /><div className="empty-feature"><span><Sparkles size={25} /></span><h2>Coming soon.</h2><p>{description}</p><Link to="/" className="outline-button">Return home <ArrowRight size={16} /></Link></div></> }
+
+export default App
