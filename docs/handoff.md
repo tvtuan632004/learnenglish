@@ -4,11 +4,11 @@ Updated: 2026-12-11 (Asia/Bangkok). The active feature's `tasks.md` is the progr
 
 ## Active checkpoint
 
-- Features 002 and 003 are complete. Feature 003 implements configurable storage, consistent SQLite backups, daily catch-up, 14-copy automatic retention, safety-first migration/restore and protected Admin API/UI. `specs/003-storage-backup/tasks.md` is checked through T009.
+- Features 002 and 003 are complete. Feature 004 Editorial UI Baseline is active. Its spec, screen inventory, plan, requirements checklist and tasks T001–T002 are complete; T003 module split is next. Product Owner UI review remains the stop gate.
 - Baseline: Foundation V0.1 and constitution v1.0.0 are complete on `master`. Product Owner approved D1/D2 and ordered 002 → 003 → 004, stopping after 004 for UI review.
 - Auth: local first-Admin/reset CLI, Argon2id, seven-day revocable cookie sessions, CSRF, login throttling, backend Admin/Learner authorization, login/account/logout UI. No public registration.
 - Verification on 2026-12-11: backend pytest 10 passed; migration, restore, retention and permissions covered; frontend lint, typecheck and build passed; HTTP and interactive Edge smoke passed login, reload, 12 routes, Admin provisioning, manual backup, Learner view and logout. Analyze/Converge found no code-scope gaps; `git diff --check` passed. Screenshots are ignored under `backend/runtime/screenshots/`.
-- Next product feature: 004 Editorial UI baseline; stop after 004 for Product Owner review. Actual SSD/HDD deployment paths in `backend/.env` still need confirmation for that machine; development tests use temporary paths.
+- Actual SSD/HDD deployment paths in `backend/.env` still need confirmation for that machine; development tests use temporary paths.
 - Knowledge Engineering Batch 00/01 is independently in progress: `content/knowledge-audit.md` inventories checked sources and candidate taxonomy, and `content/foundation-sample.md` contains four original draft lessons, nine shared examples, four vocabulary senses, one tip and eight questions. A read-only Python structural check passed on 2026-12-11 (IDs, references, table widths and prerequisite cycles). Human content review, D3/D4, the V0.6 Draft and Product Owner raw materials remain open; nothing is published or imported into the app.
 
 ## Operational notes
