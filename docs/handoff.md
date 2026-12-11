@@ -2,6 +2,10 @@
 
 Updated: 2026-12-11 (Asia/Bangkok). Keep this file short. The active feature's `tasks.md` is the progress record. The feature order and Product Owner decisions are in `docs/roadmap.md`.
 
+## Active checkpoint: Feature 002
+
+The Product Owner approved D1 and D2 and ordered 002 → 003 → 004, stopping for UI review after 004. `specs/002-account-auth` is active. T001 is complete: spec, plan, data model, API contract and checklist record the approved D1. Baseline backend tests (2) and frontend lint/typecheck passed before changes. Next: write auth tests (T002), then implement backend. Do not start 005–011.
+
 | Item | State |
 | --- | --- |
 | Current phase | Governance is complete: Master Spec V0.5 is in `docs/MASTER_SPEC.md` and the constitution v1.0.0 is ratified. Foundation V0.1 is done and compliant. |
