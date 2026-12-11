@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -23,6 +24,7 @@ class ContentItem:
     id: str
     kind: str
     payload: dict
+    status: str = "demo"
 
     @property
     def content_hash(self) -> str:
@@ -40,12 +42,15 @@ class ContentLink:
 
 @dataclass(frozen=True)
 class DemoPackage:
+    """A validated set of content items, links and retired-ID aliases ready for import."""
+
     items: dict[str, ContentItem]
     links: tuple[ContentLink, ...]
     source_hash: str
+    aliases: tuple[tuple[str, str], ...] = ()
 
     def counts(self) -> dict[str, int]:
-        return {kind: sum(item.kind == kind for item in self.items.values()) for kind in EXPECTED}
+        return dict(sorted(Counter(item.kind for item in self.items.values()).items()))
 
 
 def _inline(value: str) -> str:

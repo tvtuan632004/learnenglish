@@ -1,0 +1,16 @@
+{
+  "status": "proposal_needs_review",
+  "note_vi": "Thứ tự nhóm do agent đề xuất theo quan hệ phụ thuộc kiến thức (từ loại → nền tảng → thì → cấu trúc), chưa phải lộ trình hay mức CEFR chính thức. Product Owner có thể sửa file này rồi import lại.",
+  "categories": [
+    {"code": "word_classes", "area": "grammar", "title_en": "Parts of speech", "title_vi": "Từ loại"},
+    {"code": "foundations", "area": "grammar", "title_en": "Foundations", "title_vi": "Nền tảng câu và động từ"},
+    {"code": "tenses", "area": "grammar", "title_en": "Tenses", "title_vi": "Các thì"},
+    {"code": "comparison", "area": "grammar", "title_en": "Tense contrasts", "title_vi": "Phân biệt các thì"},
+    {"code": "other_structures", "area": "grammar", "title_en": "Other structures", "title_vi": "Cấu trúc khác"},
+    {"code": "sentence_structures", "area": "grammar", "title_en": "Sentence structures", "title_vi": "Cấu trúc câu"},
+    {"code": "relative_clauses", "area": "grammar", "title_en": "Relative clauses", "title_vi": "Mệnh đề quan hệ"},
+    {"code": "learning_methods", "area": "tips", "title_en": "Learning methods", "title_vi": "Phương pháp học"},
+    {"code": "memory_methods", "area": "tips", "title_en": "Memory methods", "title_vi": "Phương pháp ghi nhớ"},
+    {"code": "exercise_types", "area": "tips", "title_en": "Exercise types", "title_vi": "Các dạng bài tập (tham khảo)"}
+  ]
+}

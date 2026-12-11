@@ -1,0 +1,3631 @@
+{
+  "metadata": {
+    "version": "0.2",
+    "date": "2026-12-11",
+    "scope": "Tổng hợp hai câu trả lời trước; nội dung tự diễn đạt, không phải bản sao hai website.",
+    "source_exercise_inventory": {
+      "SRC-002": {
+        "reported_total": 38,
+        "reported_groups": [
+          8,
+          8,
+          12,
+          10
+        ],
+        "status": "reported in prior answer; not independently recounted or copied"
+      }
+    },
+    "limitations": [
+      "Không sao chép nguyên văn bài viết, hình, video, bài tập và đáp án gốc.",
+      "Các mục extension là đề xuất mở rộng; synthesis là kiến thức tổng hợp, không khẳng định từng mục được nguồn trình bày đầy đủ.",
+      "Chưa kiểm chứng độc lập toàn bộ bằng giáo trình tham chiếu.",
+      "Chưa thu thập các bài liên kết.",
+      "S = subject; V1 = base verb; V2 = past form; V3 = past participle."
+    ]
+  },
+  "sources": [
+    {
+      "id": "SRC-001",
+      "name": "IELTS Fighter",
+      "url": "https://ielts-fighter.com/tin-tuc/cac-thi-trong-tieng-anh-co-ban_mt1560426092.html",
+      "scope": "12 thì thông dụng và be going to"
+    },
+    {
+      "id": "SRC-002",
+      "name": "ZIM Academy",
+      "url": "https://zim.vn/tong-hop-ngu-phap-tieng-anh-co-ban",
+      "scope": "Ngữ pháp tổng quan",
+      "author": "Đào Minh Châu"
+    }
+  ],
+  "knowledge": [
+    {
+      "id": "T01",
+      "category": "tenses",
+      "title_en": "Present Simple",
+      "title_vi": "Hiện tại đơn",
+      "content_vi": "Thói quen; sự thật; trạng thái; lịch trình cố định. Dấu hiệu gợi ý: always, usually, every day. Không chọn thì chỉ dựa vào dấu hiệu.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "T02",
+      "category": "tenses",
+      "title_en": "Present Continuous",
+      "title_vi": "Hiện tại tiếp diễn",
+      "content_vi": "Hoạt động đang diễn ra; thay đổi; sắp xếp tương lai. Dấu hiệu gợi ý: now, at the moment. Không chọn thì chỉ dựa vào dấu hiệu.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "T03",
+      "category": "tenses",
+      "title_en": "Present Perfect",
+      "title_vi": "Hiện tại hoàn thành",
+      "content_vi": "Trải nghiệm; kết quả hiện tại; trạng thái kéo dài. Dấu hiệu gợi ý: since, for, yet, already, ever. Không chọn thì chỉ dựa vào dấu hiệu.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "T04",
+      "category": "tenses",
+      "title_en": "Present Perfect Continuous",
+      "title_vi": "Hiện tại hoàn thành tiếp diễn",
+      "content_vi": "Nhấn mạnh quá trình kéo dài đến hiện tại. Dấu hiệu gợi ý: for, since, lately, how long. Không chọn thì chỉ dựa vào dấu hiệu.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "T05",
+      "category": "tenses",
+      "title_en": "Past Simple",
+      "title_vi": "Quá khứ đơn",
+      "content_vi": "Sự việc đã kết thúc trong quá khứ. Dấu hiệu gợi ý: yesterday, ago, last week. Không chọn thì chỉ dựa vào dấu hiệu.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "T06",
+      "category": "tenses",
+      "title_en": "Past Continuous",
+      "title_vi": "Quá khứ tiếp diễn",
+      "content_vi": "Hoạt động đang diễn ra tại mốc quá khứ; bối cảnh. Dấu hiệu gợi ý: while, when, at this time yesterday. Không chọn thì chỉ dựa vào dấu hiệu.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "T07",
+      "category": "tenses",
+      "title_en": "Past Perfect",
+      "title_vi": "Quá khứ hoàn thành",
+      "content_vi": "Sự việc trước một mốc quá khứ. Dấu hiệu gợi ý: before, by the time, already. Không chọn thì chỉ dựa vào dấu hiệu.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "T08",
+      "category": "tenses",
+      "title_en": "Past Perfect Continuous",
+      "title_vi": "Quá khứ hoàn thành tiếp diễn",
+      "content_vi": "Quá trình kéo dài trước một mốc quá khứ. Dấu hiệu gợi ý: for, since, until then. Không chọn thì chỉ dựa vào dấu hiệu.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "T09",
+      "category": "tenses",
+      "title_en": "Future Simple",
+      "title_vi": "Tương lai đơn",
+      "content_vi": "Lời hứa; quyết định tức thời; dự đoán. Dấu hiệu gợi ý: tomorrow, probably, next week. Không chọn thì chỉ dựa vào dấu hiệu.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "T10",
+      "category": "tenses",
+      "title_en": "Future Continuous",
+      "title_vi": "Tương lai tiếp diễn",
+      "content_vi": "Hoạt động đang diễn ra tại mốc tương lai. Dấu hiệu gợi ý: this time tomorrow. Không chọn thì chỉ dựa vào dấu hiệu.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "T11",
+      "category": "tenses",
+      "title_en": "Future Perfect",
+      "title_vi": "Tương lai hoàn thành",
+      "content_vi": "Kết quả hoàn thành trước hoặc tại mốc tương lai. Dấu hiệu gợi ý: by, by the end of. Không chọn thì chỉ dựa vào dấu hiệu.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "T12",
+      "category": "tenses",
+      "title_en": "Future Perfect Continuous",
+      "title_vi": "Tương lai hoàn thành tiếp diễn",
+      "content_vi": "Thời lượng quá trình tính đến mốc tương lai. Dấu hiệu gợi ý: for, by the time. Không chọn thì chỉ dựa vào dấu hiệu.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "T13",
+      "category": "tenses",
+      "title_en": "Near Future / Be going to",
+      "title_vi": "Tương lai gần",
+      "content_vi": "Dự định đã có; dự đoán dựa trên căn cứ. Dấu hiệu gợi ý: tomorrow, next month. Không chọn thì chỉ dựa vào dấu hiệu.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "W01",
+      "category": "word_classes",
+      "title_en": "Noun",
+      "title_vi": "Danh từ",
+      "content_vi": "Chung, riêng, đếm được, không đếm được, số ít, số nhiều.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "W02",
+      "category": "word_classes",
+      "title_en": "Pronoun",
+      "title_vi": "Đại từ",
+      "content_vi": "Nhân xưng, sở hữu, phản thân, chỉ định, nghi vấn, quan hệ.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "W03",
+      "category": "word_classes",
+      "title_en": "Adjective",
+      "title_vi": "Tính từ",
+      "content_vi": "Bổ nghĩa danh từ hoặc làm bổ ngữ; thứ tự và mức độ.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "W04",
+      "category": "word_classes",
+      "title_en": "Verb",
+      "title_vi": "Động từ",
+      "content_vi": "Động từ chính, trợ động từ, modal, nội động và ngoại động.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "W05",
+      "category": "word_classes",
+      "title_en": "Adverb",
+      "title_vi": "Trạng từ",
+      "content_vi": "Thời gian, nơi chốn, tần suất, cách thức, mức độ.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "W06",
+      "category": "word_classes",
+      "title_en": "Quantifier",
+      "title_vi": "Lượng từ",
+      "content_vi": "many, much, few, little; phụ thuộc khả năng đếm.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "W07",
+      "category": "word_classes",
+      "title_en": "Preposition",
+      "title_vi": "Giới từ",
+      "content_vi": "Thời gian, vị trí, phương hướng.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "W08",
+      "category": "word_classes",
+      "title_en": "Article",
+      "title_vi": "Mạo từ",
+      "content_vi": "a/an, the và không dùng mạo từ.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "W09",
+      "category": "word_classes",
+      "title_en": "Conjunction",
+      "title_vi": "Liên từ",
+      "content_vi": "Kết hợp, phụ thuộc, tương liên.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "W10",
+      "category": "word_classes",
+      "title_en": "Interjection",
+      "title_vi": "Thán từ",
+      "content_vi": "Biểu đạt cảm xúc.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "W11",
+      "category": "word_classes",
+      "title_en": "Determiner",
+      "title_vi": "Từ hạn định",
+      "content_vi": "Chỉ định, sở hữu, số lượng; gồm mạo từ và nhiều lượng từ.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "K01",
+      "category": "foundations",
+      "title_en": "Subject–Verb Agreement",
+      "title_vi": "Hòa hợp chủ vị",
+      "content_vi": "Ngôi và số của chủ ngữ chi phối dạng động từ.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "K02",
+      "category": "foundations",
+      "title_en": "Be",
+      "title_vi": "Động từ to be",
+      "content_vi": "am/is/are/was/were.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "K03",
+      "category": "foundations",
+      "title_en": "Do",
+      "title_vi": "Trợ động từ do",
+      "content_vi": "do/does/did + V1 trong câu hỏi và phủ định thông thường.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "K04",
+      "category": "foundations",
+      "title_en": "Have",
+      "title_vi": "Trợ động từ have",
+      "content_vi": "have/has/had + V3.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "K05",
+      "category": "foundations",
+      "title_en": "Will",
+      "title_vi": "Động từ khuyết thiếu will",
+      "content_vi": "will + V1.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "K06",
+      "category": "foundations",
+      "title_en": "S/ES spelling",
+      "title_vi": "Thêm s/es",
+      "content_vi": "Thêm s thường; es sau s, x, ch, sh, z và một số o; phụ âm + y đổi ies.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "K07",
+      "category": "foundations",
+      "title_en": "ED spelling",
+      "title_vi": "Thêm ed",
+      "content_vi": "Thêm ed; tận cùng e thêm d; phụ âm + y đổi ied; gấp đôi phụ âm khi thích hợp.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "K08",
+      "category": "foundations",
+      "title_en": "ING spelling",
+      "title_vi": "Thêm ing",
+      "content_vi": "Bỏ e câm thường gặp; ie đổi y; gấp đôi phụ âm khi thích hợp.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "K09",
+      "category": "foundations",
+      "title_en": "Regular verbs",
+      "title_vi": "Động từ có quy tắc",
+      "content_vi": "V2 và V3 thường thêm ed.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "K10",
+      "category": "foundations",
+      "title_en": "Irregular verbs",
+      "title_vi": "Động từ bất quy tắc",
+      "content_vi": "Ví dụ go/went/gone; have/had/had.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "K11",
+      "category": "foundations",
+      "title_en": "Stative verbs",
+      "title_vi": "Động từ trạng thái",
+      "content_vi": "Thường không dùng tiếp diễn khi mang nghĩa trạng thái; có ngoại lệ theo nghĩa.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "K12",
+      "category": "foundations",
+      "title_en": "Frequency adverbs",
+      "title_vi": "Trạng từ tần suất",
+      "content_vi": "often, usually; thường trước động từ chính, sau be.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "K13",
+      "category": "foundations",
+      "title_en": "Time adverbs",
+      "title_vi": "Trạng từ thời gian",
+      "content_vi": "yesterday, now, tomorrow; không quyết định thì tuyệt đối.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "K14",
+      "category": "foundations",
+      "title_en": "For and Since",
+      "title_vi": "For và Since",
+      "content_vi": "for + khoảng thời gian; since + mốc.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "K15",
+      "category": "foundations",
+      "title_en": "When and While",
+      "title_vi": "When và While",
+      "content_vi": "when chỉ thời điểm hoặc sự kiện; while thường chỉ quá trình đồng thời.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "K16",
+      "category": "foundations",
+      "title_en": "Before and After",
+      "title_vi": "Before và After",
+      "content_vi": "Quan hệ trước và sau giữa các sự kiện.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "K17",
+      "category": "foundations",
+      "title_en": "By and By the time",
+      "title_vi": "By và By the time",
+      "content_vi": "by + mốc; by the time + mệnh đề.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "K18",
+      "category": "foundations",
+      "title_en": "Affirmative",
+      "title_vi": "Câu khẳng định",
+      "content_vi": "Trật tự cơ bản S + V.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "K19",
+      "category": "foundations",
+      "title_en": "Negative",
+      "title_vi": "Câu phủ định",
+      "content_vi": "Dùng not với trợ động từ hoặc be.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "K20",
+      "category": "foundations",
+      "title_en": "Interrogative",
+      "title_vi": "Câu nghi vấn",
+      "content_vi": "Đảo trợ động từ/be khi phù hợp.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "C01",
+      "category": "comparison",
+      "title_en": "Present Simple vs Present Continuous",
+      "title_vi": "Phân biệt Hiện tại đơn và Hiện tại tiếp diễn",
+      "content_vi": "Thói quen/trạng thái so với hoạt động đang diễn ra.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "C02",
+      "category": "comparison",
+      "title_en": "Present Simple vs Present Perfect",
+      "title_vi": "Phân biệt Hiện tại đơn và Hiện tại hoàn thành",
+      "content_vi": "Thói quen so với trải nghiệm hoặc kết quả liên hệ hiện tại.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "C03",
+      "category": "comparison",
+      "title_en": "Present Perfect vs Present Perfect Continuous",
+      "title_vi": "Phân biệt Hiện tại hoàn thành và Hiện tại hoàn thành tiếp diễn",
+      "content_vi": "Kết quả so với quá trình.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "C04",
+      "category": "comparison",
+      "title_en": "Present Perfect vs Past Simple",
+      "title_vi": "Phân biệt Hiện tại hoàn thành và Quá khứ đơn",
+      "content_vi": "Liên hệ hiện tại so với mốc quá khứ đã kết thúc.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "C05",
+      "category": "comparison",
+      "title_en": "Past Simple vs Past Continuous",
+      "title_vi": "Phân biệt Quá khứ đơn và Quá khứ tiếp diễn",
+      "content_vi": "Sự kiện hoàn chỉnh so với bối cảnh đang diễn ra.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "C06",
+      "category": "comparison",
+      "title_en": "Past Simple vs Past Perfect",
+      "title_vi": "Phân biệt Quá khứ đơn và Quá khứ hoàn thành",
+      "content_vi": "Sự kiện quá khứ so với sự kiện trước mốc quá khứ.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "C07",
+      "category": "comparison",
+      "title_en": "Past Perfect vs Past Perfect Continuous",
+      "title_vi": "Phân biệt Quá khứ hoàn thành và Quá khứ hoàn thành tiếp diễn",
+      "content_vi": "Kết quả trước mốc so với thời lượng quá trình.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "C08",
+      "category": "comparison",
+      "title_en": "Present Continuous vs Near Future / Be going to",
+      "title_vi": "Phân biệt Hiện tại tiếp diễn và Tương lai gần",
+      "content_vi": "Lịch hẹn đã sắp xếp so với dự định.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "C09",
+      "category": "comparison",
+      "title_en": "Future Simple vs Near Future / Be going to",
+      "title_vi": "Phân biệt Tương lai đơn và Tương lai gần",
+      "content_vi": "Quyết định tức thời/dự đoán so với dự định/căn cứ.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "C10",
+      "category": "comparison",
+      "title_en": "Future Simple vs Future Continuous",
+      "title_vi": "Phân biệt Tương lai đơn và Tương lai tiếp diễn",
+      "content_vi": "Sự việc tương lai so với hoạt động đang diễn ra tại mốc.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "C11",
+      "category": "comparison",
+      "title_en": "Future Simple vs Future Perfect",
+      "title_vi": "Phân biệt Tương lai đơn và Tương lai hoàn thành",
+      "content_vi": "Sự việc tương lai so với kết quả trước mốc.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "C12",
+      "category": "comparison",
+      "title_en": "Future Perfect vs Future Perfect Continuous",
+      "title_vi": "Phân biệt Tương lai hoàn thành và Tương lai hoàn thành tiếp diễn",
+      "content_vi": "Kết quả so với thời lượng tính đến mốc.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "S01",
+      "category": "sentence_structures",
+      "title_en": "Comparison",
+      "title_vi": "So sánh",
+      "content_vi": "Nhóm bài học; xem các mục con.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "S01.01",
+      "category": "sentence_structures",
+      "title_en": "Comparative short",
+      "title_vi": "So sánh hơn từ ngắn",
+      "content_vi": "adj/adv-er + than",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S01"
+    },
+    {
+      "id": "S01.02",
+      "category": "sentence_structures",
+      "title_en": "Comparative long",
+      "title_vi": "So sánh hơn từ dài",
+      "content_vi": "more + adj/adv + than",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S01"
+    },
+    {
+      "id": "S01.03",
+      "category": "sentence_structures",
+      "title_en": "Superlative short",
+      "title_vi": "So sánh nhất từ ngắn",
+      "content_vi": "the + adj-est",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S01"
+    },
+    {
+      "id": "S01.04",
+      "category": "sentence_structures",
+      "title_en": "Superlative long",
+      "title_vi": "So sánh nhất từ dài",
+      "content_vi": "the most + adj",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S01"
+    },
+    {
+      "id": "S01.05",
+      "category": "sentence_structures",
+      "title_en": "Equality",
+      "title_vi": "So sánh bằng",
+      "content_vi": "as + adj/adv + as",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S01"
+    },
+    {
+      "id": "S01.06",
+      "category": "sentence_structures",
+      "title_en": "Inequality",
+      "title_vi": "So sánh không bằng",
+      "content_vi": "not as/so + adj/adv + as",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S01"
+    },
+    {
+      "id": "S01.07",
+      "category": "sentence_structures",
+      "title_en": "Irregular comparison",
+      "title_vi": "So sánh bất quy tắc",
+      "content_vi": "good → better → best",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S01"
+    },
+    {
+      "id": "S02",
+      "category": "sentence_structures",
+      "title_en": "Conditionals",
+      "title_vi": "Câu điều kiện",
+      "content_vi": "Nhóm bài học; xem các mục con.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "S02.01",
+      "category": "sentence_structures",
+      "title_en": "Zero",
+      "title_vi": "Loại 0",
+      "content_vi": "If + Present Simple, Present Simple",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S02"
+    },
+    {
+      "id": "S02.02",
+      "category": "sentence_structures",
+      "title_en": "First",
+      "title_vi": "Loại 1",
+      "content_vi": "If + Present Simple, will + V1",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S02"
+    },
+    {
+      "id": "S02.03",
+      "category": "sentence_structures",
+      "title_en": "Second",
+      "title_vi": "Loại 2",
+      "content_vi": "If + Past Simple, would + V1",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S02"
+    },
+    {
+      "id": "S02.04",
+      "category": "sentence_structures",
+      "title_en": "Third",
+      "title_vi": "Loại 3",
+      "content_vi": "If + Past Perfect, would have + V3",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S02"
+    },
+    {
+      "id": "S02.05",
+      "category": "sentence_structures",
+      "title_en": "Mixed",
+      "title_vi": "Hỗn hợp",
+      "content_vi": "If + Past Perfect, would + V1 (một dạng thường gặp)",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S02"
+    },
+    {
+      "id": "S03",
+      "category": "sentence_structures",
+      "title_en": "Wish",
+      "title_vi": "Câu điều ước",
+      "content_vi": "Nhóm bài học; xem các mục con.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "S03.01",
+      "category": "sentence_structures",
+      "title_en": "Present wish",
+      "title_vi": "Ước hiện tại",
+      "content_vi": "S + wish + S + V2",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S03"
+    },
+    {
+      "id": "S03.02",
+      "category": "sentence_structures",
+      "title_en": "Past wish",
+      "title_vi": "Ước quá khứ",
+      "content_vi": "S + wish + S + had + V3",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S03"
+    },
+    {
+      "id": "S03.03",
+      "category": "sentence_structures",
+      "title_en": "Change wish",
+      "title_vi": "Mong thay đổi",
+      "content_vi": "S + wish + S + would + V1",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S03"
+    },
+    {
+      "id": "S03.04",
+      "category": "sentence_structures",
+      "title_en": "Ability wish",
+      "title_vi": "Mong khả năng",
+      "content_vi": "S + wish + S + could + V1",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S03"
+    },
+    {
+      "id": "S03.05",
+      "category": "sentence_structures",
+      "title_en": "If only",
+      "title_vi": "Giá như",
+      "content_vi": "If only + mệnh đề giả định",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S03"
+    },
+    {
+      "id": "S04",
+      "category": "sentence_structures",
+      "title_en": "Passive Voice",
+      "title_vi": "Câu bị động",
+      "content_vi": "Nhóm bài học; xem các mục con.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "S04.01",
+      "category": "sentence_structures",
+      "title_en": "Present Simple",
+      "title_vi": "Hiện tại đơn",
+      "content_vi": "am/is/are + V3",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S04"
+    },
+    {
+      "id": "S04.02",
+      "category": "sentence_structures",
+      "title_en": "Present Continuous",
+      "title_vi": "Hiện tại tiếp diễn",
+      "content_vi": "am/is/are being + V3",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S04"
+    },
+    {
+      "id": "S04.03",
+      "category": "sentence_structures",
+      "title_en": "Present Perfect",
+      "title_vi": "Hiện tại hoàn thành",
+      "content_vi": "have/has been + V3",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S04"
+    },
+    {
+      "id": "S04.04",
+      "category": "sentence_structures",
+      "title_en": "Past Simple",
+      "title_vi": "Quá khứ đơn",
+      "content_vi": "was/were + V3",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S04"
+    },
+    {
+      "id": "S04.05",
+      "category": "sentence_structures",
+      "title_en": "Past Continuous",
+      "title_vi": "Quá khứ tiếp diễn",
+      "content_vi": "was/were being + V3",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S04"
+    },
+    {
+      "id": "S04.06",
+      "category": "sentence_structures",
+      "title_en": "Past Perfect",
+      "title_vi": "Quá khứ hoàn thành",
+      "content_vi": "had been + V3",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S04"
+    },
+    {
+      "id": "S04.07",
+      "category": "sentence_structures",
+      "title_en": "Future Simple",
+      "title_vi": "Tương lai đơn",
+      "content_vi": "will be + V3",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S04"
+    },
+    {
+      "id": "S04.08",
+      "category": "sentence_structures",
+      "title_en": "Future Perfect",
+      "title_vi": "Tương lai hoàn thành",
+      "content_vi": "will have been + V3",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S04"
+    },
+    {
+      "id": "S04.09",
+      "category": "sentence_structures",
+      "title_en": "Near Future",
+      "title_vi": "Tương lai gần",
+      "content_vi": "am/is/are going to be + V3",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S04"
+    },
+    {
+      "id": "S04.10",
+      "category": "sentence_structures",
+      "title_en": "Modal",
+      "title_vi": "Khuyết thiếu",
+      "content_vi": "modal + be + V3",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S04"
+    },
+    {
+      "id": "S05",
+      "category": "sentence_structures",
+      "title_en": "Subjunctive",
+      "title_vi": "Câu giả định",
+      "content_vi": "Nhóm bài học; xem các mục con.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "S05.01",
+      "category": "sentence_structures",
+      "title_en": "Mandative",
+      "title_vi": "Giả định yêu cầu",
+      "content_vi": "that + S + V1",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S05"
+    },
+    {
+      "id": "S05.02",
+      "category": "sentence_structures",
+      "title_en": "Hypothetical were",
+      "title_vi": "Were giả định",
+      "content_vi": "If I were you",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S05"
+    },
+    {
+      "id": "S05.03",
+      "category": "sentence_structures",
+      "title_en": "Suggest/Recommend",
+      "title_vi": "Đề nghị",
+      "content_vi": "suggest/recommend + that + S + V1",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S05"
+    },
+    {
+      "id": "S05.04",
+      "category": "sentence_structures",
+      "title_en": "Insist/Demand",
+      "title_vi": "Yêu cầu",
+      "content_vi": "insist/demand + that + S + V1",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S05"
+    },
+    {
+      "id": "S05.05",
+      "category": "sentence_structures",
+      "title_en": "Essential/Important",
+      "title_vi": "Tính cần thiết",
+      "content_vi": "It is essential that + S + V1",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S05"
+    },
+    {
+      "id": "S05.06",
+      "category": "sentence_structures",
+      "title_en": "Would rather",
+      "title_vi": "Thà",
+      "content_vi": "would rather + V1 / S + V2",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S05"
+    },
+    {
+      "id": "S05.07",
+      "category": "sentence_structures",
+      "title_en": "High time",
+      "title_vi": "Đã đến lúc",
+      "content_vi": "It is high time + S + V2",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S05"
+    },
+    {
+      "id": "S06",
+      "category": "sentence_structures",
+      "title_en": "Imperatives and requests",
+      "title_vi": "Mệnh lệnh và yêu cầu",
+      "content_vi": "Nhóm bài học; xem các mục con.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "S06.01",
+      "category": "sentence_structures",
+      "title_en": "Positive imperative",
+      "title_vi": "Mệnh lệnh",
+      "content_vi": "V1 + O (nếu cần)",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S06"
+    },
+    {
+      "id": "S06.02",
+      "category": "sentence_structures",
+      "title_en": "Negative imperative",
+      "title_vi": "Cấm",
+      "content_vi": "Do not + V1",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S06"
+    },
+    {
+      "id": "S06.03",
+      "category": "sentence_structures",
+      "title_en": "Let us",
+      "title_vi": "Đề nghị cùng làm",
+      "content_vi": "Let's + V1",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S06"
+    },
+    {
+      "id": "S06.04",
+      "category": "sentence_structures",
+      "title_en": "Please",
+      "title_vi": "Lịch sự",
+      "content_vi": "Please + V1",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S06"
+    },
+    {
+      "id": "S06.05",
+      "category": "sentence_structures",
+      "title_en": "Could you",
+      "title_vi": "Yêu cầu nghi vấn",
+      "content_vi": "Could you + V1?",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S06"
+    },
+    {
+      "id": "S06.06",
+      "category": "sentence_structures",
+      "title_en": "Would you mind",
+      "title_vi": "Yêu cầu lịch sự",
+      "content_vi": "Would you mind + V-ing?",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S06"
+    },
+    {
+      "id": "S07",
+      "category": "sentence_structures",
+      "title_en": "Reported Speech",
+      "title_vi": "Câu tường thuật",
+      "content_vi": "Nhóm bài học; xem các mục con.",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "S07.01",
+      "category": "sentence_structures",
+      "title_en": "Direct speech",
+      "title_vi": "Trực tiếp",
+      "content_vi": "Trích lời nói trực tiếp.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S07"
+    },
+    {
+      "id": "S07.02",
+      "category": "sentence_structures",
+      "title_en": "Indirect speech",
+      "title_vi": "Gián tiếp",
+      "content_vi": "Tường thuật nội dung, điều chỉnh theo ngữ cảnh.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S07"
+    },
+    {
+      "id": "S07.03",
+      "category": "sentence_structures",
+      "title_en": "Statements",
+      "title_vi": "Câu kể",
+      "content_vi": "say (that) / tell + O + (that) + clause",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S07"
+    },
+    {
+      "id": "S07.04",
+      "category": "sentence_structures",
+      "title_en": "Yes/no questions",
+      "title_vi": "Câu hỏi có không",
+      "content_vi": "ask + if/whether + S + V",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S07"
+    },
+    {
+      "id": "S07.05",
+      "category": "sentence_structures",
+      "title_en": "Wh questions",
+      "title_vi": "Câu hỏi có từ hỏi",
+      "content_vi": "ask + wh-word + S + V",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S07"
+    },
+    {
+      "id": "S07.06",
+      "category": "sentence_structures",
+      "title_en": "Commands",
+      "title_vi": "Mệnh lệnh",
+      "content_vi": "tell + O + to V",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S07"
+    },
+    {
+      "id": "S07.07",
+      "category": "sentence_structures",
+      "title_en": "Requests",
+      "title_vi": "Yêu cầu",
+      "content_vi": "ask + O + to V",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S07"
+    },
+    {
+      "id": "S07.08",
+      "category": "sentence_structures",
+      "title_en": "Backshift",
+      "title_vi": "Lùi thì",
+      "content_vi": "Lùi thì khi phù hợp với mốc tường thuật.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S07"
+    },
+    {
+      "id": "S07.09",
+      "category": "sentence_structures",
+      "title_en": "Pronoun changes",
+      "title_vi": "Đổi đại từ",
+      "content_vi": "Đổi theo người nói và người nghe.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S07"
+    },
+    {
+      "id": "S07.10",
+      "category": "sentence_structures",
+      "title_en": "Time/place changes",
+      "title_vi": "Đổi thời gian nơi chốn",
+      "content_vi": "Đổi nếu mốc tham chiếu thay đổi.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S07"
+    },
+    {
+      "id": "S07.11",
+      "category": "sentence_structures",
+      "title_en": "No backshift",
+      "title_vi": "Không lùi thì",
+      "content_vi": "Có thể giữ thì khi thông tin vẫn đúng.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": "S07"
+    },
+    {
+      "id": "R01",
+      "category": "relative_clauses",
+      "title_en": "who",
+      "title_vi": "Người",
+      "content_vi": "Chủ ngữ hoặc tân ngữ.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "R02",
+      "category": "relative_clauses",
+      "title_en": "whom",
+      "title_vi": "Người",
+      "content_vi": "Tân ngữ, thường trang trọng.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "R03",
+      "category": "relative_clauses",
+      "title_en": "which",
+      "title_vi": "Vật hoặc sự việc",
+      "content_vi": "Có thể chỉ cả mệnh đề trong một số cấu trúc.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "R04",
+      "category": "relative_clauses",
+      "title_en": "that",
+      "title_vi": "Người hoặc vật",
+      "content_vi": "Mệnh đề quan hệ xác định.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "R05",
+      "category": "relative_clauses",
+      "title_en": "whose",
+      "title_vi": "Sở hữu",
+      "content_vi": "whose + noun.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "R06",
+      "category": "relative_clauses",
+      "title_en": "when",
+      "title_vi": "Thời gian",
+      "content_vi": "Trạng từ quan hệ.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "R07",
+      "category": "relative_clauses",
+      "title_en": "where",
+      "title_vi": "Địa điểm",
+      "content_vi": "Trạng từ quan hệ.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "R08",
+      "category": "relative_clauses",
+      "title_en": "why",
+      "title_vi": "Lý do",
+      "content_vi": "Thường sau reason.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "R09",
+      "category": "relative_clauses",
+      "title_en": "Defining relative clauses",
+      "title_vi": "Mệnh đề xác định",
+      "content_vi": "Thông tin cần để xác định đối tượng.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "R10",
+      "category": "relative_clauses",
+      "title_en": "Non-defining relative clauses",
+      "title_vi": "Mệnh đề không xác định",
+      "content_vi": "Thông tin bổ sung, dùng dấu phẩy, không dùng that.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "R11",
+      "category": "relative_clauses",
+      "title_en": "Reduced relative clauses",
+      "title_vi": "Mệnh đề rút gọn",
+      "content_vi": "Rút gọn khi cấu trúc cho phép.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "R12",
+      "category": "relative_clauses",
+      "title_en": "Object omission",
+      "title_vi": "Lược đại từ tân ngữ",
+      "content_vi": "Có thể bỏ đại từ quan hệ tân ngữ trong mệnh đề xác định.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "R13",
+      "category": "relative_clauses",
+      "title_en": "V-ing reduction",
+      "title_vi": "Rút gọn chủ động",
+      "content_vi": "Dùng V-ing khi thích hợp.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "R14",
+      "category": "relative_clauses",
+      "title_en": "V3 reduction",
+      "title_vi": "Rút gọn bị động",
+      "content_vi": "Dùng V3 khi thích hợp.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "R15",
+      "category": "relative_clauses",
+      "title_en": "To-infinitive reduction",
+      "title_vi": "Rút gọn to V",
+      "content_vi": "Thường gặp sau the first, the last, so sánh nhất.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "O02",
+      "category": "other_structures",
+      "title_en": "Must",
+      "title_vi": "Phải",
+      "content_vi": "must + V1",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "O03",
+      "category": "other_structures",
+      "title_en": "Mustn't",
+      "title_vi": "Không được",
+      "content_vi": "must not + V1",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "O04",
+      "category": "other_structures",
+      "title_en": "Have to",
+      "title_vi": "Phải",
+      "content_vi": "have/has to + V1",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "O05",
+      "category": "other_structures",
+      "title_en": "Don't have to",
+      "title_vi": "Không bắt buộc",
+      "content_vi": "don't/doesn't have to + V1",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "O06",
+      "category": "other_structures",
+      "title_en": "Would you like",
+      "title_vi": "Mời/đề nghị",
+      "content_vi": "Would you like + N?",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "O07",
+      "category": "other_structures",
+      "title_en": "Would you like to",
+      "title_vi": "Mời làm gì",
+      "content_vi": "Would you like to + V1?",
+      "origin": "synthesis",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "TIP01",
+      "category": "learning_methods",
+      "title_en": "Goal setting",
+      "title_vi": "Xác định mục tiêu",
+      "content_vi": "Chọn mục tiêu cụ thể phù hợp.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "TIP02",
+      "category": "learning_methods",
+      "title_en": "Resource selection",
+      "title_vi": "Chọn tài liệu",
+      "content_vi": "Chọn nguồn đáng tin và vừa sức.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "TIP03",
+      "category": "learning_methods",
+      "title_en": "Active learning",
+      "title_vi": "Học chủ động",
+      "content_vi": "Tự đặt câu và giải thích.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "TIP04",
+      "category": "learning_methods",
+      "title_en": "Prioritized learning",
+      "title_vi": "Học theo ưu tiên",
+      "content_vi": "Học nội dung cần dùng trước.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "TIP05",
+      "category": "learning_methods",
+      "title_en": "Diverse methods",
+      "title_vi": "Đa dạng phương pháp",
+      "content_vi": "Kết hợp đọc, nghe, viết và nói.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "TIP06",
+      "category": "learning_methods",
+      "title_en": "Consistent practice",
+      "title_vi": "Luyện đều",
+      "content_vi": "Ôn tập theo lịch linh hoạt.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "TIP07",
+      "category": "learning_methods",
+      "title_en": "Feedback",
+      "title_vi": "Nhận phản hồi",
+      "content_vi": "Sửa lỗi và thử lại.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "TIP08",
+      "category": "learning_methods",
+      "title_en": "Enjoyable learning",
+      "title_vi": "Học thú vị",
+      "content_vi": "Chọn ngữ cảnh yêu thích.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "TIP09",
+      "category": "learning_methods",
+      "title_en": "Digital tools",
+      "title_vi": "Công cụ số",
+      "content_vi": "Dùng công cụ tra cứu và ôn tập.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "TIP10",
+      "category": "learning_methods",
+      "title_en": "Confidence",
+      "title_vi": "Tự tin",
+      "content_vi": "Chấp nhận sai và thực hành.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "E01",
+      "category": "exercise_types",
+      "title_en": "Fill in blanks",
+      "title_vi": "Điền từ",
+      "content_vi": "",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "E02",
+      "category": "exercise_types",
+      "title_en": "Verb conjugation",
+      "title_vi": "Chia động từ",
+      "content_vi": "",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "E03",
+      "category": "exercise_types",
+      "title_en": "Sentence arrangement",
+      "title_vi": "Sắp xếp câu",
+      "content_vi": "",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "E04",
+      "category": "exercise_types",
+      "title_en": "Sentence transformation",
+      "title_vi": "Viết lại câu",
+      "content_vi": "",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "E05",
+      "category": "exercise_types",
+      "title_en": "Error correction",
+      "title_vi": "Sửa lỗi",
+      "content_vi": "",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "E06",
+      "category": "exercise_types",
+      "title_en": "Multiple choice",
+      "title_vi": "Trắc nghiệm",
+      "content_vi": "",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "E07",
+      "category": "exercise_types",
+      "title_en": "Tense identification",
+      "title_vi": "Nhận diện thì",
+      "content_vi": "",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "E08",
+      "category": "exercise_types",
+      "title_en": "Translation",
+      "title_vi": "Dịch câu",
+      "content_vi": "",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "E09",
+      "category": "exercise_types",
+      "title_en": "Mixed tenses",
+      "title_vi": "Tổng hợp thì",
+      "content_vi": "",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "E10",
+      "category": "exercise_types",
+      "title_en": "Context-based exercises",
+      "title_vi": "Bài theo ngữ cảnh",
+      "content_vi": "",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "M01",
+      "category": "memory_methods",
+      "title_en": "Timeline",
+      "title_vi": "Trục thời gian",
+      "content_vi": "Xác định mốc và quan hệ giữa các sự việc.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "M02",
+      "category": "memory_methods",
+      "title_en": "Summary table",
+      "title_vi": "Bảng tổng hợp",
+      "content_vi": "So sánh các mẫu câu.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "M03",
+      "category": "memory_methods",
+      "title_en": "Verb forms",
+      "title_vi": "Dạng động từ",
+      "content_vi": "Luyện V1, V2, V3 và V-ing.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    },
+    {
+      "id": "M04",
+      "category": "memory_methods",
+      "title_en": "Mind map",
+      "title_vi": "Sơ đồ tư duy",
+      "content_vi": "Nhóm theo thời gian và thể.",
+      "origin": "extension",
+      "status": "needs_review",
+      "parent_id": null
+    }
+  ],
+  "formulas": [
+    {
+      "id": "F001",
+      "knowledge_id": "T01",
+      "kind": "affirmative",
+      "pattern": "S + V(s/es)"
+    },
+    {
+      "id": "F002",
+      "knowledge_id": "T01",
+      "kind": "negative",
+      "pattern": "S + do/does not + V1"
+    },
+    {
+      "id": "F003",
+      "knowledge_id": "T01",
+      "kind": "question",
+      "pattern": "Do/Does + S + V1?"
+    },
+    {
+      "id": "F004",
+      "knowledge_id": "T02",
+      "kind": "affirmative",
+      "pattern": "S + am/is/are + V-ing"
+    },
+    {
+      "id": "F005",
+      "knowledge_id": "T02",
+      "kind": "negative",
+      "pattern": "S + am/is/are not + V-ing"
+    },
+    {
+      "id": "F006",
+      "knowledge_id": "T02",
+      "kind": "question",
+      "pattern": "Am/Is/Are + S + V-ing?"
+    },
+    {
+      "id": "F007",
+      "knowledge_id": "T03",
+      "kind": "affirmative",
+      "pattern": "S + have/has + V3"
+    },
+    {
+      "id": "F008",
+      "knowledge_id": "T03",
+      "kind": "negative",
+      "pattern": "S + have/has not + V3"
+    },
+    {
+      "id": "F009",
+      "knowledge_id": "T03",
+      "kind": "question",
+      "pattern": "Have/Has + S + V3?"
+    },
+    {
+      "id": "F010",
+      "knowledge_id": "T04",
+      "kind": "affirmative",
+      "pattern": "S + have/has been + V-ing"
+    },
+    {
+      "id": "F011",
+      "knowledge_id": "T04",
+      "kind": "negative",
+      "pattern": "S + have/has not been + V-ing"
+    },
+    {
+      "id": "F012",
+      "knowledge_id": "T04",
+      "kind": "question",
+      "pattern": "Have/Has + S + been + V-ing?"
+    },
+    {
+      "id": "F013",
+      "knowledge_id": "T05",
+      "kind": "affirmative",
+      "pattern": "S + V2"
+    },
+    {
+      "id": "F014",
+      "knowledge_id": "T05",
+      "kind": "negative",
+      "pattern": "S + did not + V1"
+    },
+    {
+      "id": "F015",
+      "knowledge_id": "T05",
+      "kind": "question",
+      "pattern": "Did + S + V1?"
+    },
+    {
+      "id": "F016",
+      "knowledge_id": "T06",
+      "kind": "affirmative",
+      "pattern": "S + was/were + V-ing"
+    },
+    {
+      "id": "F017",
+      "knowledge_id": "T06",
+      "kind": "negative",
+      "pattern": "S + was/were not + V-ing"
+    },
+    {
+      "id": "F018",
+      "knowledge_id": "T06",
+      "kind": "question",
+      "pattern": "Was/Were + S + V-ing?"
+    },
+    {
+      "id": "F019",
+      "knowledge_id": "T07",
+      "kind": "affirmative",
+      "pattern": "S + had + V3"
+    },
+    {
+      "id": "F020",
+      "knowledge_id": "T07",
+      "kind": "negative",
+      "pattern": "S + had not + V3"
+    },
+    {
+      "id": "F021",
+      "knowledge_id": "T07",
+      "kind": "question",
+      "pattern": "Had + S + V3?"
+    },
+    {
+      "id": "F022",
+      "knowledge_id": "T08",
+      "kind": "affirmative",
+      "pattern": "S + had been + V-ing"
+    },
+    {
+      "id": "F023",
+      "knowledge_id": "T08",
+      "kind": "negative",
+      "pattern": "S + had not been + V-ing"
+    },
+    {
+      "id": "F024",
+      "knowledge_id": "T08",
+      "kind": "question",
+      "pattern": "Had + S + been + V-ing?"
+    },
+    {
+      "id": "F025",
+      "knowledge_id": "T09",
+      "kind": "affirmative",
+      "pattern": "S + will + V1"
+    },
+    {
+      "id": "F026",
+      "knowledge_id": "T09",
+      "kind": "negative",
+      "pattern": "S + will not + V1"
+    },
+    {
+      "id": "F027",
+      "knowledge_id": "T09",
+      "kind": "question",
+      "pattern": "Will + S + V1?"
+    },
+    {
+      "id": "F028",
+      "knowledge_id": "T10",
+      "kind": "affirmative",
+      "pattern": "S + will be + V-ing"
+    },
+    {
+      "id": "F029",
+      "knowledge_id": "T10",
+      "kind": "negative",
+      "pattern": "S + will not be + V-ing"
+    },
+    {
+      "id": "F030",
+      "knowledge_id": "T10",
+      "kind": "question",
+      "pattern": "Will + S + be + V-ing?"
+    },
+    {
+      "id": "F031",
+      "knowledge_id": "T11",
+      "kind": "affirmative",
+      "pattern": "S + will have + V3"
+    },
+    {
+      "id": "F032",
+      "knowledge_id": "T11",
+      "kind": "negative",
+      "pattern": "S + will not have + V3"
+    },
+    {
+      "id": "F033",
+      "knowledge_id": "T11",
+      "kind": "question",
+      "pattern": "Will + S + have + V3?"
+    },
+    {
+      "id": "F034",
+      "knowledge_id": "T12",
+      "kind": "affirmative",
+      "pattern": "S + will have been + V-ing"
+    },
+    {
+      "id": "F035",
+      "knowledge_id": "T12",
+      "kind": "negative",
+      "pattern": "S + will not have been + V-ing"
+    },
+    {
+      "id": "F036",
+      "knowledge_id": "T12",
+      "kind": "question",
+      "pattern": "Will + S + have been + V-ing?"
+    },
+    {
+      "id": "F037",
+      "knowledge_id": "T13",
+      "kind": "affirmative",
+      "pattern": "S + am/is/are going to + V1"
+    },
+    {
+      "id": "F038",
+      "knowledge_id": "T13",
+      "kind": "negative",
+      "pattern": "S + am/is/are not going to + V1"
+    },
+    {
+      "id": "F039",
+      "knowledge_id": "T13",
+      "kind": "question",
+      "pattern": "Am/Is/Are + S + going to + V1?"
+    },
+    {
+      "id": "F040",
+      "knowledge_id": "T01",
+      "kind": "be_affirmative",
+      "pattern": "S + am/is/are + complement"
+    },
+    {
+      "id": "F041",
+      "knowledge_id": "T01",
+      "kind": "be_negative",
+      "pattern": "S + am/is/are not + complement"
+    },
+    {
+      "id": "F042",
+      "knowledge_id": "T01",
+      "kind": "be_question",
+      "pattern": "Am/Is/Are + S + complement?"
+    },
+    {
+      "id": "F043",
+      "knowledge_id": "T05",
+      "kind": "be_affirmative",
+      "pattern": "S + was/were + complement"
+    },
+    {
+      "id": "F044",
+      "knowledge_id": "T05",
+      "kind": "be_negative",
+      "pattern": "S + was/were not + complement"
+    },
+    {
+      "id": "F045",
+      "knowledge_id": "T05",
+      "kind": "be_question",
+      "pattern": "Was/Were + S + complement?"
+    },
+    {
+      "id": "F046",
+      "knowledge_id": "S01.01",
+      "kind": "pattern",
+      "pattern": "adj/adv-er + than"
+    },
+    {
+      "id": "F047",
+      "knowledge_id": "S01.02",
+      "kind": "pattern",
+      "pattern": "more + adj/adv + than"
+    },
+    {
+      "id": "F048",
+      "knowledge_id": "S01.03",
+      "kind": "pattern",
+      "pattern": "the + adj-est"
+    },
+    {
+      "id": "F049",
+      "knowledge_id": "S01.04",
+      "kind": "pattern",
+      "pattern": "the most + adj"
+    },
+    {
+      "id": "F050",
+      "knowledge_id": "S01.05",
+      "kind": "pattern",
+      "pattern": "as + adj/adv + as"
+    },
+    {
+      "id": "F051",
+      "knowledge_id": "S01.06",
+      "kind": "pattern",
+      "pattern": "not as/so + adj/adv + as"
+    },
+    {
+      "id": "F052",
+      "knowledge_id": "S01.07",
+      "kind": "pattern",
+      "pattern": "good → better → best"
+    },
+    {
+      "id": "F053",
+      "knowledge_id": "S02.01",
+      "kind": "pattern",
+      "pattern": "If + Present Simple, Present Simple"
+    },
+    {
+      "id": "F054",
+      "knowledge_id": "S02.02",
+      "kind": "pattern",
+      "pattern": "If + Present Simple, will + V1"
+    },
+    {
+      "id": "F055",
+      "knowledge_id": "S02.03",
+      "kind": "pattern",
+      "pattern": "If + Past Simple, would + V1"
+    },
+    {
+      "id": "F056",
+      "knowledge_id": "S02.04",
+      "kind": "pattern",
+      "pattern": "If + Past Perfect, would have + V3"
+    },
+    {
+      "id": "F057",
+      "knowledge_id": "S02.05",
+      "kind": "pattern",
+      "pattern": "If + Past Perfect, would + V1 (một dạng thường gặp)"
+    },
+    {
+      "id": "F058",
+      "knowledge_id": "S03.01",
+      "kind": "pattern",
+      "pattern": "S + wish + S + V2"
+    },
+    {
+      "id": "F059",
+      "knowledge_id": "S03.02",
+      "kind": "pattern",
+      "pattern": "S + wish + S + had + V3"
+    },
+    {
+      "id": "F060",
+      "knowledge_id": "S03.03",
+      "kind": "pattern",
+      "pattern": "S + wish + S + would + V1"
+    },
+    {
+      "id": "F061",
+      "knowledge_id": "S03.04",
+      "kind": "pattern",
+      "pattern": "S + wish + S + could + V1"
+    },
+    {
+      "id": "F062",
+      "knowledge_id": "S03.05",
+      "kind": "pattern",
+      "pattern": "If only + mệnh đề giả định"
+    },
+    {
+      "id": "F063",
+      "knowledge_id": "S04.01",
+      "kind": "pattern",
+      "pattern": "am/is/are + V3"
+    },
+    {
+      "id": "F064",
+      "knowledge_id": "S04.02",
+      "kind": "pattern",
+      "pattern": "am/is/are being + V3"
+    },
+    {
+      "id": "F065",
+      "knowledge_id": "S04.03",
+      "kind": "pattern",
+      "pattern": "have/has been + V3"
+    },
+    {
+      "id": "F066",
+      "knowledge_id": "S04.04",
+      "kind": "pattern",
+      "pattern": "was/were + V3"
+    },
+    {
+      "id": "F067",
+      "knowledge_id": "S04.05",
+      "kind": "pattern",
+      "pattern": "was/were being + V3"
+    },
+    {
+      "id": "F068",
+      "knowledge_id": "S04.06",
+      "kind": "pattern",
+      "pattern": "had been + V3"
+    },
+    {
+      "id": "F069",
+      "knowledge_id": "S04.07",
+      "kind": "pattern",
+      "pattern": "will be + V3"
+    },
+    {
+      "id": "F070",
+      "knowledge_id": "S04.08",
+      "kind": "pattern",
+      "pattern": "will have been + V3"
+    },
+    {
+      "id": "F071",
+      "knowledge_id": "S04.09",
+      "kind": "pattern",
+      "pattern": "am/is/are going to be + V3"
+    },
+    {
+      "id": "F072",
+      "knowledge_id": "S04.10",
+      "kind": "pattern",
+      "pattern": "modal + be + V3"
+    },
+    {
+      "id": "F073",
+      "knowledge_id": "S05.01",
+      "kind": "pattern",
+      "pattern": "that + S + V1"
+    },
+    {
+      "id": "F074",
+      "knowledge_id": "S05.02",
+      "kind": "pattern",
+      "pattern": "If I were you"
+    },
+    {
+      "id": "F075",
+      "knowledge_id": "S05.03",
+      "kind": "pattern",
+      "pattern": "suggest/recommend + that + S + V1"
+    },
+    {
+      "id": "F076",
+      "knowledge_id": "S05.04",
+      "kind": "pattern",
+      "pattern": "insist/demand + that + S + V1"
+    },
+    {
+      "id": "F077",
+      "knowledge_id": "S05.05",
+      "kind": "pattern",
+      "pattern": "It is essential that + S + V1"
+    },
+    {
+      "id": "F078",
+      "knowledge_id": "S05.06",
+      "kind": "pattern",
+      "pattern": "would rather + V1 / S + V2"
+    },
+    {
+      "id": "F079",
+      "knowledge_id": "S05.07",
+      "kind": "pattern",
+      "pattern": "It is high time + S + V2"
+    },
+    {
+      "id": "F080",
+      "knowledge_id": "S06.01",
+      "kind": "pattern",
+      "pattern": "V1 + O (nếu cần)"
+    },
+    {
+      "id": "F081",
+      "knowledge_id": "S06.02",
+      "kind": "pattern",
+      "pattern": "Do not + V1"
+    },
+    {
+      "id": "F082",
+      "knowledge_id": "S06.03",
+      "kind": "pattern",
+      "pattern": "Let's + V1"
+    },
+    {
+      "id": "F083",
+      "knowledge_id": "S06.04",
+      "kind": "pattern",
+      "pattern": "Please + V1"
+    },
+    {
+      "id": "F084",
+      "knowledge_id": "S06.05",
+      "kind": "pattern",
+      "pattern": "Could you + V1?"
+    },
+    {
+      "id": "F085",
+      "knowledge_id": "S06.06",
+      "kind": "pattern",
+      "pattern": "Would you mind + V-ing?"
+    },
+    {
+      "id": "F086",
+      "knowledge_id": "S07.03",
+      "kind": "pattern",
+      "pattern": "say (that) / tell + O + (that) + clause"
+    },
+    {
+      "id": "F087",
+      "knowledge_id": "S07.04",
+      "kind": "pattern",
+      "pattern": "ask + if/whether + S + V"
+    },
+    {
+      "id": "F088",
+      "knowledge_id": "S07.05",
+      "kind": "pattern",
+      "pattern": "ask + wh-word + S + V"
+    },
+    {
+      "id": "F089",
+      "knowledge_id": "S07.06",
+      "kind": "pattern",
+      "pattern": "tell + O + to V"
+    },
+    {
+      "id": "F090",
+      "knowledge_id": "S07.07",
+      "kind": "pattern",
+      "pattern": "ask + O + to V"
+    },
+    {
+      "id": "F091",
+      "knowledge_id": "O02",
+      "kind": "pattern",
+      "pattern": "must + V1"
+    },
+    {
+      "id": "F092",
+      "knowledge_id": "O03",
+      "kind": "pattern",
+      "pattern": "must not + V1"
+    },
+    {
+      "id": "F093",
+      "knowledge_id": "O04",
+      "kind": "pattern",
+      "pattern": "have/has to + V1"
+    },
+    {
+      "id": "F094",
+      "knowledge_id": "O05",
+      "kind": "pattern",
+      "pattern": "don't/doesn't have to + V1"
+    },
+    {
+      "id": "F095",
+      "knowledge_id": "O06",
+      "kind": "pattern",
+      "pattern": "Would you like + N?"
+    },
+    {
+      "id": "F096",
+      "knowledge_id": "O07",
+      "kind": "pattern",
+      "pattern": "Would you like to + V1?"
+    },
+    {
+      "id": "F097",
+      "knowledge_id": "S07.08",
+      "kind": "backshift",
+      "pattern": "Present Simple → Past Simple"
+    },
+    {
+      "id": "F098",
+      "knowledge_id": "S07.08",
+      "kind": "backshift",
+      "pattern": "Present Continuous → Past Continuous"
+    },
+    {
+      "id": "F099",
+      "knowledge_id": "S07.08",
+      "kind": "backshift",
+      "pattern": "Present Perfect → Past Perfect"
+    },
+    {
+      "id": "F100",
+      "knowledge_id": "S07.08",
+      "kind": "backshift",
+      "pattern": "Present Perfect Continuous → Past Perfect Continuous"
+    },
+    {
+      "id": "F101",
+      "knowledge_id": "S07.08",
+      "kind": "backshift",
+      "pattern": "Past Simple → Past Perfect"
+    },
+    {
+      "id": "F102",
+      "knowledge_id": "S07.08",
+      "kind": "backshift",
+      "pattern": "Past Continuous → Past Perfect Continuous"
+    },
+    {
+      "id": "F103",
+      "knowledge_id": "S07.08",
+      "kind": "backshift",
+      "pattern": "Past Perfect → Past Perfect"
+    },
+    {
+      "id": "F104",
+      "knowledge_id": "S07.08",
+      "kind": "backshift",
+      "pattern": "will → would"
+    },
+    {
+      "id": "F105",
+      "knowledge_id": "S07.08",
+      "kind": "backshift",
+      "pattern": "can → could"
+    },
+    {
+      "id": "F106",
+      "knowledge_id": "S07.08",
+      "kind": "backshift",
+      "pattern": "may → might"
+    }
+  ],
+  "examples": [
+    {
+      "id": "EX001",
+      "knowledge_id": "T01",
+      "en": "I study English every day.",
+      "vi": "Tôi học tiếng Anh mỗi ngày.",
+      "origin": "original"
+    },
+    {
+      "id": "EX002",
+      "knowledge_id": "T02",
+      "en": "I am studying English now.",
+      "vi": "Tôi đang học tiếng Anh.",
+      "origin": "original"
+    },
+    {
+      "id": "EX003",
+      "knowledge_id": "T03",
+      "en": "I have finished three English lessons.",
+      "vi": "Tôi đã hoàn thành ba bài học tiếng Anh.",
+      "origin": "original"
+    },
+    {
+      "id": "EX004",
+      "knowledge_id": "T04",
+      "en": "I have been studying English for two hours.",
+      "vi": "Tôi đã học tiếng Anh liên tục được hai giờ.",
+      "origin": "original"
+    },
+    {
+      "id": "EX005",
+      "knowledge_id": "T05",
+      "en": "I studied English yesterday.",
+      "vi": "Tôi đã học tiếng Anh hôm qua.",
+      "origin": "original"
+    },
+    {
+      "id": "EX006",
+      "knowledge_id": "T06",
+      "en": "I was studying English at 8 p.m. yesterday.",
+      "vi": "Tôi đang học tiếng Anh lúc 8 giờ tối hôm qua.",
+      "origin": "original"
+    },
+    {
+      "id": "EX007",
+      "knowledge_id": "T07",
+      "en": "I had finished my lesson before dinner.",
+      "vi": "Tôi đã hoàn thành bài học trước bữa tối.",
+      "origin": "original"
+    },
+    {
+      "id": "EX008",
+      "knowledge_id": "T08",
+      "en": "I had been studying English for two hours before dinner.",
+      "vi": "Tôi đã học tiếng Anh được hai giờ trước bữa tối.",
+      "origin": "original"
+    },
+    {
+      "id": "EX009",
+      "knowledge_id": "T09",
+      "en": "I will study English tomorrow.",
+      "vi": "Tôi sẽ học tiếng Anh ngày mai.",
+      "origin": "original"
+    },
+    {
+      "id": "EX010",
+      "knowledge_id": "T10",
+      "en": "I will be studying English at 8 p.m. tomorrow.",
+      "vi": "Tôi sẽ đang học tiếng Anh lúc 8 giờ tối mai.",
+      "origin": "original"
+    },
+    {
+      "id": "EX011",
+      "knowledge_id": "T11",
+      "en": "I will have finished the course by June.",
+      "vi": "Tôi sẽ hoàn thành khóa học muộn nhất vào mốc tháng Sáu.",
+      "origin": "original"
+    },
+    {
+      "id": "EX012",
+      "knowledge_id": "T12",
+      "en": "By June, I will have been studying English for six months.",
+      "vi": "Tính đến tháng Sáu, tôi sẽ học tiếng Anh được sáu tháng.",
+      "origin": "original"
+    },
+    {
+      "id": "EX013",
+      "knowledge_id": "T13",
+      "en": "I am going to study English tonight.",
+      "vi": "Tôi dự định học tiếng Anh tối nay.",
+      "origin": "original"
+    },
+    {
+      "id": "EX014",
+      "knowledge_id": "S01.01",
+      "en": "Python is easier to learn than C++.",
+      "vi": "Python dễ học hơn C++.",
+      "origin": "original"
+    },
+    {
+      "id": "EX015",
+      "knowledge_id": "S01.02",
+      "en": "This model is more powerful than the previous one.",
+      "vi": "Mô hình này mạnh hơn mô hình trước.",
+      "origin": "original"
+    },
+    {
+      "id": "EX016",
+      "knowledge_id": "S01.03",
+      "en": "This is the fastest computer in the office.",
+      "vi": "Đây là máy tính nhanh nhất văn phòng.",
+      "origin": "original"
+    },
+    {
+      "id": "EX017",
+      "knowledge_id": "S01.05",
+      "en": "My laptop is as expensive as yours.",
+      "vi": "Laptop của tôi đắt bằng của bạn.",
+      "origin": "original"
+    },
+    {
+      "id": "EX018",
+      "knowledge_id": "S02.01",
+      "en": "If you heat ice, it melts.",
+      "vi": "Nếu làm nóng đá, nó tan.",
+      "origin": "original"
+    },
+    {
+      "id": "EX019",
+      "knowledge_id": "S02.02",
+      "en": "If I study hard, I will pass the exam.",
+      "vi": "Nếu học chăm, tôi sẽ qua kỳ thi.",
+      "origin": "original"
+    },
+    {
+      "id": "EX020",
+      "knowledge_id": "S02.03",
+      "en": "If I had more time, I would learn French.",
+      "vi": "Nếu có nhiều thời gian hơn, tôi sẽ học tiếng Pháp.",
+      "origin": "original"
+    },
+    {
+      "id": "EX021",
+      "knowledge_id": "S02.04",
+      "en": "If I had studied harder, I would have passed.",
+      "vi": "Nếu đã học chăm hơn, tôi đã đỗ.",
+      "origin": "original"
+    },
+    {
+      "id": "EX022",
+      "knowledge_id": "S02.05",
+      "en": "If I had slept earlier, I would feel better now.",
+      "vi": "Nếu ngủ sớm hơn, giờ tôi đã thấy khỏe hơn.",
+      "origin": "original"
+    },
+    {
+      "id": "EX023",
+      "knowledge_id": "S04",
+      "en": "The engineer develops the model. → The model is developed by the engineer.",
+      "vi": "Kỹ sư phát triển mô hình. → Mô hình được kỹ sư phát triển.",
+      "origin": "original"
+    },
+    {
+      "id": "EX024",
+      "knowledge_id": "S05.03",
+      "en": "I suggest that he study English every day.",
+      "vi": "Tôi đề nghị anh ấy học tiếng Anh mỗi ngày.",
+      "origin": "original"
+    },
+    {
+      "id": "EX025",
+      "knowledge_id": "S05.05",
+      "en": "It is important that she be on time.",
+      "vi": "Điều quan trọng là cô ấy đến đúng giờ.",
+      "origin": "original"
+    },
+    {
+      "id": "EX026",
+      "knowledge_id": "S05.02",
+      "en": "If I were you, I would accept the offer.",
+      "vi": "Nếu là bạn, tôi sẽ nhận lời.",
+      "origin": "original"
+    },
+    {
+      "id": "EX027",
+      "knowledge_id": "R09",
+      "en": "The student who studies every day will improve.",
+      "vi": "Học sinh học mỗi ngày sẽ tiến bộ.",
+      "origin": "original"
+    },
+    {
+      "id": "EX028",
+      "knowledge_id": "R10",
+      "en": "My brother, who lives in Hanoi, is an engineer.",
+      "vi": "Anh tôi, sống tại Hà Nội, là kỹ sư.",
+      "origin": "original"
+    },
+    {
+      "id": "EX029",
+      "knowledge_id": "R13",
+      "en": "The man standing there is my teacher.",
+      "vi": "Người đàn ông đứng đó là thầy tôi.",
+      "origin": "original"
+    },
+    {
+      "id": "EX030",
+      "knowledge_id": "R14",
+      "en": "The book written by him is popular.",
+      "vi": "Cuốn sách do anh ấy viết rất phổ biến.",
+      "origin": "original"
+    },
+    {
+      "id": "EX031",
+      "knowledge_id": "O02",
+      "en": "You must study.",
+      "vi": "Bạn phải học.",
+      "origin": "original"
+    },
+    {
+      "id": "EX032",
+      "knowledge_id": "O03",
+      "en": "You mustn't study here.",
+      "vi": "Bạn không được học ở đây.",
+      "origin": "original"
+    },
+    {
+      "id": "EX033",
+      "knowledge_id": "O04",
+      "en": "You have to study.",
+      "vi": "Bạn phải học.",
+      "origin": "original"
+    },
+    {
+      "id": "EX034",
+      "knowledge_id": "O05",
+      "en": "You don't have to study today.",
+      "vi": "Hôm nay bạn không bắt buộc học.",
+      "origin": "original"
+    }
+  ],
+  "knowledge_sources": [
+    {
+      "knowledge_id": "T01",
+      "source_id": "SRC-001",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "T01",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "T02",
+      "source_id": "SRC-001",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "T02",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "T03",
+      "source_id": "SRC-001",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "T03",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "T04",
+      "source_id": "SRC-001",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "T04",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "T05",
+      "source_id": "SRC-001",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "T05",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "T06",
+      "source_id": "SRC-001",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "T06",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "T07",
+      "source_id": "SRC-001",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "T07",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "T08",
+      "source_id": "SRC-001",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "T08",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "T09",
+      "source_id": "SRC-001",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "T09",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "T10",
+      "source_id": "SRC-001",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "T11",
+      "source_id": "SRC-001",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "T12",
+      "source_id": "SRC-001",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "T13",
+      "source_id": "SRC-001",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "T13",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "W01",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "W02",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "W03",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "W04",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "W05",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "W06",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "W07",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "W08",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "W09",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "W10",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "W11",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "K01",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "K02",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "K03",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "K04",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "K05",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "K06",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "K07",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "K08",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "K09",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "K10",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "K11",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "K12",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "K13",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "K14",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "K15",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "K16",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "K17",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "K18",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "K19",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "K20",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "C01",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "C02",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "C03",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "C04",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "C05",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "C06",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "C07",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "C08",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "C09",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "C10",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "C11",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "C12",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S01",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "S01.01",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S01.02",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S01.03",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S01.04",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S01.05",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S01.06",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S01.07",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S02",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "S02.01",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S02.02",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S02.03",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S02.04",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S02.05",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S03",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "S03.01",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S03.02",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S03.03",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S03.04",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S03.05",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S04",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "S04.01",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S04.02",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S04.03",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S04.04",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S04.05",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S04.06",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S04.07",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S04.08",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S04.09",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S04.10",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S05",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "S05.01",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S05.02",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S05.03",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S05.04",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S05.05",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S05.06",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S05.07",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S06",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "S06.01",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S06.02",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S06.03",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S06.04",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S06.05",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S06.06",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S07",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "S07.01",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S07.02",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S07.03",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S07.04",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S07.05",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S07.06",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S07.07",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S07.08",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S07.09",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S07.10",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "S07.11",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "R01",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "R02",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "R03",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "R04",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "R05",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "R06",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "R07",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "R08",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "R09",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "R10",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "R11",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "R12",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "R13",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "R14",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "R15",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "O02",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "O03",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "O04",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "O05",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "O06",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "O07",
+      "source_id": "SRC-002",
+      "relation": "topic_reference"
+    },
+    {
+      "knowledge_id": "TIP01",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "TIP02",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "TIP03",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "TIP04",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "TIP05",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "TIP06",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "TIP07",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "TIP08",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "TIP09",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "TIP10",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "E01",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "E01",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "E02",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "E02",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "E03",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "E03",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "E04",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "E04",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "E05",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "E05",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "E06",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "E06",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "E07",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "E07",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "E08",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "E08",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "E09",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "E09",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "E10",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "E10",
+      "source_id": "SRC-002",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "M01",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "M02",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "M03",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    },
+    {
+      "knowledge_id": "M04",
+      "source_id": "SRC-001",
+      "relation": "context_only"
+    }
+  ],
+  "aliases": [
+    {
+      "alias_id": "K21",
+      "knowledge_id": "S02.03"
+    },
+    {
+      "alias_id": "K22",
+      "knowledge_id": "S02.04"
+    },
+    {
+      "alias_id": "K23",
+      "knowledge_id": "S04"
+    },
+    {
+      "alias_id": "O01",
+      "knowledge_id": "S01.05"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "Q001",
+      "knowledge_id": "T01",
+      "type": "tense_identification",
+      "question": "Xác định cấu trúc thời gian/thể chính trong câu: I study English every day.",
+      "answer": "Present Simple",
+      "explanation": "Thói quen; sự thật; trạng thái; lịch trình cố định",
+      "origin": "original"
+    },
+    {
+      "id": "Q002",
+      "knowledge_id": "T02",
+      "type": "tense_identification",
+      "question": "Xác định cấu trúc thời gian/thể chính trong câu: I am studying English now.",
+      "answer": "Present Continuous",
+      "explanation": "Hoạt động đang diễn ra; thay đổi; sắp xếp tương lai",
+      "origin": "original"
+    },
+    {
+      "id": "Q003",
+      "knowledge_id": "T03",
+      "type": "tense_identification",
+      "question": "Xác định cấu trúc thời gian/thể chính trong câu: I have finished three English lessons.",
+      "answer": "Present Perfect",
+      "explanation": "Trải nghiệm; kết quả hiện tại; trạng thái kéo dài",
+      "origin": "original"
+    },
+    {
+      "id": "Q004",
+      "knowledge_id": "T04",
+      "type": "tense_identification",
+      "question": "Xác định cấu trúc thời gian/thể chính trong câu: I have been studying English for two hours.",
+      "answer": "Present Perfect Continuous",
+      "explanation": "Nhấn mạnh quá trình kéo dài đến hiện tại",
+      "origin": "original"
+    },
+    {
+      "id": "Q005",
+      "knowledge_id": "T05",
+      "type": "tense_identification",
+      "question": "Xác định cấu trúc thời gian/thể chính trong câu: I studied English yesterday.",
+      "answer": "Past Simple",
+      "explanation": "Sự việc đã kết thúc trong quá khứ",
+      "origin": "original"
+    },
+    {
+      "id": "Q006",
+      "knowledge_id": "T06",
+      "type": "tense_identification",
+      "question": "Xác định cấu trúc thời gian/thể chính trong câu: I was studying English at 8 p.m. yesterday.",
+      "answer": "Past Continuous",
+      "explanation": "Hoạt động đang diễn ra tại mốc quá khứ; bối cảnh",
+      "origin": "original"
+    },
+    {
+      "id": "Q007",
+      "knowledge_id": "T07",
+      "type": "tense_identification",
+      "question": "Xác định cấu trúc thời gian/thể chính trong câu: I had finished my lesson before dinner.",
+      "answer": "Past Perfect",
+      "explanation": "Sự việc trước một mốc quá khứ",
+      "origin": "original"
+    },
+    {
+      "id": "Q008",
+      "knowledge_id": "T08",
+      "type": "tense_identification",
+      "question": "Xác định cấu trúc thời gian/thể chính trong câu: I had been studying English for two hours before dinner.",
+      "answer": "Past Perfect Continuous",
+      "explanation": "Quá trình kéo dài trước một mốc quá khứ",
+      "origin": "original"
+    },
+    {
+      "id": "Q009",
+      "knowledge_id": "T09",
+      "type": "tense_identification",
+      "question": "Xác định cấu trúc thời gian/thể chính trong câu: I will study English tomorrow.",
+      "answer": "Future Simple",
+      "explanation": "Lời hứa; quyết định tức thời; dự đoán",
+      "origin": "original"
+    },
+    {
+      "id": "Q010",
+      "knowledge_id": "T10",
+      "type": "tense_identification",
+      "question": "Xác định cấu trúc thời gian/thể chính trong câu: I will be studying English at 8 p.m. tomorrow.",
+      "answer": "Future Continuous",
+      "explanation": "Hoạt động đang diễn ra tại mốc tương lai",
+      "origin": "original"
+    },
+    {
+      "id": "Q011",
+      "knowledge_id": "T11",
+      "type": "tense_identification",
+      "question": "Xác định cấu trúc thời gian/thể chính trong câu: I will have finished the course by June.",
+      "answer": "Future Perfect",
+      "explanation": "Kết quả hoàn thành trước hoặc tại mốc tương lai",
+      "origin": "original"
+    },
+    {
+      "id": "Q012",
+      "knowledge_id": "T12",
+      "type": "tense_identification",
+      "question": "Xác định cấu trúc thời gian/thể chính trong câu: By June, I will have been studying English for six months.",
+      "answer": "Future Perfect Continuous",
+      "explanation": "Thời lượng quá trình tính đến mốc tương lai",
+      "origin": "original"
+    },
+    {
+      "id": "Q013",
+      "knowledge_id": "T13",
+      "type": "tense_identification",
+      "question": "Xác định cấu trúc thời gian/thể chính trong câu: I am going to study English tonight.",
+      "answer": "Near Future / Be going to",
+      "explanation": "Dự định đã có; dự đoán dựa trên căn cứ",
+      "origin": "original"
+    }
+  ],
+  "validation_notes": [
+    {
+      "id": "V01",
+      "knowledge_id": "T01",
+      "note": "Phụ âm + y đổi ies; nguyên âm + y thường thêm s.",
+      "status": "needs_independent_review"
+    },
+    {
+      "id": "V02",
+      "knowledge_id": "T05",
+      "note": "did not + V1; have có V2 là had.",
+      "status": "needs_independent_review"
+    },
+    {
+      "id": "V03",
+      "knowledge_id": "T13",
+      "note": "Be going to cần am/is/are; không phải mọi cấu trúc tương lai dùng will.",
+      "status": "needs_independent_review"
+    },
+    {
+      "id": "V04",
+      "knowledge_id": "K11",
+      "note": "Động từ trạng thái có ngoại lệ tùy nghĩa.",
+      "status": "needs_independent_review"
+    },
+    {
+      "id": "V05",
+      "knowledge_id": "K13",
+      "note": "Dấu hiệu thời gian không quyết định thì tuyệt đối.",
+      "status": "needs_independent_review"
+    },
+    {
+      "id": "V06",
+      "knowledge_id": "T04",
+      "note": "Phân biệt have/has + V3 và have/has been + V-ing.",
+      "status": "needs_independent_review"
+    },
+    {
+      "id": "V07",
+      "knowledge_id": "S01",
+      "note": "Không dùng đồng thời more và đuôi -er thông thường.",
+      "status": "needs_independent_review"
+    },
+    {
+      "id": "V08",
+      "knowledge_id": "S02.03",
+      "note": "Giả định hiện tại/tương lai; phân biệt loại 3.",
+      "status": "needs_independent_review"
+    },
+    {
+      "id": "V09",
+      "knowledge_id": "S04",
+      "note": "Nội động từ thường không có bị động trực tiếp.",
+      "status": "needs_independent_review"
+    },
+    {
+      "id": "V10",
+      "knowledge_id": "S05",
+      "note": "Phân biệt mandative subjunctive với conditional/wish.",
+      "status": "needs_independent_review"
+    },
+    {
+      "id": "V11",
+      "knowledge_id": "S06",
+      "note": "Mệnh lệnh dùng nguyên mẫu; yêu cầu nghi vấn khác cấu trúc.",
+      "status": "needs_independent_review"
+    },
+    {
+      "id": "V12",
+      "knowledge_id": "S07",
+      "note": "Lùi thì không bắt buộc trong mọi ngữ cảnh.",
+      "status": "needs_independent_review"
+    },
+    {
+      "id": "V13",
+      "knowledge_id": "R04",
+      "note": "that không thay thế cả mệnh đề như which.",
+      "status": "needs_independent_review"
+    },
+    {
+      "id": "V14",
+      "knowledge_id": "O03",
+      "note": "must not là cấm; do not have to là không bắt buộc.",
+      "status": "needs_independent_review"
+    }
+  ]
+}

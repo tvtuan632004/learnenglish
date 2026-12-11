@@ -38,8 +38,8 @@ class AuthSession(Base):
 class ContentItem(Base):
     __tablename__ = "content_items"
     __table_args__ = (
-        CheckConstraint("kind IN ('lesson','example','vocabulary','tip','question')", name="ck_content_kind"),
-        CheckConstraint("status = 'demo'", name="ck_content_demo_only"),
+        CheckConstraint("kind IN ('lesson','example','vocabulary','tip','question','topic','formula','source','category')", name="ck_content_kind"),
+        CheckConstraint("status IN ('demo','needs_review')", name="ck_content_status"),
     )
 
     id: Mapped[str] = mapped_column(String(64), primary_key=True)
@@ -54,7 +54,7 @@ class ContentItem(Base):
 class ContentLink(Base):
     __tablename__ = "content_links"
     __table_args__ = (
-        CheckConstraint("relation IN ('prerequisite','example','question','tip','vocabulary')", name="ck_content_relation"),
+        CheckConstraint("relation IN ('prerequisite','example','question','tip','vocabulary','parent','formula','category','source_topic','source_context')", name="ck_content_relation"),
         CheckConstraint("ordinal >= 0", name="ck_content_ordinal"),
     )
 
@@ -62,3 +62,12 @@ class ContentLink(Base):
     relation: Mapped[str] = mapped_column(String(24), primary_key=True)
     target_id: Mapped[str] = mapped_column(ForeignKey("content_items.id"), primary_key=True)
     ordinal: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class ContentAlias(Base):
+    """A retired content ID that now resolves to a stable item."""
+
+    __tablename__ = "content_aliases"
+
+    alias_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    item_id: Mapped[str] = mapped_column(ForeignKey("content_items.id"), nullable=False)

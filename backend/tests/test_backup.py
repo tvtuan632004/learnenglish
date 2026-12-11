@@ -171,6 +171,6 @@ def test_admin_api_and_migration_safety(storage, tmp_path, monkeypatch):
         assert connection.execute("SELECT version_num FROM alembic_version").fetchone()[0] == "0001_foundation"
     migrate_existing(old_settings)
     with closing(sqlite3.connect(old_database)) as connection:
-        assert connection.execute("SELECT version_num FROM alembic_version").fetchone()[0] == "0003_demo_content"
+        assert connection.execute("SELECT version_num FROM alembic_version").fetchone()[0] == "0004_knowledge_package"
     safety = next(item for item in BackupManager(old_settings).list_backups() if item.kind == "pre-migration")
     assert safety.revision == "0001_foundation"

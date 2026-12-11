@@ -24,7 +24,7 @@ from app.config import BACKEND_DIR, Settings
 
 logger = logging.getLogger("english_workspace.backup")
 _backup_lock = RLock()
-_KINDS = {"automatic", "manual", "pre-migration", "pre-restore"}
+_KINDS = {"automatic", "manual", "pre-migration", "pre-restore", "pre-import"}
 _ID_PATTERN = re.compile(r"^[a-z-]+-[0-9TZ]+-[0-9a-f]{8}$")
 
 
