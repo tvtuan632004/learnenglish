@@ -33,6 +33,8 @@ Open [the local site](http://127.0.0.1:5173). The health endpoint is [here](http
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\stop.ps1
 ```
 
+`stop.ps1` finds this project's server process trees (uv/npm launchers included) by their paths, asks them to shut down with Ctrl+Break, force-stops only what is left after 10 seconds, and reports success only when both ports are free. It is safe to run repeatedly and never touches other Python or Node programs. `start.ps1` refuses to start while either port is in use.
+
 Optional configuration: copy `backend/.env.example` to `backend/.env` and `frontend/.env.example` to `frontend/.env`. Database and media paths are relative to `backend/` unless absolute. Configure verified SSD and HDD locations as needed; no drive letters are baked into source.
 
 ## Checks
@@ -48,6 +50,7 @@ npm.cmd --prefix frontend run lint
 npm.cmd --prefix frontend run typecheck
 npm.cmd --prefix frontend run build
 backend\.venv\Scripts\python.exe .\scripts\smoke.py --browser   # screenshots go to backend/runtime/screenshots
+backend\.venv\Scripts\python.exe .\scripts\lifecycle_check.py   # real start/stop on ports 8000/5173; leaves the app stopped
 ```
 
 ## Local tools
