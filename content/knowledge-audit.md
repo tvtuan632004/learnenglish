@@ -89,6 +89,13 @@ pending.
 
 ## Gaps and decisions before a publishable package
 
+**Demo-slice review (2026-12-11):** Product Owner approved the four lessons in
+`foundation-sample.md` for development demo use only. The present-simple and *be* rules
+were checked against the linked British Council explanations; EX-02's Vietnamese analysis
+was corrected to call *ready* a subject complement. The material still needs independent
+linguistic review before any official publication. The bounded demo importer may use this
+manuscript without deciding D3/D4 for the full knowledge base.
+
 1. Obtain the V0.6 Draft and Product Owner source materials. Compare them with V0.5 and
    this candidate taxonomy; record differences before fixing the curriculum or schema.
 2. Confirm source rights and accents for any externally supplied vocabulary/media.

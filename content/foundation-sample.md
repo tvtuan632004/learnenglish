@@ -92,7 +92,8 @@ không thêm `do/does` để đặt câu hỏi hoặc phủ định.
 - Khẳng định: `S + am/is/are + C` — chọn dạng *be* theo chủ ngữ.
 - Phủ định: `S + am/is/are + not + C` — `not` đứng sau *be*.
 - Nghi vấn: `Am/Is/Are + S + C?` — đảo *be* lên trước chủ ngữ.
-- Câu hỏi Wh: `Wh-word + am/is/are + S + C?` khi từ hỏi và ý nghĩa phù hợp.
+- Câu hỏi Wh: `Wh-word + am/is/are + S (+ C)?` — ví dụ `Why are you late?`, `Where is she?`;
+  khi từ hỏi thay cho bổ ngữ thì không còn `C` sau chủ ngữ.
 
 **Examples:** EX-02, EX-04, EX-05. Trong EX-04, *a student* định danh chủ ngữ *she*.
 Trong EX-05, *are* đứng trước *you* để hỏi tình trạng sẵn sàng.
@@ -114,7 +115,7 @@ thường xuyên. Cả hai thuộc hiện tại đơn nhưng dùng cách tạo c
 **Learning objective:** Diễn đạt thói quen hoặc sự thật chung; chia động từ ngôi ba số
 ít; dùng `do/does` trong câu phủ định và câu hỏi với động từ thường.
 
-**Overview:** Hiện tại đơn thường diễn tả thói quen và điều nhìn nhận là đúng nói
+**Overview:** Hiện tại đơn thường diễn tả thói quen và những điều được xem là đúng nói
 chung. Một trạng ngữ như *every day* có thể gợi ngữ cảnh, nhưng không tự động quyết
 định thì; người nói cần xét ý nghĩa câu.
 
@@ -131,8 +132,9 @@ thường thêm `-s/-es`; động từ kết thúc bằng phụ âm + `y` đổi
 - Nghi vấn: `Do/Does + S + V(base) + ...?`.
 - Câu hỏi Wh: `Wh-word + do/does + S + V(base) + ...?` khi hỏi về thành phần phù hợp.
 
-**Examples:** EX-01, EX-06, EX-07, EX-08, EX-09. EX-06 dùng *studies* vì chủ ngữ *she*;
-EX-07 và EX-08 dùng *study* sau *does*.
+**Examples:** EX-01, EX-03, EX-06, EX-07, EX-08, EX-09. EX-03 giữ *study* vì chủ ngữ
+*students* là số nhiều; EX-06 dùng *studies* vì chủ ngữ *she*; EX-07 và EX-08 dùng *study*
+sau *does*.
 
 **Comparison:** `She is a student` nói về danh tính; `She studies English` nói về
 hoạt động thường xuyên. Không dùng `does` với *be* là động từ chính trong mẫu cơ bản.
@@ -152,7 +154,7 @@ is content for the learner; word links identify the sampled sense, not every wor
 | ID | English · Vietnamese | Analysis in Vietnamese | Structure | Topic links | Vocabulary links | Level hint · Context |
 | --- | --- | --- | --- | --- | --- | --- |
 | EX-01 | **I study English.** · Tôi học tiếng Anh. | *I* là chủ ngữ/đại từ; *study* là động từ thường; *English* là tân ngữ. | S + V + O | G01-POS, G02-SENTENCE, G06-PRESENT-SIMPLE | V-STUDY-LEARN | Pre-A1 · học tập |
-| EX-02 | **The student is ready.** · Học sinh ấy đã sẵn sàng. | *The student* là chủ ngữ; *is* là động từ nối; *ready* là tính từ bổ nghĩa cho chủ ngữ. | S + be + C | G01-POS, G02-SENTENCE, G05-BE | V-STUDENT, V-READY | Pre-A1 · lớp học |
+| EX-02 | **The student is ready.** · Học sinh ấy đã sẵn sàng. | *The student* là chủ ngữ; *is* là động từ nối; *ready* là tính từ làm bổ ngữ cho chủ ngữ. | S + be + C | G01-POS, G02-SENTENCE, G05-BE | V-STUDENT, V-READY | Pre-A1 · lớp học |
 | EX-03 | **Students study.** · Học sinh học. | *Students* là chủ ngữ số nhiều; *study* là động từ; câu không cần tân ngữ. | S + V | G02-SENTENCE, G06-PRESENT-SIMPLE | V-STUDENT, V-STUDY-LEARN | Pre-A1 · học tập |
 | EX-04 | **She is a student.** · Cô ấy là học sinh. | *She* là chủ ngữ; *is* nối chủ ngữ với danh tính *a student*. | S + be + C | G05-BE | V-STUDENT | Pre-A1 · giới thiệu |
 | EX-05 | **Are you ready?** · Bạn đã sẵn sàng chưa? | *Are* đứng trước *you* để tạo câu hỏi về trạng thái. | be + S + C? | G05-BE | V-READY | Pre-A1 · giao tiếp |

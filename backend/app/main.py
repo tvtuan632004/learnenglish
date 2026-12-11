@@ -16,6 +16,7 @@ from app.demo import DEMO_CONTENT
 from app.auth_api import router as auth_router
 from app.backup import BackupWorker, app_run_lock
 from app.backup_api import router as backup_router
+from app.content_api import router as content_router
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 logger = logging.getLogger("english_workspace")
@@ -42,6 +43,7 @@ app.add_middleware(
 )
 app.include_router(auth_router)
 app.include_router(backup_router)
+app.include_router(content_router)
 
 
 def expected_revision() -> str:
