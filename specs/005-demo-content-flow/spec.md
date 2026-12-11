@@ -28,3 +28,11 @@
 ## Boundary and clarification
 
 This approval covers a development demo dataset, not an official knowledge publication or final CMS/package format. The broader D3/D4 decisions remain open for official content. No assessment scoring, progress tracking, prerequisite enforcement or vocabulary cycle is introduced here; those require later business-rule approval. The demo permits visiting all four lessons directly. The importer accepts this manuscript format for this bounded slice, not arbitrary third-party source files.
+
+## Increment: knowledge package v0.2 (Product Owner request, 2026-12-11)
+
+The Product Owner allowed importing `english_knowledge_v0_2.zip` (159 entries, 106 formulas, 34 examples, 13 exercises, 2 sources, 4 aliases, 14 validation notes) into the development DB for review. Copy in `content/packages/`.
+
+- **FR-008**: Reuse the 005 importer and tables (migration `0004_knowledge_package`). Keep the package IDs, `parent_id`, aliases and source references. Verify the zip's SQLite copy against the JSON; never use it as the app DB. Back up the DB before any changing import. Report overlaps with the demo lessons instead of merging them.
+- **FR-009**: Every package item stays `needs_review`; other statuses are refused. Knowledge API and UI are Admin-only (constitution VII); learners see a pending-review notice.
+- **FR-010**: Show the whole catalog grouped by `content/knowledge-taxonomy.json` (a proposed order, not CEFR), with learning methods and exercise types under Tips rather than Grammar. Topic pages show the theory, formulas, examples, children, practice, review notes and sources that exist, and label every missing part "Cần bổ sung". Nothing is invented.

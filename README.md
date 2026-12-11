@@ -44,6 +44,8 @@ $env:UV_CACHE_DIR = Join-Path (Get-Location) '.uv-cache'
 Push-Location backend
 uv run --group dev pytest -q --basetemp=.pytest-tmp
 uv run python -m app.content_cli preview   # validate the manuscript and diff it against the DB
+uv run python -m app.content_cli preview-knowledge --package ..\content\packages\english_knowledge_v0_2.json   # validate and diff a knowledge package
+uv run python -m app.content_cli import-knowledge --package ..\content\packages\english_knowledge_v0_2.json    # back up, then import as needs_review
 Pop-Location
 uv run --project backend alembic -c backend/alembic.ini upgrade head
 npm.cmd --prefix frontend run lint

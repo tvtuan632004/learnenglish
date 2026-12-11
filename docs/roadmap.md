@@ -78,7 +78,7 @@ Decisions are listed in the order the features need them. Proposed defaults are 
 
 **Approval update (2026-12-11):** The Product Owner approved D1: local CLI first Admin and password reset, seven-day revocable sessions, Admin/Learner roles, no public registration and localhost binding. D2 is also approved: configurable SSD/HDD paths, daily automatic backup with catch-up, 14 automatic copies, manual copies excluded from retention, and verified pre-migration/pre-restore safety. Features proceed in order 002 → 003 → 004; stop after 004 for UI review.
 
-**Implementation checkpoint (2026-12-11):** Features 002–004 are verified; final Editorial V4 UI acceptance by the Product Owner is pending. The Product Owner approved the four lessons in `content/foundation-sample.md` as development demo data, and the bounded 005 demo slice (`specs/005-demo-content-flow/`) is verified: import → SQLite → API → Grammar UI. D3/D4 remain open for the official content schema, package format and full CMS.
+**Implementation checkpoint (2026-12-11):** Features 002–004 are verified; final Editorial V4 UI acceptance by the Product Owner is pending. The Product Owner approved the four lessons in `content/foundation-sample.md` as development demo data, and the bounded 005 demo slice (`specs/005-demo-content-flow/`) is verified: import → SQLite → API → Grammar UI. D3/D4 remain open for the official content schema, package format and full CMS. Knowledge package v0.2 is imported into the dev DB as `needs_review` (Admin-only review); its taxonomy order is a proposal awaiting Product Owner review.
 
 | ID | Decision (Master Spec §17) | Needed by | Proposed default |
 | --- | --- | --- | --- |
