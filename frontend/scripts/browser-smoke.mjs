@@ -50,6 +50,7 @@ try {
   const routes = [
     ['/', 'A quieter place', 'home.png'],
     ['/grammar', 'Grammar, made clearer', 'grammar.png'],
+    ['/grammar/G02-SENTENCE', 'Sentence Foundations'],
     ['/grammar/G06-PRESENT-SIMPLE', 'Present Simple with ordinary verbs', 'grammar-lesson.png'],
     ['/vocabulary', 'This week', 'vocabulary.png'],
     ['/vocabulary/word', 'curious'],

@@ -15,3 +15,10 @@ I/II: bounded four-lesson demo; no invented unlock or completion rule. III: pyte
 ## Verification
 
 Run parser/validation and import tests on disposable DB, migration safety, all backend tests, frontend lint/type/build, HTTP and interactive browser smoke, Analyze/Converge and anti-bloat review. Run a local development import only against an explicitly configured disposable database; never infer the Product Owner's production path.
+
+## Implementation notes (2026-12-11)
+
+- The lesson item stores its own prose and structured formulas (`label`, `pattern`, `note_vi`) as controlled JSON. Examples, vocabulary senses, tips and questions are separate rows joined by `content_links`, so they are shared, not copied. Master Spec §13 forbids storing a whole lesson as one blob; the official 005 schema (after D3/D4) should promote formulas and question versions to their own tables.
+- Prose keeps `*emphasis*` and `` `pattern` `` markers; the frontend renders them as text only, never as HTML.
+- `start.ps1` runs the idempotent `import-demo` after the safe migration. A changed manuscript item reports a conflict and leaves the database unchanged, because no content versioning policy is approved yet.
+- Analyze/Converge: FR-001–FR-007 and SC-001–SC-004 trace to `backend/tests/test_content.py` and `frontend/scripts/browser-smoke.mjs`. Anti-bloat: no new dependency; one migration, two tables, one frontend module; the static Grammar fixture was removed.

@@ -4,7 +4,7 @@ Personal English-learning website. The approved stack is React, TypeScript and T
 
 ## Current state
 
-Foundation V0.1 and Features 002–003 provide a local frontend, API, SQLite migrations, Admin/Learner accounts, verified database backup/restore and a small fixture labelled Demo Content. There is no approved knowledge base, assessment engine or content editing yet. Product requirements are in [the Master Specification](docs/MASTER_SPEC.md), principles in [the constitution](.specify/memory/constitution.md), and the next features and open decisions in [the roadmap](docs/roadmap.md). Session state is in [the handoff](docs/handoff.md).
+Foundation V0.1 and Features 002–004 provide a local frontend, API, SQLite migrations, Admin/Learner accounts, verified database backup/restore and the Editorial UI baseline. The Feature 005 demo slice imports four Product Owner-approved demo Grammar lessons from `content/foundation-sample.md` into SQLite and shows them in Grammar with Vietnamese theory, formulas, bilingual examples and self-check practice. Vocabulary, Tips and Home still use a small fixture labelled Demo Content. There is no official knowledge base, assessment engine, progress tracking or content editor yet. Product requirements are in [the Master Specification](docs/MASTER_SPEC.md), principles in [the constitution](.specify/memory/constitution.md), and the next features and open decisions in [the roadmap](docs/roadmap.md). Session state is in [the handoff](docs/handoff.md).
 
 ## Start on Windows
 
@@ -27,7 +27,7 @@ Pop-Location
 
 For local password recovery, run `uv run python -m app.cli reset-password --username yourname` from `backend/`. Reset revokes all existing sessions for that account. Admins can create Learner accounts from Account; public registration is disabled.
 
-Open [the local site](http://127.0.0.1:5173). The health endpoint is [here](http://127.0.0.1:8000/api/health). The start script runs both processes in the background and writes logs under `backend/runtime/`. To stop them:
+Open [the local site](http://127.0.0.1:5173). The health endpoint is [here](http://127.0.0.1:8000/api/health). `start.ps1` migrates safely, imports the demo Grammar lessons if they are missing (re-running changes nothing), then runs both processes in the background and writes logs under `backend/runtime/`. To stop them:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\stop.ps1
@@ -41,6 +41,7 @@ Optional configuration: copy `backend/.env.example` to `backend/.env` and `front
 $env:UV_CACHE_DIR = Join-Path (Get-Location) '.uv-cache'
 Push-Location backend
 uv run --group dev pytest -q --basetemp=.pytest-tmp
+uv run python -m app.content_cli preview   # validate the manuscript and diff it against the DB
 Pop-Location
 uv run --project backend alembic -c backend/alembic.ini upgrade head
 npm.cmd --prefix frontend run lint

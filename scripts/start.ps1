@@ -9,6 +9,9 @@ try {
   try {
     uv run python -m app.storage_cli migrate
     if ($LASTEXITCODE -ne 0) { throw 'Database is unavailable or safety backup failed; server was not started.' }
+    # Idempotent: adds the approved demo lessons once; later runs report them unchanged.
+    uv run python -m app.content_cli import-demo | Out-Null
+    if ($LASTEXITCODE -ne 0) { Write-Warning 'Demo lessons were not imported; Grammar may be empty. See the error above.' }
   } finally {
     Pop-Location
   }
