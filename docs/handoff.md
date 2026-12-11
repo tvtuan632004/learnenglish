@@ -4,11 +4,11 @@ Updated: 2026-12-11 (Asia/Bangkok). The active feature's `tasks.md` is the progr
 
 ## Active checkpoint
 
-- Feature: `specs/002-account-auth` (D1 approved); tasks T001–T008 complete. Analyze and Converge are clean within 002. Commit the stable checkpoint, then activate 003.
+- Feature 002 is complete at commit `48071c7`. `specs/003-storage-backup` is active (D2 approved); T001 design is complete. Next: write red backup/recovery tests (T002).
 - Baseline: Foundation V0.1 and constitution v1.0.0 are complete on `master`. Product Owner approved D1/D2 and ordered 002 → 003 → 004, stopping after 004 for UI review.
 - Auth: local first-Admin/reset CLI, Argon2id, seven-day revocable cookie sessions, CSRF, login throttling, backend Admin/Learner authorization, login/account/logout UI. No public registration.
 - Verification: backend pytest 5 passed; Alembic `0002_accounts (head)`; frontend lint, typecheck and build passed; interactive Edge smoke passed login, reload, 12 routes, Admin provisioning, Learner view and logout. Screenshots are under ignored `backend/runtime/screenshots/`.
-- Next: specify and implement 003 Storage, Backup & Restore after the 002 checkpoint commit.
+- Next: implement and verify 003 in order, then 004 Editorial UI baseline; stop after 004 for Product Owner review.
 
 ## Operational notes
 
