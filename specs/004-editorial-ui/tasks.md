@@ -7,12 +7,12 @@
 
 ## Implementation
 
-- [ ] T003 Split dense `App.tsx` into shell, shared and screen modules while preserving the 12 routes and six main links.
-- [ ] T004 Format and consolidate `styles.css`, use Tailwind palette/layout consistently and improve type, spacing, contrast, focus and responsive behavior.
-- [ ] T005 Complete illustrative states and account/storage UI at desktop and narrow widths without inventing learning data or rules.
+- [X] T003 Split dense `App.tsx` into shell, shared and screen modules while preserving the 12 routes and six main links.
+- [X] T004 Format and consolidate `styles.css`, use Tailwind palette/layout consistently and improve type, spacing, contrast, focus and responsive behavior.
+- [X] T005 Complete illustrative states and account/storage UI at desktop and narrow widths without inventing learning data or rules.
 
 ## Verification and handoff
 
-- [ ] T006 Extend browser smoke for routes, roles, theme, keyboard, menu, overflow and screenshots; inspect screenshots directly.
-- [ ] T007 Run backend pytest, migrations, frontend lint/type/build, browser smoke and `git diff --check`; repair failures.
-- [ ] T008 Run Analyze, Converge and anti-bloat audit; update `docs/handoff.md`, checkpoint commit and deliver screenshot links for Product Owner review.
+- [X] T006 Extend browser smoke for routes, roles, theme, keyboard, menu, overflow and screenshots; inspect screenshots directly.
+- [X] T007 Run backend pytest, migrations, frontend lint/type/build, browser smoke and `git diff --check`; repair failures.
+- [X] T008 Run Analyze, Converge and anti-bloat audit; update `docs/handoff.md`, checkpoint commit and deliver screenshot links for Product Owner review.

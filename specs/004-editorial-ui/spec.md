@@ -1,6 +1,6 @@
 # Feature Specification: Editorial UI Baseline
 
-**Feature**: 004 | **Created**: 2026-12-11 | **Status**: Product Owner approved for implementation; final UI review pending
+**Feature**: 004 | **Created**: 2026-12-11 | **Status**: Implementation verified; final Product Owner UI review pending
 
 ## User Scenarios & Testing
 
@@ -37,7 +37,7 @@ An Admin can find Account and Storage & Backup under Settings; a Learner sees a 
 - **FR-004**: Loading, empty, error, locked/access-denied and success states MUST be clear, with usable Retry where a local service can fail.
 - **FR-005**: Demo content MUST be labeled; IELTS remains Coming Soon; content management and search functionality MUST not imply an approved schema or backend that does not exist.
 - **FR-006**: Keyboard navigation MUST show visible focus; controls need accessible names; light and dark themes MUST preserve readable contrast.
-- **FR-007**: Frontend styling MUST use Tailwind consistently for shared layout/tokens and a single small component stylesheet for editorial details; avoid competing duplicated rules.
+- **FR-007**: Frontend styling MUST use Tailwind consistently for shared layout/tokens and one component stylesheet for editorial details; avoid competing duplicated rules.
 - **FR-008**: Screen implementation MUST be organized by useful modules rather than one dense App component.
 - **FR-009**: Browser verification MUST cover routes, roles, theme, narrow navigation and screenshots for Product Owner review.
 

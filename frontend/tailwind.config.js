@@ -2,6 +2,6 @@
 export default {
   darkMode: 'class',
   content: ['./index.html', './src/**/*.{ts,tsx}'],
-  theme: { extend: { colors: { paper: '#FCFBF8', ivory: '#F2F1EC', forest: '#35664F', sage: '#E9EEE5', ink: '#272D29' } } },
+  theme: { extend: { colors: { paper: 'var(--paper)', ivory: 'var(--ivory)', forest: 'var(--forest)', sage: 'var(--sage)', ink: 'var(--ink)' } } },
   plugins: [],
 }

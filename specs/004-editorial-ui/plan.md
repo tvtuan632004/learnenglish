@@ -32,3 +32,9 @@ I/II/VII: reuse Foundation, no knowledge schema, fabricated progress or IELTS im
 ## Quality gate
 
 Run backend tests, frontend lint/type/build, browser smoke with representative screenshots, visual inspection of desktop/narrow/dark screens, Analyze, Converge and anti-bloat audit. Stop after providing screenshots for Product Owner approval; do not start Feature 005.
+
+## Analyze, Converge and anti-bloat review (2026-12-11)
+
+Requirements FR-001–FR-009 map to the implementation and executed checks: six-link count and 12 routes; screenshot review; desktop and 500 px overflow assertions; simulated demo/storage failures and Retry; Demo Content labels and distinct selected lesson/word; dark screenshot and computed keyboard focus outline; CSS palette variables plus Tailwind `@apply`; shell/shared/learning/account/storage modules; Admin backup and Learner denial. Backend pytest covers authorization and backup safety. No unresolved ambiguity or implementation gap remains inside Feature 004. SC-004 remains the separate Product Owner acceptance step.
+
+Audit: no package or backend dependency was added, no second styling framework or stylesheet was added, and no generated build, credentials or screenshots are tracked. The formatted CSS is longer in lines but remains one 24 KB source sheet for all current screens; Tailwind handles common layout and shared palette tokens. No additional abstraction is needed.

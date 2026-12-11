@@ -26,8 +26,9 @@ Earlier blocked states are kept in Git history: the specification was missing, a
 ## Workarounds
 
 - **Codex sandbox:** the default shell launcher once failed with `helper_unknown_error: setup refresh had errors`. Per-command escalated shells worked, and later sessions ran normally. The cause was not identified.
-- **pytest:** run it from `backend/` with `--basetemp=.pytest-tmp`, because the system temp folder can be unreachable.
+- **pytest:** use a workspace-local `--basetemp=.pytest-tmp` from the repo root or `backend/`, because the system temp folder can be unreachable. The Feature 004 run from the repo root passed 10 tests on 2026-12-11.
 - **Background servers:** servers started in one sandbox shell session were not reachable from another session's localhost. `scripts/smoke.py` therefore starts the servers, checks them and stops them within one process.
+- **Edge browser smoke:** the same-process script uses CDP and closes Edge before deleting its temporary profile. The Feature 004 interactive run passed 12 routes, role flows, error/Retry, keyboard, theme and narrow layout on 2026-12-11.
 
 ## Spec Kit setup record
 

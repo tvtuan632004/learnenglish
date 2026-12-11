@@ -78,7 +78,7 @@ Decisions are listed in the order the features need them. Proposed defaults are 
 
 **Approval update (2026-12-11):** The Product Owner approved D1: local CLI first Admin and password reset, seven-day revocable sessions, Admin/Learner roles, no public registration and localhost binding. D2 is also approved: configurable SSD/HDD paths, daily automatic backup with catch-up, 14 automatic copies, manual copies excluded from retention, and verified pre-migration/pre-restore safety. Features proceed in order 002 → 003 → 004; stop after 004 for UI review.
 
-**Implementation checkpoint (2026-12-11):** Features 002 and 003 are verified. Feature 004 is next. The Knowledge Engineering Batch 00/01 draft is recorded in `content/knowledge-audit.md` and `content/foundation-sample.md`; D3/D4 remain open, so Feature 005 is not yet unlocked.
+**Implementation checkpoint (2026-12-11):** Features 002 and 003 are verified. Feature 004 implementation and browser checks are complete; final Editorial V4 UI acceptance by the Product Owner is pending. The Knowledge Engineering Batch 00/01 draft is recorded in `content/knowledge-audit.md` and `content/foundation-sample.md`; D3/D4 remain open, so Feature 005 is not yet unlocked.
 
 | ID | Decision (Master Spec §17) | Needed by | Proposed default |
 | --- | --- | --- | --- |
