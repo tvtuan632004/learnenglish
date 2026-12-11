@@ -50,7 +50,7 @@ try {
   const routes = [
     ['/', 'A quieter place', 'home.png'],
     ['/grammar', 'Grammar, made clearer', 'grammar.png'],
-    ['/grammar/lesson', 'The present simple'],
+    ['/grammar/G06-PRESENT-SIMPLE', 'Present Simple with ordinary verbs', 'grammar-lesson.png'],
     ['/vocabulary', 'This week', 'vocabulary.png'],
     ['/vocabulary/word', 'curious'],
     ['/tips', 'SMALL IDEAS'],
@@ -74,8 +74,31 @@ try {
   await page.getByRole('link', { name: /reflect/ }).click()
   await page.getByRole('heading', { name: 'reflect' }).waitFor()
   await page.goto(`${base}/grammar`, { waitUntil: 'domcontentloaded' })
-  await page.getByRole('link', { name: /Building better sentences/ }).click()
-  await page.getByRole('heading', { name: 'Building better sentences' }).waitFor()
+  await page.locator('.library-row').first().waitFor()
+  assert.equal(await page.locator('.library-row').count(), 4)
+  await page.getByRole('link', { name: /Present forms of be/ }).click()
+  await page.getByRole('heading', { name: 'Present forms of be', level: 1 }).waitFor()
+  const body = await page.locator('body').innerText()
+  for (const text of ['Theory · Lý thuyết', 'S + am/is/are + C', 'Are you ready?', 'Bạn đã sẵn sàng chưa?', '/ˈred.i/', 'Check the main verb']) assert.ok(body.includes(text), `Lesson is missing ${text}`)
+  assert.ok(!body.includes('Đáp án mẫu:'), 'Sample answers must stay hidden before an answer is submitted')
+  const fill = page.getByRole('form', { name: 'Câu 1' })
+  await fill.getByRole('textbox').fill('are')
+  await fill.getByRole('button', { name: 'Kiểm tra' }).click()
+  await fill.getByText('Chưa khớp đáp án mẫu').waitFor()
+  await fill.getByRole('textbox').fill('is')
+  await fill.getByRole('button', { name: 'Kiểm tra' }).click()
+  await fill.getByText('Khớp đáp án mẫu').waitFor()
+  await page.getByRole('link', { name: /Bài tiếp: Present Simple/ }).click()
+  await page.getByRole('heading', { name: 'Present Simple with ordinary verbs', level: 1 }).waitFor()
+  await page.goto(`${base}/grammar/G01-POS`, { waitUntil: 'domcontentloaded' })
+  const choice = page.getByRole('form', { name: 'Câu 1' })
+  await choice.locator('label').filter({ hasText: 'B.' }).click()
+  assert.equal(await choice.getByRole('radio', { name: 'B. verb' }).isChecked(), true)
+  await choice.getByRole('button', { name: 'Kiểm tra' }).click()
+  await choice.getByText('Đáp án mẫu: B. verb').waitFor()
+  await page.screenshot({ path: fileURLToPath(new URL('grammar-practice.png', screenshots)), fullPage: true })
+  await page.goto(`${base}/grammar/G99-MISSING`, { waitUntil: 'domcontentloaded' })
+  await page.getByText('Không tìm thấy bài học.').waitFor()
   await page.route('**/api/demo', route => route.abort())
   await page.goto(base, { waitUntil: 'domcontentloaded' })
   await page.getByText('Could not reach the local service.').waitFor()
@@ -85,7 +108,7 @@ try {
   await page.goto(`${base}/storage-backup`, { waitUntil: 'domcontentloaded' })
   await page.getByRole('button', { name: 'Create manual backup' }).click()
   await page.getByText('Manual backup created and validated.').waitFor()
-  assert.match(await page.locator('body').innerText(), /manual/)
+  await page.locator('.backup-row strong', { hasText: 'manual' }).first().waitFor()
   await page.route('**/api/admin/backups', route => route.abort())
   await page.goto(`${base}/storage-backup`, { waitUntil: 'domcontentloaded' })
   await page.getByText('Storage status is unavailable.').waitFor()
@@ -101,10 +124,11 @@ try {
   await page.getByText('Grammar, made clearer.').waitFor()
   assert.equal(await page.locator('.sidebar-open').count(), 0)
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true, 'Grammar overflows narrow viewport')
-  for (const route of ['/vocabulary', '/account', '/storage-backup']) {
+  for (const route of ['/grammar/G05-BE', '/vocabulary', '/account', '/storage-backup']) {
     await page.goto(`${base}${route}`, { waitUntil: 'domcontentloaded' })
     await page.locator('.topbar .service-pill.connected').waitFor({ state: 'attached' })
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true, `${route} overflows narrow viewport`)
+    if (route === '/grammar/G05-BE') await page.screenshot({ path: fileURLToPath(new URL('grammar-lesson-narrow.png', screenshots)) })
     if (route === '/storage-backup') await page.screenshot({ path: fileURLToPath(new URL('storage-narrow.png', screenshots)) })
   }
   await page.goto(base, { waitUntil: 'domcontentloaded' })
@@ -138,7 +162,7 @@ try {
   await page.getByRole('link', { name: 'Account', exact: true }).first().click()
   await page.getByRole('button', { name: 'Sign out' }).click()
   await page.getByText('Good to see you.').waitFor()
-  console.log(`PASS: interactive login, reload, ${routes.length} routes, Admin provisioning, Learner view and logout`)
+  console.log(`PASS: interactive login, reload, ${routes.length} routes, database Grammar library/lesson/practice, Admin provisioning, Learner view and logout`)
   console.log(`Screenshots: ${fileURLToPath(screenshots)}`)
 } finally {
   if (browser) {

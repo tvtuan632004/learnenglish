@@ -1,6 +1,7 @@
+import { useCallback, useEffect, useState } from 'react'
+
 export type DemoContent = {
   label: string
-  grammar: { title: string; category: string; minutes: number }[]
   vocabulary: { word: string; meaning: string; partOfSpeech: string }[]
   tip: { title: string; text: string }
 }
@@ -14,11 +15,23 @@ export type StorageStatus = {
   automatic_due: boolean; last_automatic: string | null
 }
 export type BackupItem = { id: string; kind: string; created_at: string; size: number; revision: string }
+
+export type LessonSummary = { id: string; title: string; category: string; level_hint: string; prerequisite_id: string | null; objective: string }
+export type Formula = { label: string | null; pattern: string | null; note_vi: string | null }
+export type Vocabulary = { id: string; lemma: string; ipa: string; part_of_speech: string; meaning_vi: string; usage: string }
+export type Example = { id: string; english: string; vietnamese: string; analysis_vi: string; pattern: string; context: string; vocabulary: Vocabulary[] }
+export type Question = { id: string; type: string; prompt: string; options: { key: string; text: string }[]; level_version: string }
+export type Lesson = LessonSummary & {
+  label: string; overview: string; theory: string; formulas: Formula[]; comparison: string | null; mistakes: string | null; summary: string
+  prerequisite: { id: string; title: string } | null; next: { id: string; title: string } | null
+  examples: Example[]; questions: Question[]; tips: { id: string; title: string; body: string }[]
+}
+export type PracticeResult = { matches_sample_answer: boolean; sample_answers: string[]; explanation_vi: string; note: string }
 const base = import.meta.env.VITE_API_BASE_URL || ''
 
 async function getJson<T>(path: string): Promise<T> {
   const response = await fetch(`${base}${path}`, { credentials: 'include', headers: { Accept: 'application/json' } })
-  if (!response.ok) throw new Error(`${path} returned ${response.status}`)
+  if (!response.ok) throw Object.assign(new Error(`${path} returned ${response.status}`), { status: response.status })
   return response.json() as Promise<T>
 }
 
@@ -39,6 +52,10 @@ export const createLearner = (username: string, password: string, csrf: string) 
 export const getStorage = () => getJson<StorageStatus>('/api/admin/storage')
 export const getBackups = () => getJson<{ items: BackupItem[] }>('/api/admin/backups')
 export const createManualBackup = (csrf: string) => postJson<BackupItem>('/api/admin/backups', {}, csrf)
+export const getLessons = () => getJson<{ label: string; items: LessonSummary[] }>('/api/demo/grammar').then(data => data.items)
+export const getLesson = (id: string) => getJson<Lesson>(`/api/demo/grammar/${encodeURIComponent(id)}`)
+export const checkPractice = (lessonId: string, questionId: string, answer: string, csrf: string) =>
+  postJson<PracticeResult>(`/api/demo/grammar/${encodeURIComponent(lessonId)}/questions/${encodeURIComponent(questionId)}/check`, { answer }, csrf)
 
 export async function loadFoundation(): Promise<{ health: Health; demo: DemoContent }> {
   const [health, demo] = await Promise.all([
@@ -48,3 +65,17 @@ export async function loadFoundation(): Promise<{ health: Health; demo: DemoCont
   if (health.status !== 'ok' || demo.label !== 'Demo Content') throw new Error('Local service is not ready')
   return { health, demo }
 }
+
+export type Loaded<T> = { kind: 'loading' } | { kind: 'error'; status?: number } | { kind: 'ready'; data: T }
+
+export function useLoaded<T>(load: () => Promise<T>): [Loaded<T>, () => void] {
+  const [state, setState] = useState<Loaded<T>>({ kind: 'loading' })
+  const run = useCallback(() => {
+    setState({ kind: 'loading' })
+    load().then(data => setState({ kind: 'ready', data })).catch((error: { status?: number }) => setState({ kind: 'error', status: error.status }))
+  }, [load])
+  useEffect(() => { run() }, [run])
+  return [state, run]
+}
+
+export const splitTitle = (title: string) => { const [english, vietnamese] = title.split(' / '); return { english, vietnamese } }

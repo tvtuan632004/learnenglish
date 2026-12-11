@@ -66,6 +66,7 @@ def main(with_browser: bool) -> None:
             [str(PYTHON), "-m", "alembic", "-c", "backend/alembic.ini", "upgrade", "head"],
             cwd=ROOT, env=env, check=True, capture_output=True,
         )
+        subprocess.run([str(PYTHON), "-m", "app.content_cli", "import-demo"], cwd=BACKEND, env=env, check=True, capture_output=True)
         subprocess.run(
             [str(PYTHON), "-m", "app.cli", "create-admin", "--username", "smoke_admin", "--password-stdin"],
             cwd=BACKEND, env=env, input=password + "\n", text=True, check=True, capture_output=True,

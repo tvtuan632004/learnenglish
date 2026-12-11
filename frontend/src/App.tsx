@@ -4,8 +4,9 @@ import { ArrowRight, BookOpen, ChevronDown, ChevronRight, Database, Feather, Hom
 import { getAccount, loadFoundation, type AuthState } from './api'
 import { SectionHeading, type LoadState, type Theme } from './ui'
 import { LoginPage, AccountPage } from './AccountPages'
-import { HomePage, GrammarPage, GrammarLesson, VocabularyPage, WordPage, TipsPage, MyLearning, ContentPage } from './LearningPages'
+import { HomePage, VocabularyPage, WordPage, TipsPage, MyLearning, ContentPage } from './LearningPages'
 import { StoragePage } from './StoragePage'
+import { GrammarPage, GrammarLesson } from './GrammarPages'
 
 const mainLinks = [
   { to: '/', label: 'Home', icon: Home },
@@ -53,8 +54,8 @@ function App() {
     <main className="main-area"><div className="topbar"><div className="breadcrumb"><span>English Workspace</span><ChevronRight size={14} /><strong>{[...mainLinks, ...otherLinks].find(x => x.to === location.pathname)?.label || 'Lesson'}</strong></div><div className="topbar-right"><span className={`service-pill ${state.kind === 'ready' ? 'connected' : ''}`}><span className="status-dot" />{state.kind === 'ready' ? 'Local service ready' : state.kind === 'loading' ? 'Connecting' : 'Service offline'}</span><Link to="/account" className="avatar" aria-label="Account">{auth.user.username.slice(0, 2).toUpperCase()}</Link></div></div>
       <div className="page-content"><Routes>
         <Route path="/" element={<HomePage state={state} demo={demo} retry={reload} />} />
-        <Route path="/grammar" element={<GrammarPage demo={demo} state={state} retry={reload} />} />
-        <Route path="/grammar/lesson" element={<GrammarLesson demo={demo} state={state} retry={reload} />} />
+        <Route path="/grammar" element={<GrammarPage />} />
+        <Route path="/grammar/:lessonId" element={<GrammarLesson csrf={auth.csrf_token} />} />
         <Route path="/vocabulary" element={<VocabularyPage demo={demo} state={state} retry={reload} />} />
         <Route path="/vocabulary/word" element={<WordPage demo={demo} state={state} retry={reload} />} />
         <Route path="/tips" element={<TipsPage demo={demo} state={state} retry={reload} />} />

@@ -2,6 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Georgia keeps the editorial look but lacks several Vietnamese letters (ế, ề, ố…);
+   those code points fall back to a local serif that has them. Final fonts await D8. */
+@font-face { font-family: 'EW Serif'; src: local('Georgia'); }
+@font-face { font-family: 'EW Serif'; font-style: italic; src: local('Georgia Italic'), local('Georgia-Italic'); }
+@font-face { font-family: 'EW Serif'; font-weight: 700; src: local('Georgia Bold'), local('Georgia-Bold'); }
+@font-face { font-family: 'EW Serif'; src: local('Cambria'), local('Times New Roman'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0323, U+1EA0-1EF9; }
+@font-face { font-family: 'EW Serif'; font-style: italic; src: local('Cambria Italic'), local('Times New Roman Italic'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0323, U+1EA0-1EF9; }
+@font-face { font-family: 'EW Serif'; font-weight: 700; src: local('Cambria Bold'), local('Times New Roman Bold'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0323, U+1EA0-1EF9; }
+
+
 :root {
   --paper: #FCFBF8;
   --ivory: #F2F1EC;
@@ -91,7 +101,7 @@ h1,h2,p {
 }
 
 .brand em {
-  font-family: Georgia,serif;
+  font-family: 'EW Serif',Georgia,serif;
   font-size: 18px;
   font-weight: 400;
 }
@@ -105,7 +115,7 @@ h1,h2,p {
   display: flex;
   align-items: center;
   justify-content: center;
-  font: italic 27px Georgia,serif;
+  font: italic 27px 'EW Serif',Georgia,serif;
 }
 
 .brand-mark span {
@@ -182,7 +192,7 @@ h1,h2,p {
 }
 
 .sidebar-note p {
-  font: italic 14px/1.32 Georgia,serif;
+  font: italic 14px/1.32 'EW Serif',Georgia,serif;
   margin: 0;
 }
 
@@ -309,7 +319,7 @@ h1,h2,p {
 }
 
 .home-hero h1,.section-heading h1,.article h1,.word-detail h1 {
-  font: normal 49px/1.12 Georgia,serif;
+  font: normal 49px/1.12 'EW Serif',Georgia,serif;
   letter-spacing: -.055em;
   margin-bottom: 16px;
 }
@@ -397,7 +407,7 @@ h1,h2,p {
 }
 
 .art-circle span {
-  font: 31px/1.2 Georgia,serif;
+  font: 31px/1.2 'EW Serif',Georgia,serif;
   text-align: center;
   color: #5d7d62;
   letter-spacing: -.04em;
@@ -439,7 +449,7 @@ h1,h2,p {
 }
 
 .row-heading h2,.explore-strip h2 {
-  font: normal 29px Georgia,serif;
+  font: normal 29px 'EW Serif',Georgia,serif;
   letter-spacing: -.04em;
   margin: 0;
 }
@@ -517,7 +527,7 @@ h1,h2,p {
 }
 
 .lesson-row strong {
-  font: normal 19px Georgia,serif;
+  font: normal 19px 'EW Serif',Georgia,serif;
 }
 
 .lesson-row em {
@@ -530,13 +540,13 @@ h1,h2,p {
 }
 
 .quote-block>span,.detail-symbol {
-  font: 65px Georgia,serif;
+  font: 65px 'EW Serif',Georgia,serif;
   color: #bfd0bc;
   line-height: .7;
 }
 
 .quote-block p {
-  font: italic 22px/1.35 Georgia,serif;
+  font: italic 22px/1.35 'EW Serif',Georgia,serif;
   letter-spacing: -.02em;
   margin: 8px 0 16px;
 }
@@ -609,7 +619,7 @@ h1,h2,p {
 }
 
 .content-heading {
-  font: normal 20px Georgia,serif;
+  font: normal 20px 'EW Serif',Georgia,serif;
   padding-bottom: 14px;
   border-bottom: 1px solid #e4e9e0;
 }
@@ -633,7 +643,7 @@ h1,h2,p {
 
 .list-number {
   color: #9cad9d;
-  font: 17px Georgia,serif;
+  font: 17px 'EW Serif',Georgia,serif;
 }
 
 .library-row>span:nth-child(2) {
@@ -644,7 +654,7 @@ h1,h2,p {
 }
 
 .library-row strong {
-  font: 22px Georgia,serif;
+  font: 22px 'EW Serif',Georgia,serif;
 }
 
 .read-time {
@@ -691,7 +701,7 @@ h1,h2,p {
 }
 
 .article-lead {
-  font: 20px/1.55 Georgia,serif;
+  font: 20px/1.55 'EW Serif',Georgia,serif;
   color: #657568;
 }
 
@@ -702,7 +712,7 @@ h1,h2,p {
 }
 
 .article h2 {
-  font: 27px Georgia,serif;
+  font: 27px 'EW Serif',Georgia,serif;
   margin: 30px 0 13px;
 }
 
@@ -720,7 +730,7 @@ h1,h2,p {
 }
 
 .example-block p {
-  font: italic 19px Georgia,serif;
+  font: italic 19px 'EW Serif',Georgia,serif;
   margin: 11px 0 0;
 }
 
@@ -757,7 +767,7 @@ h1,h2,p {
 }
 
 .week-banner h2 {
-  font: 32px Georgia,serif;
+  font: 32px 'EW Serif',Georgia,serif;
   margin: 12px 0;
 }
 
@@ -768,7 +778,7 @@ h1,h2,p {
 }
 
 .week-banner>span {
-  font: 34px Georgia,serif;
+  font: 34px 'EW Serif',Georgia,serif;
   color: #d5e5d9;
 }
 
@@ -799,7 +809,7 @@ h1,h2,p {
 }
 
 .word-card strong {
-  font: 28px Georgia,serif;
+  font: 28px 'EW Serif',Georgia,serif;
   margin-top: 20px;
 }
 
@@ -836,7 +846,7 @@ h1,h2,p {
 }
 
 .pronunciation {
-  font: italic 17px Georgia,serif;
+  font: italic 17px 'EW Serif',Georgia,serif;
   color: #839085;
 }
 
@@ -847,7 +857,7 @@ h1,h2,p {
 }
 
 .definition p {
-  font: 23px/1.5 Georgia,serif;
+  font: 23px/1.5 'EW Serif',Georgia,serif;
 }
 
 .word-detail aside {
@@ -858,7 +868,7 @@ h1,h2,p {
 }
 
 .word-detail aside p {
-  font: italic 22px/1.4 Georgia,serif;
+  font: italic 22px/1.4 'EW Serif',Georgia,serif;
   color: #53705b;
 }
 
@@ -872,7 +882,7 @@ h1,h2,p {
 }
 
 .tip-feature h2 {
-  font: 32px Georgia,serif;
+  font: 32px 'EW Serif',Georgia,serif;
   margin: 20px 0 12px;
 }
 
@@ -915,7 +925,7 @@ h1,h2,p {
 }
 
 .empty-feature h2 {
-  font: 28px Georgia,serif;
+  font: 28px 'EW Serif',Georgia,serif;
   margin: 22px 0 10px;
 }
 
@@ -1239,7 +1249,7 @@ a:focus-visible,button:focus-visible {
 }
 
 .auth-intro h1 {
-  font: normal clamp(40px,5vw,68px)/1.12 Georgia,serif;
+  font: normal clamp(40px,5vw,68px)/1.12 'EW Serif',Georgia,serif;
   letter-spacing: -.05em;
   margin: 26px 0 20px;
 }
@@ -1254,7 +1264,7 @@ a:focus-visible,button:focus-visible {
 }
 
 .auth-quote {
-  font: italic 20px Georgia,serif;
+  font: italic 20px 'EW Serif',Georgia,serif;
   color: #5c7a63;
   margin-top: auto;
 }
@@ -1271,7 +1281,7 @@ a:focus-visible,button:focus-visible {
 }
 
 .auth-form h2,.admin-form h2 {
-  font: normal 34px Georgia,serif;
+  font: normal 34px 'EW Serif',Georgia,serif;
   margin: 12px 0;
 }
 
@@ -1385,7 +1395,7 @@ a:focus-visible,button:focus-visible {
 }
 
 .storage-actions h2 {
-  font: normal 28px Georgia,serif;
+  font: normal 28px 'EW Serif',Georgia,serif;
   margin: 5px 0 10px;
 }
 
@@ -1506,4 +1516,325 @@ a:focus-visible,button:focus-visible {
 .library-row small,
 .word-card small {
   color: #566b5c;
+}
+
+/* Database-backed Grammar lesson (Feature 005 demo slice) */
+.library-vi {
+  font-size: 13px;
+  color: #5d7263;
+  font-style: normal;
+}
+
+.lesson-vi-title {
+  font: italic 22px 'EW Serif',Georgia,serif;
+  color: var(--forest);
+  margin: -6px 0 18px;
+}
+
+.lesson-prereq {
+  font-size: 13px;
+  color: #566b5c;
+}
+
+.lesson-prereq a,.lesson-section a {
+  color: var(--forest);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lesson-section {
+  scroll-margin-top: 24px;
+}
+
+.lesson-section>p,.formula-row p,.tip-note p,.practice-card p {
+  color: #4d5e52;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.article code {
+  font-family: Consolas,'Cascadia Mono',monospace;
+  font-size: .92em;
+  background: var(--ivory);
+  border-radius: 4px;
+  padding: 1px 5px;
+  color: #2f5a45;
+}
+
+.article em {
+  color: inherit;
+}
+
+.formula-list {
+  border-top: 1px solid #e4e9e0;
+}
+
+.formula-row {
+  display: grid;
+  grid-template-columns: 110px minmax(0,1fr);
+  column-gap: 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e4e9e0;
+}
+
+.formula-row small {
+  grid-column: 1;
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #5d7263;
+  padding-top: 6px;
+}
+
+.formula-row .formula-pattern,.formula-row p {
+  grid-column: 2;
+}
+
+.article .formula-pattern {
+  justify-self: start;
+  font-size: 17px;
+  background: var(--sage);
+  padding: 6px 12px;
+}
+
+.formula-row p {
+  margin: 8px 0 0;
+}
+
+.formula-row.no-label {
+  grid-template-columns: minmax(0,1fr);
+}
+
+.formula-row.no-label .formula-pattern,.formula-row.no-label p {
+  grid-column: 1;
+}
+
+.example-block p.example-vi {
+  font: 15px 'Segoe UI',Arial,sans-serif;
+  color: #3f5a47;
+  margin-top: 6px;
+}
+
+.example-block p.example-analysis {
+  font: 14px/1.75 'Segoe UI',Arial,sans-serif;
+  color: #4d5e52;
+}
+
+.example-words {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px dashed #b9c9b8;
+  font-size: 13px;
+  color: #4d5e52;
+}
+
+.example-words li {
+  margin: 4px 0;
+}
+
+.ipa {
+  font-family: 'Segoe UI','Lucida Sans Unicode',sans-serif;
+  color: var(--forest);
+}
+
+.mistake-note {
+  border-left: 3px solid #c58b6a;
+  padding-left: 16px;
+}
+
+.tip-note {
+  display: flex;
+  gap: 14px;
+  background: var(--ivory);
+  border-radius: 6px;
+  padding: 18px 20px;
+  color: var(--forest);
+}
+
+.tip-note strong {
+  color: var(--ink);
+}
+
+.tip-note p {
+  margin: 6px 0 0;
+}
+
+.practice-intro {
+  font-size: 13px !important;
+  color: #566b5c !important;
+}
+
+.practice-card {
+  border: 1px solid #dfe6dc;
+  border-radius: 8px;
+  padding: 20px 22px;
+  margin: 16px 0;
+}
+
+.practice-card small {
+  font-size: 10px;
+  letter-spacing: .1em;
+  color: #5d7263;
+}
+
+.practice-prompt {
+  margin: 8px 0 14px;
+  color: var(--ink) !important;
+}
+
+.practice-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.practice-options label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #cfd9cc;
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.practice-options label.selected {
+  border-color: var(--forest);
+  background: var(--sage);
+}
+
+.practice-options label:focus-within {
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
+}
+
+.practice-options input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.practice-input {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid #cfd9cc;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 15px;
+  margin-bottom: 14px;
+  background: white;
+  color: var(--ink);
+}
+
+.practice-card .primary-button {
+  border: 0;
+}
+
+.practice-card .primary-button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.practice-feedback {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 6px;
+  background: var(--sage);
+}
+
+.practice-feedback.retry {
+  background: #f7ede6;
+}
+
+.practice-feedback strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.practice-feedback p {
+  margin: 6px 0 0;
+  font-size: 14px !important;
+}
+
+.practice-error {
+  color: #a3412c !important;
+  font-size: 13px !important;
+}
+
+.lesson-pager {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid #e4e9e0;
+}
+
+.dark .lesson-section>p,.dark .formula-row p,.dark .tip-note p,.dark .practice-card p,.dark .example-block p.example-analysis,.dark .example-words,.dark .lesson-prereq,.dark .library-vi {
+  color: #c5d5c8;
+}
+
+.dark .lesson-vi-title,.dark .ipa,.dark .lesson-prereq a,.dark .lesson-section a,.dark .example-block p.example-vi {
+  color: #aed8b8;
+}
+
+.dark .article code {
+  background: #2c3a30;
+  color: #cfe8d5;
+}
+
+.dark .tip-note {
+  background: #26332a;
+  color: #aed8b8;
+}
+
+.dark .tip-note strong,.dark .practice-prompt {
+  color: var(--ivory) !important;
+}
+
+.dark .practice-card,.dark .formula-list,.dark .formula-row,.dark .lesson-pager {
+  border-color: #3c4e40;
+}
+
+.dark .practice-options label {
+  border-color: #4a5f4f;
+}
+
+.dark .practice-options label.selected,.dark .practice-feedback {
+  background: #294333;
+}
+
+.dark .practice-feedback.retry {
+  background: #45352b;
+}
+
+.dark .practice-input {
+  background: #1d2520;
+  border-color: #4a5f4f;
+  color: var(--ivory);
+}
+
+.dark .formula-row small,.dark .practice-card small {
+  color: #b7c9ba;
+}
+
+@media(max-width:760px) {
+  .formula-row {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .formula-row small,.formula-row .formula-pattern,.formula-row p {
+    grid-column: 1;
+  }
+  .article .formula-pattern {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 }
