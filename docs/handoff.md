@@ -4,6 +4,7 @@ Updated: 2026-12-11 (Asia/Bangkok). The active feature's `tasks.md` is the progr
 
 ## Active checkpoint
 
+- **Content reality:** the running app has no approved knowledge library, content schema, CMS import or published lessons. Its learning screens use only hardcoded `backend/app/demo.py` fixture data. `content/foundation-sample.md` is an unpublished manuscript, not application content. Do not describe Features 002–004 as completing the learning product.
 - Features 002 and 003 are complete. Feature 004 Editorial UI Baseline implementation is verified; `specs/004-editorial-ui/tasks.md` is complete through T008. Analyze/Converge found no implementation gap. Product Owner screenshot review is the next step and final UI acceptance is pending. Stop here; do not start Feature 005.
 - Baseline: Foundation V0.1 and constitution v1.0.0 are complete on `master`. Product Owner approved D1/D2 and ordered 002 → 003 → 004, stopping after 004 for UI review.
 - Auth: local first-Admin/reset CLI, Argon2id, seven-day revocable cookie sessions, CSRF, login throttling, backend Admin/Learner authorization, login/account/logout UI. No public registration.
