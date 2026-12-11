@@ -1,4 +1,5 @@
 import logging
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from alembic.config import Config
@@ -13,11 +14,25 @@ from app.config import BACKEND_DIR, get_settings
 from app.database import open_existing_database
 from app.demo import DEMO_CONTENT
 from app.auth_api import router as auth_router
+from app.backup import BackupWorker, app_run_lock
+from app.backup_api import router as backup_router
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 logger = logging.getLogger("english_workspace")
 
-app = FastAPI(title="English Workspace Foundation API", version="0.1.0")
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    settings = get_settings()
+    with app_run_lock(settings):
+        worker = BackupWorker(settings)
+        worker.start()
+        try:
+            yield
+        finally:
+            worker.stop()
+
+
+app = FastAPI(title="English Workspace Foundation API", version="0.1.0", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[get_settings().cors_origin],
@@ -26,6 +41,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.include_router(auth_router)
+app.include_router(backup_router)
 
 
 def expected_revision() -> str:

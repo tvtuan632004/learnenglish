@@ -60,6 +60,12 @@ def admin_identity(identity: Identity = Depends(require_csrf)) -> Identity:
     return identity
 
 
+def admin_read_identity(identity: Identity = Depends(current_identity)) -> Identity:
+    if identity.user.role != "admin":
+        raise HTTPException(status_code=403, detail="Admin access required")
+    return identity
+
+
 def identity_payload(identity: Identity) -> dict:
     return {"user": PublicUser.model_validate(identity.user, from_attributes=True).model_dump(), "csrf_token": identity.session.csrf_token}
 

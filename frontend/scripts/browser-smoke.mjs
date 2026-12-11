@@ -32,7 +32,7 @@ try {
   page.on('response', response => { if (response.url().includes('/api/auth/login')) console.error('Login HTTP status:', response.status()) })
   page.on('requestfailed', request => { if (request.url().includes('/api/')) console.error('API request failed:', request.url(), request.failure()?.errorText) })
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto(base)
+  await page.goto(base, { waitUntil: 'domcontentloaded' })
   await page.getByText('Good to see you.').waitFor()
   await page.screenshot({ path: fileURLToPath(new URL('auth-login.png', screenshots)) })
   await page.getByLabel('Username').fill(process.env.EW_SMOKE_USERNAME)
@@ -57,22 +57,27 @@ try {
     ['/my-learning', 'My Learning'],
     ['/content-management', 'Content Management'],
     ['/settings', 'Appearance'],
-    ['/storage-backup', 'Database connection'],
+    ['/storage-backup', 'Backup location', 'storage.png'],
     ['/account', 'Your account'],
   ]
   for (const [route, expected, screenshot] of routes) {
-    await page.goto(`${base}${route}`)
+    await page.goto(`${base}${route}`, { waitUntil: 'domcontentloaded' })
     await page.getByText('Local service ready').waitFor()
+    await page.getByText(expected).first().waitFor()
     assert.match(await page.locator('body').textContent(), new RegExp(expected))
     if (screenshot) await page.screenshot({ path: fileURLToPath(new URL(screenshot, screenshots)) })
   }
+  await page.goto(`${base}/storage-backup`, { waitUntil: 'domcontentloaded' })
+  await page.getByRole('button', { name: 'Create manual backup' }).click()
+  await page.getByText('Manual backup created and validated.').waitFor()
+  assert.match(await page.locator('body').innerText(), /manual/)
   await page.setViewportSize({ width: 500, height: 844 })
-  await page.goto(base)
+  await page.goto(base, { waitUntil: 'domcontentloaded' })
   await page.getByText('Demo Content').first().waitFor()
   await page.screenshot({ path: fileURLToPath(new URL('home-narrow.png', screenshots)) })
   await page.setViewportSize({ width: 1440, height: 900 })
 
-  await page.goto(`${base}/account`)
+  await page.goto(`${base}/account`, { waitUntil: 'domcontentloaded' })
   await page.getByLabel('Username').fill('smoke_learner')
   await page.getByLabel('Initial password').fill(process.env.EW_SMOKE_LEARNER_PASSWORD)
   await page.getByRole('button', { name: 'Create Learner' }).click()
@@ -83,8 +88,11 @@ try {
   await page.getByLabel('Password').fill(process.env.EW_SMOKE_LEARNER_PASSWORD)
   await page.getByRole('button', { name: 'Sign in' }).click()
   await page.getByText('Local service ready').waitFor()
-  await page.goto(`${base}/account`)
+  await page.goto(`${base}/account`, { waitUntil: 'domcontentloaded' })
   assert.equal(await page.getByRole('button', { name: 'Create Learner' }).count(), 0)
+  await page.goto(`${base}/storage-backup`, { waitUntil: 'domcontentloaded' })
+  await page.getByText('Admin access required.').waitFor()
+  await page.goto(`${base}/account`, { waitUntil: 'domcontentloaded' })
   await page.getByRole('button', { name: 'Sign out' }).click()
   await page.getByText('Good to see you.').waitFor()
   console.log(`PASS: interactive login, reload, ${routes.length} routes, Admin provisioning, Learner view and logout`)

@@ -5,7 +5,7 @@ import {
   Feather, Home, Layers3, Lightbulb, Menu, Moon, RotateCcw, Settings2, Shield,
   Sparkles, Sun, UserRound, X,
 } from 'lucide-react'
-import { createLearner, getAccount, loadFoundation, signIn, signOut, type AuthState, type DemoContent, type Health } from './api'
+import { createLearner, createManualBackup, getAccount, getBackups, getStorage, loadFoundation, signIn, signOut, type AuthState, type BackupItem, type DemoContent, type Health, type StorageStatus } from './api'
 
 type LoadState = { kind: 'loading' } | { kind: 'error' } | { kind: 'ready'; health: Health; demo: DemoContent }
 type Theme = 'light' | 'dark'
@@ -78,7 +78,7 @@ function App() {
         <Route path="/account" element={<AccountPage auth={auth} onLogout={() => setAuth(null)} />} />
         <Route path="/settings" element={<SettingsPage theme={theme} setTheme={setTheme} />} />
         <Route path="/content-management" element={<ContentPage />} />
-        <Route path="/storage-backup" element={<StoragePage state={state} retry={reload} />} />
+        <Route path="/storage-backup" element={<StoragePage auth={auth} />} />
         <Route path="*" element={<ComingSoon title="Page not found" description="This page is not part of your workspace." />} />
       </Routes></div>
     </main>
@@ -154,7 +154,30 @@ function MyLearning() { return <><SectionHeading eyebrow="YOUR JOURNEY" title="M
 
 function ContentPage() { return <><SectionHeading eyebrow="WORKSPACE TOOLS" title="Content Management." detail="A future home for reviewed learning materials." /><div className="empty-feature"><span><BookOpen size={25} /></span><h2>Ready for the knowledge base.</h2><p>Import and editing tools will be shaped around the approved content schema. No official material has been added yet.</p><DemoLabel /></div></> }
 
-function StoragePage({ state, retry }: { state: LoadState; retry: () => void }) { return <><SectionHeading eyebrow="WORKSPACE TOOLS" title="Storage & Backup." detail="Local data paths can be configured through the backend environment file." /><div className="settings-panel"><div><Database size={20} /><span><strong>Database connection</strong><small>{state.kind === 'ready' ? `${state.health.database} · migration ${state.health.migration}` : 'Status unavailable'}</small></span><span className={`service-pill ${state.kind === 'ready' ? 'connected' : ''}`}>{state.kind === 'ready' ? 'Ready' : 'Not ready'}</span></div></div><EmptyContent state={state} retry={retry} /><div className="quiet-note"><CircleHelp size={18} /><p>Backup and restore workflows need storage locations and retention policy approval.</p></div></> }
+function StoragePage({ auth }: { auth: AuthState }) {
+  const [view, setView] = useState<{ storage: StorageStatus; backups: BackupItem[] } | null>(null)
+  const [phase, setPhase] = useState<'loading' | 'ready' | 'error'>('loading')
+  const [notice, setNotice] = useState('')
+  const refresh = () => {
+    setPhase('loading')
+    Promise.all([getStorage(), getBackups()])
+      .then(([storage, backups]) => { setView({ storage, backups: backups.items }); setPhase('ready') })
+      .catch(() => setPhase('error'))
+  }
+  useEffect(() => { if (auth.user.role === 'admin') refresh() }, [auth.user.role])
+  const makeBackup = async () => {
+    setNotice('')
+    try { await createManualBackup(auth.csrf_token); setNotice('Manual backup created and validated.'); refresh() }
+    catch { setNotice('Backup failed. Check the configured backup location.'); setPhase('error') }
+  }
+  if (auth.user.role !== 'admin') return <><SectionHeading eyebrow="WORKSPACE TOOLS" title="Storage & Backup." /><div className="empty-feature"><Shield size={25} /><h2>Admin access required.</h2><p>Storage and backup operations are available to Administrators only.</p></div></>
+  return <><SectionHeading eyebrow="WORKSPACE TOOLS" title="Storage & Backup." detail="A local safety net for your database, with paths configured in the backend environment file." />
+    {phase === 'loading' && <div className="message-panel" role="status"><span className="loading-dot" />Loading storage status…</div>}
+    {phase === 'error' && <div className="message-panel" role="alert"><strong>Storage status is unavailable.</strong><button className="text-button" onClick={refresh}><RotateCcw size={16} /> Retry</button></div>}
+    {notice && <p className={notice.startsWith('Backup failed') ? 'form-error' : 'form-success'} role="status">{notice}</p>}
+    {view && <><div className="settings-panel"><div><Database size={20} /><span><strong>Database</strong><small>{view.storage.database_path}</small></span><span className={`service-pill ${view.storage.database_available ? 'connected' : ''}`}>{view.storage.database_available ? 'Ready' : 'Missing'}</span></div><div><Database size={20} /><span><strong>Backup location</strong><small>{view.storage.backup_path}</small></span><span className={`service-pill ${view.storage.backup_available ? 'connected' : ''}`}>{view.storage.backup_available ? 'Available' : 'Unavailable'}</span></div><div><Feather size={20} /><span><strong>Media location</strong><small>{view.storage.media_path}</small></span></div></div><div className="storage-actions"><div><p className="eyebrow">DATABASE COPIES</p><h2>Backups</h2><p>Automatic copies run daily while the app is active. The newest 14 automatic copies are kept; manual copies stay until you remove them.</p></div><button className="primary-button" onClick={makeBackup}>Create manual backup <ArrowRight size={16} /></button></div><div className="storage-list">{view.backups.length === 0 ? <p>No backups yet.</p> : view.backups.map(item => <div className="backup-row" key={item.id}><span><strong>{item.kind}</strong><small>{new Date(item.created_at).toLocaleString()} · {Math.round(item.size / 1024)} KB · {item.revision}</small></span><code>{item.id}</code></div>)}</div><div className="quiet-note"><CircleHelp size={18} /><p>To restore, stop the app and run the local restore CLI with a backup ID. The CLI validates the copy and makes a safety backup first.</p></div></>}
+  </>
+}
 
 function SettingsPage({ theme, setTheme }: { theme: Theme; setTheme: (theme: Theme) => void }) { return <><SectionHeading eyebrow="MAKE IT YOURS" title="Settings." detail="Choose a comfortable reading appearance for this browser." /><div className="settings-panel"><div><Sun size={20} /><span><strong>Appearance</strong><small>Your selection is saved in this browser.</small></span><button className="choice-button" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>{theme === 'light' ? 'Light' : 'Dark'} <ChevronDown size={15} /></button></div>{settingsLinks.map(({ to, label, detail, icon: Icon }) => <Link to={to} key={to}><Icon size={20} /><span><strong>{label}</strong><small>{detail}</small></span><ChevronRight size={18} /></Link>)}</div></> }
 

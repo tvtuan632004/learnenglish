@@ -8,6 +8,12 @@ export type DemoContent = {
 export type Health = { status: 'ok' | 'degraded'; database: string; migration: string }
 export type Account = { id: number; username: string; role: 'admin' | 'learner' }
 export type AuthState = { user: Account; csrf_token: string }
+export type StorageStatus = {
+  database_path: string; media_path: string; backup_path: string
+  database_available: boolean; backup_available: boolean
+  automatic_due: boolean; last_automatic: string | null
+}
+export type BackupItem = { id: string; kind: string; created_at: string; size: number; revision: string }
 const base = import.meta.env.VITE_API_BASE_URL || ''
 
 async function getJson<T>(path: string): Promise<T> {
@@ -30,6 +36,9 @@ export const getAccount = () => getJson<AuthState>('/api/auth/me')
 export const signIn = (username: string, password: string) => postJson<AuthState>('/api/auth/login', { username, password })
 export const signOut = (csrf: string) => postJson<void>('/api/auth/logout', {}, csrf)
 export const createLearner = (username: string, password: string, csrf: string) => postJson<Account>('/api/admin/users', { username, password }, csrf)
+export const getStorage = () => getJson<StorageStatus>('/api/admin/storage')
+export const getBackups = () => getJson<{ items: BackupItem[] }>('/api/admin/backups')
+export const createManualBackup = (csrf: string) => postJson<BackupItem>('/api/admin/backups', {}, csrf)
 
 export async function loadFoundation(): Promise<{ health: Health; demo: DemoContent }> {
   const [health, demo] = await Promise.all([

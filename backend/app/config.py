@@ -9,6 +9,7 @@ BACKEND_DIR = Path(__file__).resolve().parents[1]
 class Settings(BaseSettings):
     database_path: Path = Path("runtime/english_workspace.sqlite3")
     media_path: Path = Path("runtime/media")
+    backup_path: Path = Path("runtime/backups")
     cors_origin: str = "http://127.0.0.1:5173"
 
     model_config = SettingsConfigDict(
@@ -20,6 +21,9 @@ class Settings(BaseSettings):
 
     def resolved_media_path(self) -> Path:
         return self._resolve(self.media_path)
+
+    def resolved_backup_path(self) -> Path:
+        return self._resolve(self.backup_path)
 
     @staticmethod
     def _resolve(path: Path) -> Path:

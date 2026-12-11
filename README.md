@@ -4,7 +4,7 @@ Personal English-learning website. The approved stack is React, TypeScript and T
 
 ## Current state
 
-Foundation V0.1 and Feature 002 provide a local frontend, API, SQLite migrations, Admin/Learner accounts and a small fixture labelled Demo Content. There is no official knowledge base, assessment engine or content editing yet. Product requirements are in [the Master Specification](docs/MASTER_SPEC.md), principles in [the constitution](.specify/memory/constitution.md), and the next features and open decisions in [the roadmap](docs/roadmap.md). Session state is in [the handoff](docs/handoff.md).
+Foundation V0.1 and Features 002–003 provide a local frontend, API, SQLite migrations, Admin/Learner accounts, verified database backup/restore and a small fixture labelled Demo Content. There is no approved knowledge base, assessment engine or content editing yet. Product requirements are in [the Master Specification](docs/MASTER_SPEC.md), principles in [the constitution](.specify/memory/constitution.md), and the next features and open decisions in [the roadmap](docs/roadmap.md). Session state is in [the handoff](docs/handoff.md).
 
 ## Start on Windows
 
@@ -14,6 +14,8 @@ From PowerShell in this directory:
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\start.ps1
 ```
+
+For a genuinely new installation with no database, add `-NewInstallation` to the setup command. Normal setup/start refuse a missing database. A pending migration of an existing database creates a validated `pre-migration` backup first; configure `EW_BACKUP_PATH` to the verified HDD location in `backend/.env` before relying on it.
 
 Create the first Admin locally after setup. The CLI prompts for a password without placing it in command arguments or shell history:
 

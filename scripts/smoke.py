@@ -57,7 +57,7 @@ def main(with_browser: bool) -> None:
         web_url = f"http://127.0.0.1:{web_port}"
         password = secrets.token_urlsafe(24) + "aA1!"
         learner_password = secrets.token_urlsafe(24) + "aA1!"
-        env = {**os.environ, "EW_DATABASE_PATH": str(database), "EW_CORS_ORIGIN": web_url, "EW_API_TARGET": api_url}
+        env = {**os.environ, "EW_DATABASE_PATH": str(database), "EW_BACKUP_PATH": str(Path(temporary) / "backups"), "EW_MEDIA_PATH": str(Path(temporary) / "media"), "EW_CORS_ORIGIN": web_url, "EW_API_TARGET": api_url}
         smoke_env = ROOT / "frontend" / ".env.smoke"
         if smoke_env.exists():
             raise RuntimeError("frontend/.env.smoke already exists; refusing to overwrite it")

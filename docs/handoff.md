@@ -4,15 +4,17 @@ Updated: 2026-12-11 (Asia/Bangkok). The active feature's `tasks.md` is the progr
 
 ## Active checkpoint
 
-- Feature 002 is complete at commit `48071c7`. `specs/003-storage-backup` is active (D2 approved); T001 design is complete. Next: write red backup/recovery tests (T002).
+- Features 002 and 003 are complete. Feature 003 implements configurable storage, consistent SQLite backups, daily catch-up, 14-copy automatic retention, safety-first migration/restore and protected Admin API/UI. `specs/003-storage-backup/tasks.md` is checked through T009.
 - Baseline: Foundation V0.1 and constitution v1.0.0 are complete on `master`. Product Owner approved D1/D2 and ordered 002 → 003 → 004, stopping after 004 for UI review.
 - Auth: local first-Admin/reset CLI, Argon2id, seven-day revocable cookie sessions, CSRF, login throttling, backend Admin/Learner authorization, login/account/logout UI. No public registration.
-- Verification: backend pytest 5 passed; Alembic `0002_accounts (head)`; frontend lint, typecheck and build passed; interactive Edge smoke passed login, reload, 12 routes, Admin provisioning, Learner view and logout. Screenshots are under ignored `backend/runtime/screenshots/`.
-- Next: implement and verify 003 in order, then 004 Editorial UI baseline; stop after 004 for Product Owner review.
+- Verification on 2026-12-11: backend pytest 10 passed; migration, restore, retention and permissions covered; frontend lint, typecheck and build passed; HTTP and interactive Edge smoke passed login, reload, 12 routes, Admin provisioning, manual backup, Learner view and logout. Analyze/Converge found no code-scope gaps; `git diff --check` passed. Screenshots are ignored under `backend/runtime/screenshots/`.
+- Next product feature: 004 Editorial UI baseline; stop after 004 for Product Owner review. Actual SSD/HDD deployment paths in `backend/.env` still need confirmation for that machine; development tests use temporary paths.
+- Knowledge Engineering Batch 00/01 is independently in progress: `content/knowledge-audit.md` inventories checked sources and candidate taxonomy, and `content/foundation-sample.md` contains four original draft lessons, nine shared examples, four vocabulary senses, one tip and eight questions. A read-only Python structural check passed on 2026-12-11 (IDs, references, table widths and prerequisite cycles). Human content review, D3/D4, the V0.6 Draft and Product Owner raw materials remain open; nothing is published or imported into the app.
 
 ## Operational notes
 
-- Git writes require official sandbox escalation and per-command `-c safe.directory=C:/Setup/EnglishWorkspace`; use local `Codex <codex@local>` identity for agent commits.
+- Use per-command `git -c safe.directory=C:/Setup/EnglishWorkspace`; use local `Codex <codex@local>` identity for agent commits. Do not change global Git security settings.
 - Use workspace-local `UV_CACHE_DIR`, `npm.cmd`, and pytest `--basetemp=.pytest-tmp`.
-- Feature 003 must prevent a missing database from being silently created by `start.ps1` and add backup safety before data-affecting migrations and restore.
+- Feature 003 prevents a missing database from being silently created by `start.ps1` and adds backup safety before migration and restore.
 - Do not start Features 005–011 without approved content schema and business rules. IELTS remains P1.
+- Knowledge next step: reconcile the V0.6 Draft and supplied materials with V0.5, review the foundation sample with a qualified reviewer, then specify the smallest CMS-compatible content schema. Do not treat this sample as an approved package.
