@@ -7,5 +7,4 @@ DEMO_CONTENT = {
         {"word": "reflect", "meaning": "to think carefully about something", "partOfSpeech": "verb"},
         {"word": "steady", "meaning": "regular and reliable", "partOfSpeech": "adjective"},
     ],
-    "tip": {"title": "A smaller daily practice", "text": "Return to one idea, then use it in a sentence of your own."},
 }

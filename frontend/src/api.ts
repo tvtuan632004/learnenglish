@@ -3,7 +3,6 @@ import { useCallback, useEffect, useState } from 'react'
 export type DemoContent = {
   label: string
   vocabulary: { word: string; meaning: string; partOfSpeech: string }[]
-  tip: { title: string; text: string }
 }
 
 export type Health = { status: 'ok' | 'degraded'; database: string; migration: string }
@@ -25,6 +24,18 @@ export type Lesson = LessonSummary & {
   label: string; overview: string; theory: string; formulas: Formula[]; comparison: string | null; mistakes: string | null; summary: string
   prerequisite: { id: string; title: string } | null; next: { id: string; title: string } | null
   examples: Example[]; questions: Question[]; tips: { id: string; title: string; body: string }[]
+}
+export type TopicSummary = { id: string; title_en: string; title_vi: string; origin: string; has_content: boolean; formulas: number; examples: number; exercises: number; children: number; parent_id: string | null }
+export type KnowledgeGroup = { id: string; code: string; title_en: string; title_vi: string; topics: TopicSummary[] }
+export type KnowledgeDetail = Omit<TopicSummary, 'formulas' | 'examples'> & {
+  status: string; content_vi: string; resolved_from: string | null; aliases: string[]
+  category: { id: string; code: string; area: 'grammar' | 'tips'; title_en: string; title_vi: string }
+  parent: TopicSummary | null; children: TopicSummary[]; previous: TopicSummary | null; next: TopicSummary | null
+  formulas: { id: string; kind: string; pattern: string }[]
+  examples: { id: string; english: string; vietnamese: string; origin: string | null }[]
+  questions: { id: string; type: string; prompt: string; origin: string | null }[]
+  review_notes: { id: string; note: string; status: string | null }[]
+  sources: { id: string; name: string; url: string; scope: string | null; author: string | null; relation: 'source_topic' | 'source_context' }[]
 }
 export type PracticeResult = { matches_sample_answer: boolean; sample_answers: string[]; explanation_vi: string; note: string }
 const base = import.meta.env.VITE_API_BASE_URL || ''
@@ -52,6 +63,10 @@ export const createLearner = (username: string, password: string, csrf: string) 
 export const getStorage = () => getJson<StorageStatus>('/api/admin/storage')
 export const getBackups = () => getJson<{ items: BackupItem[] }>('/api/admin/backups')
 export const createManualBackup = (csrf: string) => postJson<BackupItem>('/api/admin/backups', {}, csrf)
+export const getKnowledge = (area: 'grammar' | 'tips') => getJson<{ status: string; total: number; groups: KnowledgeGroup[] }>(`/api/knowledge?area=${area}`)
+export const getTopic = (id: string) => getJson<KnowledgeDetail>(`/api/knowledge/${encodeURIComponent(id)}`)
+export const checkTopicPractice = (topicId: string, questionId: string, answer: string, csrf: string) =>
+  postJson<PracticeResult>(`/api/knowledge/${encodeURIComponent(topicId)}/questions/${encodeURIComponent(questionId)}/check`, { answer }, csrf)
 export const getLessons = () => getJson<{ label: string; items: LessonSummary[] }>('/api/demo/grammar').then(data => data.items)
 export const getLesson = (id: string) => getJson<Lesson>(`/api/demo/grammar/${encodeURIComponent(id)}`)
 export const checkPractice = (lessonId: string, questionId: string, answer: string, csrf: string) =>

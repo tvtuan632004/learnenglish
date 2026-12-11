@@ -1,5 +1,5 @@
 import { Link, useSearchParams } from 'react-router-dom'
-import { ArrowRight, BookOpen, CircleHelp, Feather, Layers3, Lightbulb } from 'lucide-react'
+import { ArrowRight, BookOpen, CircleHelp, Feather, Layers3 } from 'lucide-react'
 import { getLessons, splitTitle, useLoaded, type DemoContent } from './api'
 import { DemoLabel, EmptyContent, SectionHeading, type LoadState } from './ui'
 
@@ -18,10 +18,6 @@ export function WordPage({ demo, state, retry }: { demo: DemoContent | null; sta
   const [search] = useSearchParams()
   const word = demo?.vocabulary.find(item => item.word === search.get('word')) || demo?.vocabulary[0]
   return <><Link to="/vocabulary" className="back-link">← Back to Vocabulary</Link><div className="word-detail"><div><DemoLabel /><p className="eyebrow">WORD DETAIL · SAMPLE</p><h1>{word?.word || 'Word detail'}</h1><p className="pronunciation">{word?.partOfSpeech || 'Vocabulary preview'}</p><EmptyContent state={state} retry={retry} />{word && <div className="definition"><small>MEANING</small><p>{word.meaning}.</p></div>}</div><aside><span className="detail-symbol">“</span><p>Every new word is another way to see the world.</p></aside></div><div className="quiet-note"><CircleHelp size={18} /><p>Examples, audio and review actions will follow the approved content and learning policies.</p></div></>
-}
-
-export function TipsPage({ demo, state, retry }: { demo: DemoContent | null; state: LoadState; retry: () => void }) {
-  return <><SectionHeading eyebrow="SMALL IDEAS, LASTING HABITS" title="Tips & Tricks." detail="A place for practical ways to make learning feel more natural." /><EmptyContent state={state} retry={retry} />{demo && <div className="tip-feature"><div><DemoLabel /><p className="eyebrow">FEATURED IDEA</p><h2>{demo.tip.title}</h2><p>{demo.tip.text}</p></div><span aria-hidden="true">✳</span></div>}<div className="quiet-note"><Lightbulb size={18} /><p>More reviewed guidance will be added with the knowledge package.</p></div></>
 }
 
 export function MyLearning() { return <><SectionHeading eyebrow="YOUR JOURNEY" title="My Learning." detail="Your personal learning history will live here when the learning modules are ready." /><div className="empty-feature"><span><Feather size={25} /></span><h2>A space for your progress.</h2><p>There are no saved lessons or learning records yet. Progress and review views will follow approved content and assessment rules.</p><Link to="/grammar" className="outline-button">Explore the demo library <ArrowRight size={16} /></Link></div></> }

@@ -4,9 +4,10 @@ import { ArrowRight, BookOpen, ChevronDown, ChevronRight, Database, Feather, Hom
 import { getAccount, loadFoundation, type AuthState } from './api'
 import { SectionHeading, type LoadState, type Theme } from './ui'
 import { LoginPage, AccountPage } from './AccountPages'
-import { HomePage, VocabularyPage, WordPage, TipsPage, MyLearning, ContentPage } from './LearningPages'
+import { HomePage, VocabularyPage, WordPage, MyLearning, ContentPage } from './LearningPages'
 import { StoragePage } from './StoragePage'
 import { GrammarPage, GrammarLesson } from './GrammarPages'
+import { KnowledgeTopicPage, TipsPage } from './KnowledgePages'
 
 const mainLinks = [
   { to: '/', label: 'Home', icon: Home },
@@ -43,6 +44,7 @@ function App() {
   const demo = state.kind === 'ready' ? state.demo : null
   if (auth === undefined) return <div className="auth-loading" role="status">Opening your workspace…</div>
   if (auth === null) return <LoginPage onLogin={setAuth} />
+  const isAdmin = auth.user.role === 'admin'
   return <div className="app-shell antialiased">
     <button className="mobile-menu" aria-label="Open navigation" onClick={() => setMenuOpen(true)}><Menu size={22} /></button>
     {menuOpen && <button className="mobile-scrim" aria-label="Close navigation" onClick={() => setMenuOpen(false)} />}
@@ -54,11 +56,13 @@ function App() {
     <main className="main-area"><div className="topbar"><div className="breadcrumb"><span>English Workspace</span><ChevronRight size={14} /><strong>{[...mainLinks, ...otherLinks].find(x => x.to === location.pathname)?.label || 'Lesson'}</strong></div><div className="topbar-right"><span className={`service-pill ${state.kind === 'ready' ? 'connected' : ''}`}><span className="status-dot" />{state.kind === 'ready' ? 'Local service ready' : state.kind === 'loading' ? 'Connecting' : 'Service offline'}</span><Link to="/account" className="avatar" aria-label="Account">{auth.user.username.slice(0, 2).toUpperCase()}</Link></div></div>
       <div className="page-content"><Routes>
         <Route path="/" element={<HomePage state={state} demo={demo} retry={reload} />} />
-        <Route path="/grammar" element={<GrammarPage />} />
+        <Route path="/grammar" element={<GrammarPage isAdmin={isAdmin} />} />
+        <Route path="/grammar/topic/:topicId" element={<KnowledgeTopicPage area="grammar" csrf={auth.csrf_token} isAdmin={isAdmin} />} />
         <Route path="/grammar/:lessonId" element={<GrammarLesson csrf={auth.csrf_token} />} />
         <Route path="/vocabulary" element={<VocabularyPage demo={demo} state={state} retry={reload} />} />
         <Route path="/vocabulary/word" element={<WordPage demo={demo} state={state} retry={reload} />} />
-        <Route path="/tips" element={<TipsPage demo={demo} state={state} retry={reload} />} />
+        <Route path="/tips" element={<TipsPage isAdmin={isAdmin} />} />
+        <Route path="/tips/topic/:topicId" element={<KnowledgeTopicPage area="tips" csrf={auth.csrf_token} isAdmin={isAdmin} />} />
         <Route path="/ielts" element={<ComingSoon title="IELTS" description="A focused IELTS space is planned for a later release." />} />
         <Route path="/my-learning" element={<MyLearning />} />
         <Route path="/account" element={<AccountPage auth={auth} onLogout={() => setAuth(null)} />} />
