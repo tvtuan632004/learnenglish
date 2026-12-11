@@ -1,0 +1,95 @@
+import assert from 'node:assert/strict'
+import { mkdir } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
+import { spawn } from 'node:child_process'
+import { chromium } from 'playwright-core'
+
+const edge = 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
+const base = process.env.EW_SMOKE_WEB_URL
+const screenshots = new URL('../../backend/runtime/screenshots/', import.meta.url)
+await mkdir(screenshots, { recursive: true })
+
+const edgeProcess = spawn(edge, [
+  '--headless=new', '--no-first-run', '--disable-gpu',
+  `--user-data-dir=${process.env.EW_SMOKE_PROFILE_DIR}`,
+  `--remote-debugging-port=${process.env.EW_SMOKE_CDP_PORT}`,
+  'about:blank',
+], { stdio: 'ignore' })
+let browser
+try {
+  let ready = false
+  for (let attempt = 0; attempt < 40; attempt++) {
+    try {
+      const result = await fetch(`http://127.0.0.1:${process.env.EW_SMOKE_CDP_PORT}/json/version`)
+      if (result.ok) { ready = true; break }
+    } catch { /* Edge is still starting. */ }
+    await new Promise(resolve => setTimeout(resolve, 250))
+  }
+  if (!ready) throw new Error('Edge DevTools did not become ready')
+  browser = await chromium.connectOverCDP(`http://127.0.0.1:${process.env.EW_SMOKE_CDP_PORT}`)
+  const context = browser.contexts()[0]
+  const page = await context.newPage()
+  page.on('response', response => { if (response.url().includes('/api/auth/login')) console.error('Login HTTP status:', response.status()) })
+  page.on('requestfailed', request => { if (request.url().includes('/api/')) console.error('API request failed:', request.url(), request.failure()?.errorText) })
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto(base)
+  await page.getByText('Good to see you.').waitFor()
+  await page.screenshot({ path: fileURLToPath(new URL('auth-login.png', screenshots)) })
+  await page.getByLabel('Username').fill(process.env.EW_SMOKE_USERNAME)
+  await page.getByLabel('Password').fill(process.env.EW_SMOKE_PASSWORD)
+  await page.getByRole('button', { name: 'Sign in' }).click()
+  await page.getByText('Local service ready').waitFor({ timeout: 5000 }).catch(async error => {
+    console.error('Post-login screen:', (await page.locator('body').innerText()).slice(0, 300))
+    throw error
+  })
+  await page.getByText('Demo Content').first().waitFor()
+  await page.reload()
+  await page.getByText('Local service ready').waitFor()
+
+  const routes = [
+    ['/', 'A quieter place', 'home.png'],
+    ['/grammar', 'Grammar, made clearer', 'grammar.png'],
+    ['/grammar/lesson', 'The present simple'],
+    ['/vocabulary', 'This week', 'vocabulary.png'],
+    ['/vocabulary/word', 'curious'],
+    ['/tips', 'SMALL IDEAS'],
+    ['/ielts', 'Coming soon'],
+    ['/my-learning', 'My Learning'],
+    ['/content-management', 'Content Management'],
+    ['/settings', 'Appearance'],
+    ['/storage-backup', 'Database connection'],
+    ['/account', 'Your account'],
+  ]
+  for (const [route, expected, screenshot] of routes) {
+    await page.goto(`${base}${route}`)
+    await page.getByText('Local service ready').waitFor()
+    assert.match(await page.locator('body').textContent(), new RegExp(expected))
+    if (screenshot) await page.screenshot({ path: fileURLToPath(new URL(screenshot, screenshots)) })
+  }
+  await page.setViewportSize({ width: 500, height: 844 })
+  await page.goto(base)
+  await page.getByText('Demo Content').first().waitFor()
+  await page.screenshot({ path: fileURLToPath(new URL('home-narrow.png', screenshots)) })
+  await page.setViewportSize({ width: 1440, height: 900 })
+
+  await page.goto(`${base}/account`)
+  await page.getByLabel('Username').fill('smoke_learner')
+  await page.getByLabel('Initial password').fill(process.env.EW_SMOKE_LEARNER_PASSWORD)
+  await page.getByRole('button', { name: 'Create Learner' }).click()
+  await page.getByText('Learner smoke_learner created.').waitFor()
+  await page.getByRole('button', { name: 'Sign out' }).click()
+  await page.getByText('Good to see you.').waitFor()
+  await page.getByLabel('Username').fill('smoke_learner')
+  await page.getByLabel('Password').fill(process.env.EW_SMOKE_LEARNER_PASSWORD)
+  await page.getByRole('button', { name: 'Sign in' }).click()
+  await page.getByText('Local service ready').waitFor()
+  await page.goto(`${base}/account`)
+  assert.equal(await page.getByRole('button', { name: 'Create Learner' }).count(), 0)
+  await page.getByRole('button', { name: 'Sign out' }).click()
+  await page.getByText('Good to see you.').waitFor()
+  console.log(`PASS: interactive login, reload, ${routes.length} routes, Admin provisioning, Learner view and logout`)
+  console.log(`Screenshots: ${fileURLToPath(screenshots)}`)
+} finally {
+  if (browser) await browser.close()
+  edgeProcess.kill()
+}

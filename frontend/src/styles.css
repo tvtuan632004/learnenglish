@@ -6,3 +6,27 @@
 @media(max-width:1000px){.sidebar{width:215px}.home-grid{gap:28px}.hero-art{min-width:210px}.art-circle{width:220px;height:220px}.art-circle span{font-size:25px}.article-layout{gap:32px}.word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.mobile-menu{display:grid;place-items:center;position:fixed;left:13px;top:18px;z-index:15;background:#f2f1ec;border:0;border-radius:7px;width:38px;height:38px;color:#35664f}.sidebar{position:fixed;z-index:30;left:0;top:0;transform:translateX(-100%);transition:transform .25s;box-shadow:8px 0 30px #1d352021}.sidebar.sidebar-open{transform:translateX(0)}.mobile-scrim{display:block;position:fixed;inset:0;z-index:25;background:#19281aaa;border:0}.close-menu{display:block;border:0;background:none;color:#35664f}.topbar{padding-left:65px;height:73px}.breadcrumb>span,.breadcrumb>svg,.service-pill{display:none}.page-content{padding:30px 22px 70px}.home-hero{padding:43px 29px;min-height:350px}.home-hero h1{font-size:40px}.hero-art{opacity:.18;position:absolute;right:-90px;top:30px}.home-grid{grid-template-columns:1fr;gap:37px}.home-aside{border-top:1px solid #e3e8df;padding-top:30px}.explore-strip{align-items:start;flex-direction:column}.word-grid{grid-template-columns:1fr}.article-layout,.word-detail{grid-template-columns:1fr}.article-side{display:none}.section-heading h1{font-size:39px}.week-banner{padding:28px}.week-banner>span{display:none}.tip-feature{padding:28px}.tip-feature>span{display:none}.empty-feature{padding:36px 20px}.read-time{display:none}}
 a:focus-visible,button:focus-visible{outline:2px solid #35664f;outline-offset:2px}.dark a:focus-visible,.dark button:focus-visible{outline-color:#a9d0b2}.theme-switch.active{color:#35664f;font-weight:600}.settings-panel>a{display:flex;align-items:center;gap:18px;padding:23px 4px;border-bottom:1px solid #e3e9e1}.settings-panel>a:hover{background:#f6f8f4}.dark .settings-panel>a{border-color:#3c4e40}.dark .settings-panel>a:hover{background:#29382d}.settings-panel>a>svg{color:#64846c}.settings-panel>a>span{flex:1;display:flex;flex-direction:column;gap:5px}
+
+.auth-loading{min-height:100vh;display:grid;place-items:center;color:#54735a}
+.auth-screen{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:#fcfbf8}
+.auth-intro{background:#e9eee5;padding:8vw;display:flex;flex-direction:column;align-items:flex-start}
+.auth-intro .brand-mark{margin-bottom:8vh}
+.auth-intro h1{font:normal clamp(40px,5vw,68px)/1.12 Georgia,serif;letter-spacing:-.05em;margin:26px 0 20px}
+.auth-intro h1 i{color:#35664f}
+.auth-intro>p:not(.eyebrow){color:#65736a;font-size:15px}
+.auth-quote{font:italic 20px Georgia,serif;color:#5c7a63;margin-top:auto}
+.auth-form-wrap{display:grid;place-items:center;padding:40px}
+.auth-form{width:min(100%,380px);display:flex;flex-direction:column;align-items:stretch}
+.auth-form h2,.admin-form h2{font:normal 34px Georgia,serif;margin:12px 0}
+.auth-form>p:not(.eyebrow),.admin-form>p:not(.eyebrow){font-size:13px;color:#7f8c80;margin-bottom:30px}
+.auth-form label,.admin-form label{font-size:12px;font-weight:700;margin:15px 0 7px}
+.auth-form input,.admin-form input{border:1px solid #d5ded3;border-radius:6px;background:#fff;padding:13px 14px;font:14px 'Segoe UI',sans-serif;color:#272d29}
+.auth-form input:focus,.admin-form input:focus{outline:2px solid #8dab91;outline-offset:1px}
+.auth-form .primary-button,.admin-form .primary-button{border:0;margin-top:24px}
+.auth-form small{color:#8b978d;line-height:1.5;margin-top:25px}
+.form-error{color:#a04437!important;font-size:12px!important;margin:12px 0!important}
+.form-success{color:#35664f;font-size:12px;margin-top:16px}
+.account-logout{margin:28px 0 50px;background:transparent}
+.admin-form{max-width:470px;border-top:1px solid #e3e9e1;padding-top:28px;display:flex;flex-direction:column}
+.dark .auth-screen{background:#1d2520}.dark .auth-intro{background:#2d4233}.dark .auth-intro>p:not(.eyebrow){color:#bed0c1}.dark .auth-form input,.dark .admin-form input{background:#26352b;border-color:#4d6251;color:#f2f1ec}
+@media(max-width:760px){.auth-screen{grid-template-columns:1fr}.auth-intro{padding:32px 24px}.auth-intro .brand-mark{margin:0}.auth-intro h1{font-size:38px;margin:18px 0 8px}.auth-intro>p:not(.eyebrow),.auth-quote{display:none}.auth-form-wrap{padding:35px 24px;place-items:start center}}

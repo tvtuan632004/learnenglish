@@ -5,6 +5,15 @@ $run = Join-Path $root 'backend\runtime'
 New-Item -ItemType Directory -Force -Path $run | Out-Null
 Push-Location $root
 try {
+  Push-Location (Join-Path $root 'backend')
+  try {
+    $database = & '.\.venv\Scripts\python.exe' -c 'from app.config import get_settings; print(get_settings().resolved_database_path())'
+    if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $database -PathType Leaf)) {
+      throw 'Configured database is missing. Restore it or run setup only for a new installation.'
+    }
+  } finally {
+    Pop-Location
+  }
   uv run --project backend alembic -c backend/alembic.ini upgrade head
   if ($LASTEXITCODE -ne 0) { throw 'Database migration failed.' }
   $api = Start-Process -FilePath (Get-Command uv).Source -ArgumentList @('run','--project','backend','uvicorn','app.main:app','--app-dir','backend','--host','127.0.0.1','--port','8000') -WorkingDirectory $root -WindowStyle Hidden -RedirectStandardOutput (Join-Path $run 'api.out.log') -RedirectStandardError (Join-Path $run 'api.err.log') -PassThru

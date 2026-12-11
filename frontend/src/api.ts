@@ -6,13 +6,30 @@ export type DemoContent = {
 }
 
 export type Health = { status: 'ok' | 'degraded'; database: string; migration: string }
-const base = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000'
+export type Account = { id: number; username: string; role: 'admin' | 'learner' }
+export type AuthState = { user: Account; csrf_token: string }
+const base = import.meta.env.VITE_API_BASE_URL || ''
 
 async function getJson<T>(path: string): Promise<T> {
-  const response = await fetch(`${base}${path}`, { headers: { Accept: 'application/json' } })
+  const response = await fetch(`${base}${path}`, { credentials: 'include', headers: { Accept: 'application/json' } })
   if (!response.ok) throw new Error(`${path} returned ${response.status}`)
   return response.json() as Promise<T>
 }
+
+async function postJson<T>(path: string, body: unknown, csrf?: string): Promise<T> {
+  const response = await fetch(`${base}${path}`, {
+    method: 'POST', credentials: 'include',
+    headers: { 'Content-Type': 'application/json', ...(csrf ? { 'X-CSRF-Token': csrf } : {}) },
+    body: JSON.stringify(body),
+  })
+  if (!response.ok) throw new Error(`Request failed (${response.status})`)
+  return response.status === 204 ? undefined as T : response.json() as Promise<T>
+}
+
+export const getAccount = () => getJson<AuthState>('/api/auth/me')
+export const signIn = (username: string, password: string) => postJson<AuthState>('/api/auth/login', { username, password })
+export const signOut = (csrf: string) => postJson<void>('/api/auth/logout', {}, csrf)
+export const createLearner = (username: string, password: string, csrf: string) => postJson<Account>('/api/admin/users', { username, password }, csrf)
 
 export async function loadFoundation(): Promise<{ health: Health; demo: DemoContent }> {
   const [health, demo] = await Promise.all([

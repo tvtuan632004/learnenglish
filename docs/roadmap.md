@@ -76,6 +76,8 @@ Start with 002 as soon as D1 is answered, then 003. Run 004 alongside them. Mean
 
 Decisions are listed in the order the features need them. Proposed defaults are only suggestions and must be approved before use.
 
+**Approval update (2026-12-11):** The Product Owner approved D1: local CLI first Admin and password reset, seven-day revocable sessions, Admin/Learner roles, no public registration and localhost binding. D2 is also approved: configurable SSD/HDD paths, daily automatic backup with catch-up, 14 automatic copies, manual copies excluded from retention, and verified pre-migration/pre-restore safety. Features proceed in order 002 → 003 → 004; stop after 004 for UI review.
+
 | ID | Decision (Master Spec §17) | Needed by | Proposed default |
 | --- | --- | --- | --- |
 | D1 | Auth: how the first admin is created, session lifetime, local password reset, network exposure | 002 | Admin created by a local CLI command; 7-day session cookie that can be revoked; password reset only by a local CLI command; access from `127.0.0.1` only |

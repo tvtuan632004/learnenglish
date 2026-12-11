@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import {
   ArrowRight, BookOpen, ChevronDown, ChevronRight, CircleHelp, Database,
   Feather, Home, Layers3, Lightbulb, Menu, Moon, RotateCcw, Settings2, Shield,
   Sparkles, Sun, UserRound, X,
 } from 'lucide-react'
-import { loadFoundation, type DemoContent, type Health } from './api'
+import { createLearner, getAccount, loadFoundation, signIn, signOut, type AuthState, type DemoContent, type Health } from './api'
 
 type LoadState = { kind: 'loading' } | { kind: 'error' } | { kind: 'ready'; health: Health; demo: DemoContent }
 type Theme = 'light' | 'dark'
@@ -20,7 +20,7 @@ const mainLinks = [
 ]
 // Account and administration live under Settings, outside the six-item main sidebar (Master Spec §4).
 const settingsLinks = [
-  { to: '/account', label: 'Account', detail: 'Profile, password and sign-out.', icon: UserRound },
+  { to: '/account', label: 'Account', detail: 'Profile and sign-out.', icon: UserRound },
   { to: '/content-management', label: 'Content Management', detail: 'Import, review and publish learning content.', icon: Shield },
   { to: '/storage-backup', label: 'Storage & Backup', detail: 'Database status, storage paths and backups.', icon: Database },
 ]
@@ -40,6 +40,7 @@ function EmptyContent({ retry, state }: { retry: () => void; state: LoadState })
 
 function App() {
   const [state, setState] = useState<LoadState>({ kind: 'loading' })
+  const [auth, setAuth] = useState<AuthState | null | undefined>(undefined)
   const [theme, setTheme] = useState<Theme>(() => localStorage.getItem('ew-theme') === 'dark' ? 'dark' : 'light')
   const [menuOpen, setMenuOpen] = useState(false)
   const location = useLocation()
@@ -49,10 +50,13 @@ function App() {
     loadFoundation().then(data => setState({ kind: 'ready', ...data })).catch(() => setState({ kind: 'error' }))
   }
   useEffect(() => { reload() }, [])
+  useEffect(() => { getAccount().then(setAuth).catch(() => setAuth(null)) }, [])
   useEffect(() => { document.documentElement.classList.toggle('dark', theme === 'dark'); localStorage.setItem('ew-theme', theme) }, [theme])
   useEffect(() => { setMenuOpen(false) }, [location.pathname])
 
   const demo = state.kind === 'ready' ? state.demo : null
+  if (auth === undefined) return <div className="auth-loading" role="status">Opening your workspace…</div>
+  if (auth === null) return <LoginPage onLogin={setAuth} />
   return <div className="app-shell antialiased">
     <button className="mobile-menu" aria-label="Open navigation" onClick={() => setMenuOpen(true)}><Menu size={22} /></button>
     {menuOpen && <button className="mobile-scrim" aria-label="Close navigation" onClick={() => setMenuOpen(false)} />}
@@ -61,7 +65,7 @@ function App() {
       <div className="sidebar-content"><p className="nav-caption">YOUR SPACE</p><nav aria-label="Main navigation">{mainLinks.map(({ to, label, icon: Icon }) => <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}><Icon size={18} strokeWidth={1.8} /><span>{label}</span></NavLink>)}</nav></div>
       <div className="sidebar-bottom"><div className="sidebar-note"><span className="note-icon"><Feather size={17} /></span><p>A little progress<br />every day.</p></div><NavLink to="/settings" className={({ isActive }) => `theme-switch ${isActive ? 'active' : ''}`}><Settings2 size={18} /><span>Settings</span></NavLink><button className="theme-switch" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}>{theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}<span>{theme === 'light' ? 'Dark mode' : 'Light mode'}</span></button></div>
     </aside>
-    <main className="main-area"><div className="topbar"><div className="breadcrumb"><span>English Workspace</span><ChevronRight size={14} /><strong>{[...mainLinks, ...otherLinks].find(x => x.to === location.pathname)?.label || 'Lesson'}</strong></div><div className="topbar-right"><span className={`service-pill ${state.kind === 'ready' ? 'connected' : ''}`}><span className="status-dot" />{state.kind === 'ready' ? 'Local service ready' : state.kind === 'loading' ? 'Connecting' : 'Service offline'}</span><Link to="/account" className="avatar" aria-label="Account">EW</Link></div></div>
+    <main className="main-area"><div className="topbar"><div className="breadcrumb"><span>English Workspace</span><ChevronRight size={14} /><strong>{[...mainLinks, ...otherLinks].find(x => x.to === location.pathname)?.label || 'Lesson'}</strong></div><div className="topbar-right"><span className={`service-pill ${state.kind === 'ready' ? 'connected' : ''}`}><span className="status-dot" />{state.kind === 'ready' ? 'Local service ready' : state.kind === 'loading' ? 'Connecting' : 'Service offline'}</span><Link to="/account" className="avatar" aria-label="Account">{auth.user.username.slice(0, 2).toUpperCase()}</Link></div></div>
       <div className="page-content"><Routes>
         <Route path="/" element={<HomePage state={state} demo={demo} retry={reload} />} />
         <Route path="/grammar" element={<GrammarPage demo={demo} state={state} retry={reload} />} />
@@ -71,7 +75,7 @@ function App() {
         <Route path="/tips" element={<TipsPage demo={demo} state={state} retry={reload} />} />
         <Route path="/ielts" element={<ComingSoon title="IELTS" description="A focused IELTS space is planned for a later release." />} />
         <Route path="/my-learning" element={<MyLearning />} />
-        <Route path="/account" element={<ComingSoon title="Account" description="Account access will be added after the sign-in policy is approved." />} />
+        <Route path="/account" element={<AccountPage auth={auth} onLogout={() => setAuth(null)} />} />
         <Route path="/settings" element={<SettingsPage theme={theme} setTheme={setTheme} />} />
         <Route path="/content-management" element={<ContentPage />} />
         <Route path="/storage-backup" element={<StoragePage state={state} retry={reload} />} />
@@ -79,6 +83,42 @@ function App() {
       </Routes></div>
     </main>
   </div>
+}
+
+function LoginPage({ onLogin }: { onLogin: (auth: AuthState) => void }) {
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const submit = async (event: FormEvent) => {
+    event.preventDefault()
+    setBusy(true); setError('')
+    try { onLogin(await signIn(username, password)) }
+    catch { setError('Could not sign in. Check your details or local service and try again.') }
+    finally { setBusy(false) }
+  }
+  return <div className="auth-screen"><div className="auth-intro"><span className="brand-mark">e<span>.</span></span><p className="eyebrow">YOUR LEARNING SPACE</p><h1>Welcome back<br />to your <i>workspace.</i></h1><p>A calm place for focused English learning.</p><span className="auth-quote">“Little by little, a little becomes a lot.”</span></div><div className="auth-form-wrap"><form className="auth-form" onSubmit={submit}><p className="eyebrow">SIGN IN</p><h2>Good to see you.</h2><p>Use your local English Workspace account.</p><label htmlFor="username">Username</label><input id="username" autoComplete="username" value={username} onChange={event => setUsername(event.target.value)} required /><label htmlFor="password">Password</label><input id="password" type="password" autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} required />{error && <p className="form-error" role="alert">{error}</p>}<button className="primary-button" type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'} <ArrowRight size={17} /></button><small>No account yet? The first Admin is created locally with the CLI.</small></form></div></div>
+}
+
+function AccountPage({ auth, onLogout }: { auth: AuthState; onLogout: () => void }) {
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [username, setUsername] = useState('')
+  const [password, setPassword] = useState('')
+  const [created, setCreated] = useState('')
+  const logout = async () => {
+    setBusy(true); setError('')
+    try { await signOut(auth.csrf_token); onLogout() }
+    catch { setError('Could not sign out. Try again.') }
+    finally { setBusy(false) }
+  }
+  const addLearner = async (event: FormEvent) => {
+    event.preventDefault(); setBusy(true); setError(''); setCreated('')
+    try { const user = await createLearner(username, password, auth.csrf_token); setCreated(`Learner ${user.username} created.`); setUsername(''); setPassword('') }
+    catch { setError('Could not create Learner. Check the username and password.') }
+    finally { setBusy(false) }
+  }
+  return <><SectionHeading eyebrow="ACCOUNT & SECURITY" title="Your account." detail="A private local space for your English learning." /><div className="settings-panel"><div><UserRound size={20} /><span><strong>{auth.user.username}</strong><small>{auth.user.role === 'admin' ? 'Administrator' : 'Learner'} · Session expires seven days after sign-in.</small></span></div></div><button className="outline-button account-logout" onClick={logout} disabled={busy}>Sign out <ArrowRight size={16} /></button>{auth.user.role === 'admin' && <form className="admin-form" onSubmit={addLearner}><p className="eyebrow">ADMINISTRATION</p><h2>Create a Learner</h2><p>Only an Admin can create another account. Passwords are never shown again.</p><label htmlFor="new-username">Username</label><input id="new-username" value={username} onChange={event => setUsername(event.target.value)} required /><label htmlFor="new-password">Initial password</label><input id="new-password" type="password" value={password} onChange={event => setPassword(event.target.value)} minLength={12} required /><button className="primary-button" type="submit" disabled={busy}>Create Learner <ArrowRight size={16} /></button></form>}{error && <p className="form-error" role="alert">{error}</p>}{created && <p className="form-success" role="status">{created}</p>}</>
 }
 
 function HomePage({ state, demo, retry }: { state: LoadState; demo: DemoContent | null; retry: () => void }) {

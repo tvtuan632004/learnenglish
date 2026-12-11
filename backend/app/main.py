@@ -12,6 +12,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.config import BACKEND_DIR, get_settings
 from app.database import open_existing_database
 from app.demo import DEMO_CONTENT
+from app.auth_api import router as auth_router
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 logger = logging.getLogger("english_workspace")
@@ -20,10 +21,11 @@ app = FastAPI(title="English Workspace Foundation API", version="0.1.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[get_settings().cors_origin],
-    allow_credentials=False,
-    allow_methods=["GET"],
+    allow_credentials=True,
+    allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
+app.include_router(auth_router)
 
 
 def expected_revision() -> str:

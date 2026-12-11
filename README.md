@@ -4,7 +4,7 @@ Personal English-learning website. The approved stack is React, TypeScript and T
 
 ## Current state
 
-Foundation V0.1 provides a local frontend, API, SQLite migration infrastructure and a small demo fixture labelled Demo Content. It has no official knowledge base, assessments, accounts or content editing yet. Product requirements are in [the Master Specification](docs/MASTER_SPEC.md), principles in [the constitution](.specify/memory/constitution.md), and the next features and open decisions in [the roadmap](docs/roadmap.md). Session state is in [the handoff](docs/handoff.md).
+Foundation V0.1 and Feature 002 provide a local frontend, API, SQLite migrations, Admin/Learner accounts and a small fixture labelled Demo Content. There is no official knowledge base, assessment engine or content editing yet. Product requirements are in [the Master Specification](docs/MASTER_SPEC.md), principles in [the constitution](.specify/memory/constitution.md), and the next features and open decisions in [the roadmap](docs/roadmap.md). Session state is in [the handoff](docs/handoff.md).
 
 ## Start on Windows
 
@@ -14,6 +14,16 @@ From PowerShell in this directory:
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\setup.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\start.ps1
 ```
+
+Create the first Admin locally after setup. The CLI prompts for a password without placing it in command arguments or shell history:
+
+```powershell
+Push-Location backend
+uv run python -m app.cli create-admin --username yourname
+Pop-Location
+```
+
+For local password recovery, run `uv run python -m app.cli reset-password --username yourname` from `backend/`. Reset revokes all existing sessions for that account. Admins can create Learner accounts from Account; public registration is disabled.
 
 Open [the local site](http://127.0.0.1:5173). The health endpoint is [here](http://127.0.0.1:8000/api/health). The start script runs both processes in the background and writes logs under `backend/runtime/`. To stop them:
 
