@@ -108,9 +108,27 @@ function GrammarCategory({ group }: { group: KnowledgeGroup }) {
       <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Tên tiếng Việt, tiếng Anh hoặc mã" />
     </label>
     <div className="kb-summary"><ReviewLabel /><span role="status">{terms.length ? `${matches.length} / ${group.topics.length}` : group.topics.length} chủ điểm</span></div>
-    {matches.length ? <div className="kb-list">{matches.map(topic => <TopicRow key={topic.id} topic={topic} area="grammar" />)}</div>
+    {matches.length ? <div className="grammar-card-grid">{matches.map(topic => <GrammarTopicCard key={topic.id} topic={topic} />)}</div>
       : <p>{terms.length ? 'Không có chủ điểm khớp với tìm kiếm.' : 'Nhóm này chưa có chủ điểm.'}</p>}
   </>
+}
+
+function GrammarTopicCard({ topic }: { topic: TopicSummary }) {
+  const gaps = missing(topic, 'grammar')
+  return <Link to={`/grammar/topic/${encodeURIComponent(topic.id)}`} className="grammar-category-card grammar-topic-card">
+    <div className="grammar-topic-meta">
+      <span>{topic.id}</span>
+      {topic.cefr && <span>CEFR {topic.cefr}</span>}
+    </div>
+    <h2>{topic.title_vi}</h2>
+    <span lang="en">{topic.title_en}</span>
+    {gaps.length > 0 && <small className="kb-gap">Cần bổ sung: {gaps.join(', ')}</small>}
+    {topic.children > 0 && <small>{topic.children} mục con</small>}
+    <div className="grammar-topic-footer">
+      <small>{topic.formulas} công thức · {topic.examples} ví dụ · {topic.exercises} bài tập</small>
+      <ArrowRight size={16} aria-hidden="true" />
+    </div>
+  </Link>
 }
 
 function ReviewLibrary({ area }: { area: Area }) {

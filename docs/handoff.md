@@ -4,6 +4,8 @@ Updated: 2026-12-11 (Asia/Bangkok). The active feature's `tasks.md` is the progr
 
 ## Active checkpoint
 
+- Grammar category pages now show responsive topic cards using the overview grid. Edge with V0.4 verified 11 word-class cards, search filtering and lesson navigation. Frontend lint and build passed.
+
 - **2026-12-12 · Grammar navigation:** Admin overview shows seven category cards. Each category has its own route, bilingual search and CEFR when available. Existing lesson URLs, aliases and prerequisite ordering remain available. Edge verified V0.4 overview → category → lesson, the separate learning path, and the category/overview at 390 px in dark mode. Backend tests passed (18); frontend lint and build passed. No database changes.
 
 - **2026-12-12 · Knowledge V0.4 checkpoint:** imported the Product Owner ZIP into the existing app SQLite with `import-knowledge --upsert`. Validated backup `pre-import-20261212T135003900266Z-76f48fd0`. First pass inserted 677 items, updated 312 items/link orders and added 800 links. Second pass left all 1,001 review items unchanged. All 167 per-topic coverage counts and 74 prerequisite edges matched. One user, three sessions and all 26 demo items were preserved. No progress table exists in this database. Edge passed the V0.4 upgrade smoke, including Vietnamese explanations, practice, prerequisite order and the Learner review gate. The package is partial and remains `needs_review`.

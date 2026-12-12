@@ -2129,6 +2129,38 @@ a:focus-visible,button:focus-visible {
   margin-top: auto;
 }
 
+.grammar-topic-meta,
+.grammar-topic-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.grammar-topic-meta {
+  font-size: 12px;
+}
+
+.grammar-topic-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #d9dfd5;
+}
+
+.grammar-topic-footer svg {
+  flex-shrink: 0;
+  color: var(--forest);
+}
+
+.dark .grammar-topic-footer {
+  border-color: #48594b;
+}
+
+.dark .grammar-topic-footer svg {
+  color: #aed8b8;
+}
+
 .grammar-path-entry {
   margin: 24px 0 12px;
 }
