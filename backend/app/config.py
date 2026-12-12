@@ -11,6 +11,10 @@ class Settings(BaseSettings):
     media_path: Path = Path("runtime/media")
     backup_path: Path = Path("runtime/backups")
     cors_origin: str = "http://127.0.0.1:5173"
+    # Vocabulary review schedule (days after each spaced correct answer) and the stage that counts as
+    # Mastered. Defaults pending Product Owner approval; override with EW_VOCAB_REVIEW_INTERVALS / EW_VOCAB_MASTERY_STAGE.
+    vocab_review_intervals: str = "1,3,7,14,30,60"
+    vocab_mastery_stage: int = 4
 
     model_config = SettingsConfigDict(
         env_prefix="EW_", env_file=BACKEND_DIR / ".env", extra="ignore"
