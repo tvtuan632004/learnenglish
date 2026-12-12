@@ -4,6 +4,8 @@ Updated: 2026-12-11 (Asia/Bangkok). The active feature's `tasks.md` is the progr
 
 ## Active checkpoint
 
+- Knowledge V0.5 was upserted into the application database after validated backup `pre-import-20261212T144154821608Z-9baf7cfc`. All 167 coverage rows matched. Second import left 1,495 review items unchanged. Prior IDs, links, aliases, demo data and accounts/sessions were preserved. Required content gaps: 0 of 136 lessons; depth gap: 110; empty E01–E10 entries: 0. Backend 18 tests, frontend lint/build and Edge V0.5 smoke passed.
+
 - Guided Grammar lesson controls now show one primary action at each step. Sources and lesson navigation appear on the overview. Edge V0.4 smoke, lint and build passed.
 
 - Grammar knowledge topic pages now start with a short preview and guide readers through theory, formulas, one example at a time, and one practice question at a time. Practice advances after checking an answer, with no passing threshold or saved learner progress. Edge V0.4 smoke verified the preview, sequence and practice gate. Frontend lint and build passed.

@@ -115,7 +115,7 @@ def main(with_browser: bool, upgrade_package: Path | None = None) -> None:
                     "EW_SMOKE_CDP_PORT": str(free_port()),
                     "EW_SMOKE_USERNAME": "smoke_admin", "EW_SMOKE_PASSWORD": password,
                     "EW_SMOKE_LEARNER_PASSWORD": learner_password,
-                    "EW_SMOKE_KNOWLEDGE_UPGRADE": "1" if upgrade_package else "",
+                    "EW_SMOKE_KNOWLEDGE_UPGRADE": upgrade_package.name if upgrade_package else "",
                 }
                 result = subprocess.run(
                     ["node", "scripts/browser-smoke.mjs"], cwd=ROOT / "frontend", env=browser_env,
@@ -139,7 +139,7 @@ def main(with_browser: bool, upgrade_package: Path | None = None) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--browser", action="store_true", help="Verify interactive flows in local Edge")
-    parser.add_argument("--upgrade-package", type=Path, help="Import the V0.4 checkpoint over the baseline in the smoke database")
+    parser.add_argument("--upgrade-package", type=Path, help="Import a knowledge checkpoint over the baseline in the smoke database")
     arguments = parser.parse_args()
     try:
         main(arguments.browser, arguments.upgrade_package.resolve() if arguments.upgrade_package else None)

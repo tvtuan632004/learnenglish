@@ -25,6 +25,25 @@ def _links(db: Session, *relations: str) -> list[ContentLink]:
     return list(db.scalars(select(ContentLink).where(ContentLink.relation.in_(relations)).order_by(ContentLink.ordinal)).all())
 
 
+def _lesson_metadata(topic: dict) -> dict:
+    try:
+        data = json.loads(topic.get("lesson_json") or "{}")
+    except (TypeError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _coverage_metadata(topic: dict) -> dict:
+    data = _lesson_metadata(topic)
+    entry_type = topic.get("entry_type")
+    fields = {"entry_type": entry_type} if entry_type else {}
+    if entry_type in {"category", "learning_tip", "exercise_type"}:
+        fields["formula_required"] = False
+    elif isinstance(data.get("formula_required"), bool):
+        fields["formula_required"] = data["formula_required"]
+    return fields
+
+
 def _summaries(db: Session) -> tuple[dict[str, dict], list[ContentLink]]:
     topics = _items(db, "topic")
     links = _links(db, "category", "parent", "formula", "example", "question", "prerequisite")
@@ -41,6 +60,7 @@ def _summaries(db: Session) -> tuple[dict[str, dict], list[ContentLink]]:
     summaries = {topic_id: {"id": topic_id, "title_en": topic["title_en"], "title_vi": topic["title_vi"], "origin": topic["origin"],
                             "has_content": bool(topic["content_vi"]),
                             **({"cefr": topic["cefr"]} if topic.get("cefr") else {}),
+                            **_coverage_metadata(topic),
                             **counts[topic_id]} for topic_id, topic in topics.items()}
     return summaries, links
 
@@ -91,10 +111,13 @@ def topic(item_id: str, _user: Identity = Depends(admin_read_identity), db: Sess
     children = [summaries[link.source_id] for link in links if link.relation == "parent" and link.target_id == topic_id and link.source_id in summaries]
     questions = [{key: question[key] for key in ("id", "type", "prompt", "origin")} for question in targets("question")]
     sources = [{**source, "relation": relation} for relation in ("source_topic", "source_context") for source in targets(relation)]
+    metadata = _lesson_metadata(json.loads(row.payload_json))
     return {
         **summaries[topic_id], "status": row.status, **json.loads(row.payload_json), "resolved_from": item_id if alias else None,
         "category": category, "parent": summaries.get(parent_id) if parent_id else None, "children": children,
         "formulas": targets("formula"), "examples": targets("example"), "questions": questions, "sources": sources,
+        "patterns_vi": metadata.get("patterns_vi") if isinstance(metadata.get("patterns_vi"), str) else None,
+        "formula_note_vi": metadata.get("formula_applicability_note_vi") if isinstance(metadata.get("formula_applicability_note_vi"), str) else None,
         "prerequisites": [summaries[link.target_id] for link in outgoing if link.relation == "prerequisite" and link.target_id in summaries],
         "aliases": list(db.scalars(select(ContentAlias.alias_id).where(ContentAlias.item_id == topic_id).order_by(ContentAlias.alias_id))),
         "previous": summaries[siblings[position - 1]] if position > 0 else None,

@@ -25,13 +25,14 @@ export type Lesson = LessonSummary & {
   prerequisite: { id: string; title: string } | null; next: { id: string; title: string } | null
   examples: Example[]; questions: Question[]; tips: { id: string; title: string; body: string }[]
 }
-export type TopicSummary = { id: string; title_en: string; title_vi: string; origin: string; has_content: boolean; cefr?: string | null; formulas: number; examples: number; exercises: number; children: number; parent_id: string | null }
+export type TopicSummary = { id: string; title_en: string; title_vi: string; origin: string; has_content: boolean; cefr?: string | null; entry_type?: string; formula_required?: boolean; formulas: number; examples: number; exercises: number; children: number; parent_id: string | null }
 export type KnowledgeGroup = { id: string; code: string; title_en: string; title_vi: string; topics: TopicSummary[] }
 export type KnowledgeDetail = Omit<TopicSummary, 'formulas' | 'examples'> & {
   status: string; content_vi: string; resolved_from: string | null; aliases: string[]
   category: { id: string; code: string; area: 'grammar' | 'tips'; title_en: string; title_vi: string }
   parent: TopicSummary | null; children: TopicSummary[]; previous: TopicSummary | null; next: TopicSummary | null
   prerequisites: TopicSummary[]
+  patterns_vi: string | null; formula_note_vi: string | null
   formulas: { id: string; kind: string; pattern: string; explanation_vi?: string | null }[]
   examples: { id: string; english: string; vietnamese: string; origin: string | null; explanation_vi?: string | null }[]
   questions: { id: string; type: string; prompt: string; origin: string | null }[]

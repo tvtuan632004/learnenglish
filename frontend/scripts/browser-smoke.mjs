@@ -101,6 +101,7 @@ try {
   await page.goto(`${base}/grammar`, { waitUntil: 'domcontentloaded' })
   await page.locator('.grammar-category-card').first().waitFor()
   const upgraded = Boolean(process.env.EW_SMOKE_KNOWLEDGE_UPGRADE)
+  const v05 = process.env.EW_SMOKE_KNOWLEDGE_UPGRADE?.includes('v0_5')
   assert.equal(await page.locator('.grammar-category-card').count(), 7)
   await page.getByText(upgraded ? '143 chủ điểm trong 7 nhóm' : '135 chủ điểm trong 7 nhóm').waitFor()
   assert.equal(await page.locator('.kb-row, .library-row').count(), 0)
@@ -184,9 +185,35 @@ try {
   await page.goto(`${base}/tips`, { waitUntil: 'domcontentloaded' })
   await page.locator('.kb-group').first().waitFor()
   assert.equal(await page.locator('.kb-group').count(), 3)
-  await page.locator('.kb-row', { hasText: 'E01' }).click()
-  await page.getByText('Chưa có nội dung lý thuyết cho mục này.').waitFor()
-  await page.getByRole('heading', { name: 'Cần bổ sung' }).waitFor()
+  if (v05) {
+    for (let index = 1; index <= 10; index++) {
+      const id = `E${String(index).padStart(2, '0')}`
+      await page.locator(`a[href="/tips/topic/${id}"]`).click()
+      const theory = page.locator('#theory p').first()
+      await theory.waitFor()
+      assert.ok((await theory.innerText()).length > 35)
+      assert.equal(await page.getByRole('heading', { name: 'Cần bổ sung' }).count(), 0)
+      if (index === 1) await page.screenshot({ path: fileURLToPath(new URL('knowledge-v05-e01.png', screenshots)) })
+      await page.getByRole('link', { name: 'Back to Tips & Tricks' }).click()
+    }
+    await page.goto(`${base}/grammar/category/word_classes`, { waitUntil: 'domcontentloaded' })
+    const interjection = page.locator('a[href="/grammar/topic/W10"]')
+    await interjection.getByText('CEFR A1').waitFor()
+    await interjection.getByText(/Cần đào sâu/).waitFor()
+    assert.doesNotMatch(await interjection.innerText(), /Cần bổ sung|0 công thức/)
+    await interjection.click()
+    await page.getByRole('heading', { name: 'Interjection', level: 1 }).waitFor()
+    assert.equal(await page.getByRole('heading', { name: 'Cần bổ sung' }).count(), 0)
+    await page.goto(`${base}/grammar/topic/K06`, { waitUntil: 'domcontentloaded' })
+    await page.getByRole('button', { name: 'Mở lý thuyết' }).click()
+    await page.getByRole('button', { name: 'Tiếp tục' }).click()
+    await page.getByRole('heading', { name: 'Quy tắc và mẫu vị trí' }).waitFor()
+    await page.screenshot({ path: fileURLToPath(new URL('knowledge-v05-k06.png', screenshots)) })
+  } else {
+    await page.locator('.kb-row', { hasText: 'E01' }).click()
+    await page.getByText('Chưa có nội dung lý thuyết cho mục này.').waitFor()
+    await page.getByRole('heading', { name: 'Cần bổ sung' }).waitFor()
+  }
   await page.goto(`${base}/grammar/G99-MISSING`, { waitUntil: 'domcontentloaded' })
   await page.getByText('Không tìm thấy bài học.').waitFor()
   await page.route('**/api/demo', route => route.abort())
@@ -268,7 +295,7 @@ try {
   await page.getByRole('link', { name: 'Account', exact: true }).first().click()
   await page.getByRole('button', { name: 'Sign out' }).click()
   await page.getByText('Good to see you.').waitFor()
-  console.log(`PASS: interactive login, ${routes.length} routes, knowledge ${upgraded ? 'V0.4 upgrade, prerequisite order, Vietnamese explanations' : 'V0.2 baseline'}, practice, alias, learner review gate and logout`)
+  console.log(`PASS: interactive login, ${routes.length} routes, knowledge ${v05 ? 'V0.5, E01–E10, W10, K06 rules and CEFR' : upgraded ? 'V0.4 upgrade, prerequisite order, Vietnamese explanations' : 'V0.2 baseline'}, practice, alias, learner review gate and logout`)
   console.log(`Screenshots: ${fileURLToPath(screenshots)}`)
 } finally {
   if (browser) {

@@ -18,9 +18,15 @@ export function ReviewLabel() { return <span className="review-label" title="nee
 
 /** What a topic still lacks. Group topics are judged by their children; tips only need text. */
 function missing(topic: TopicSummary, area: Area): string[] {
+  if (topic.entry_type === 'category') return []
+  if (topic.entry_type === 'learning_tip' || topic.entry_type === 'exercise_type') return topic.has_content ? [] : ['nội dung']
   if (topic.children > 0) return []
   if (area === 'tips') return topic.has_content ? [] : ['nội dung']
-  return [!topic.has_content && 'lý thuyết', !topic.formulas && 'công thức', !topic.examples && 'ví dụ', !topic.exercises && 'bài tập'].filter((item): item is string => Boolean(item))
+  return [!topic.has_content && 'lý thuyết', topic.formula_required !== false && !topic.formulas && 'công thức', !topic.examples && 'ví dụ', !topic.exercises && 'bài tập'].filter((item): item is string => Boolean(item))
+}
+
+function needsDepth(topic: TopicSummary, gaps: string[]) {
+  return topic.entry_type === 'lesson' && gaps.length === 0 && (topic.examples < 10 || topic.exercises < 10)
 }
 
 function contents(topic: TopicSummary): string {
@@ -123,9 +129,10 @@ function GrammarTopicCard({ topic }: { topic: TopicSummary }) {
     <h2>{topic.title_vi}</h2>
     <span lang="en">{topic.title_en}</span>
     {gaps.length > 0 && <small className="kb-gap">Cần bổ sung: {gaps.join(', ')}</small>}
+      {needsDepth(topic, gaps) && <small>Mức nền tảng · Cần đào sâu</small>}
     {topic.children > 0 && <small>{topic.children} mục con</small>}
     <div className="grammar-topic-footer">
-      <small>{topic.formulas} công thức · {topic.examples} ví dụ · {topic.exercises} bài tập</small>
+      <small>{(topic.formula_required !== false || topic.formulas > 0) && `${topic.formulas} ${topic.formula_required === false ? 'mẫu' : 'công thức'} · `}{topic.examples} ví dụ · {topic.exercises} bài tập</small>
       <ArrowRight size={16} aria-hidden="true" />
     </div>
   </Link>
@@ -235,6 +242,9 @@ function GuidedLesson({ steps, children }: { steps: GuidedStep[]; children: Reac
 function TopicArticle({ topic, csrf }: { topic: KnowledgeDetail; csrf: string }) {
   const area = topic.category.area
   const gaps = missing({ ...topic, formulas: topic.formulas.length, examples: topic.examples.length }, area)
+  const foundationOnly = needsDepth({ ...topic, formulas: topic.formulas.length, examples: topic.examples.length }, gaps)
+  const patterns = topic.formula_required === false ? topic.patterns_vi : null
+  const structureTitle = topic.formula_required === false ? 'Quy tắc và mẫu vị trí' : 'Công thức'
   const link = (item: TopicSummary) => `/${area}/topic/${item.id}`
   const parts: [string, string, boolean][] = [
     ['theory', 'Lý thuyết · Theory', true], ['formulas', 'Công thức · Formulas', topic.formulas.length > 0], ['examples', 'Ví dụ · Examples', topic.examples.length > 0],
@@ -260,7 +270,12 @@ function TopicArticle({ topic, csrf }: { topic: KnowledgeDetail; csrf: string })
     }} />
   const steps: GuidedStep[] = [
     { id: 'theory', title: 'Lý thuyết', preview: topic.content_vi ? topic.content_vi.split(/\s+/).slice(0, 16).join(' ') + '…' : 'Xem nội dung hiện có', render: () => theory },
-    ...(topic.formulas.length ? [{ id: 'formulas', title: 'Công thức', preview: `${topic.formulas.length} công thức`, render: () => formulas }] : []),
+    ...(topic.formulas.length || patterns ? [{
+      id: 'formulas',
+      title: structureTitle,
+      preview: topic.formula_note_vi ?? (patterns ? 'Các mẫu được nêu trong bài' : `${topic.formulas.length} công thức`),
+      render: () => <>{patterns && <p lang="vi"><Inline text={patterns} /></p>}{topic.formulas.length > 0 && formulas}</>,
+    }] : []),
     ...topic.examples.map((example, index) => ({ id: 'examples', title: `Ví dụ ${index + 1} / ${topic.examples.length}`, preview: `${topic.examples.length} ví dụ song ngữ`, render: () => renderExample(example) })),
     ...topic.questions.map((question, index) => ({ id: 'practice', title: `Luyện tập ${index + 1} / ${topic.questions.length}`, preview: `${topic.questions.length} câu tự kiểm tra`, requiresCheck: true, render: (setChecked: (checked: boolean) => void) => renderQuestion(question, index, setChecked) })),
   ]
@@ -275,6 +290,7 @@ function TopicArticle({ topic, csrf }: { topic: KnowledgeDetail; csrf: string })
     <div className="article-meta"><ReviewLabel /><span>{topic.category.title_vi.toUpperCase()} · {topic.id}</span></div>
     <h1>{topic.title_en}</h1>
     <p className="lesson-vi-title">{topic.title_vi}</p>
+    {foundationOnly && <p className="practice-intro">Mức nền tảng · Cần đào sâu bằng thêm ví dụ hoặc bài tập.</p>}
     <p className="kb-crumbs">
       {area === 'tips' && <Link to={`/${area}#group-${topic.category.code}`}>{topic.category.title_vi}</Link>}
       {topic.parent && <> › <Link to={link(topic.parent)}>{topic.parent.title_en} · {topic.parent.title_vi}</Link></>}
