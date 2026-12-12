@@ -96,3 +96,19 @@ export function useLoaded<T>(load: () => Promise<T>): [Loaded<T>, () => void] {
 }
 
 export const splitTitle = (title: string) => { const [english, vietnamese] = title.split(' / '); return { english, vietnamese } }
+export type VocabularyWord = {
+  id: string; english: string; ipa: string; vietnamese: string; status: string
+  attempts: number; mistakes: number; studied_at: string | null; bookmarked: boolean
+  learning_status: 'new' | 'forgotten' | 'due' | 'studied'
+}
+export type VocabularyTopic = { id: string; english: string; vietnamese: string; total: number; studied: number; review: number }
+export const getVocabularyTopics = () => getJson<VocabularyTopic[]>('/api/vocabulary/topics')
+export const getVocabularyWords = (query: URLSearchParams) =>
+  getJson<{ total: number; page: number; items: VocabularyWord[] }>(`/api/vocabulary/words?${query}`)
+export const getVocabularyWord = (id: string) =>
+  getJson<VocabularyWord & { topics: (VocabularyTopic & { source: string; source_line: number })[] }>(`/api/vocabulary/words/${encodeURIComponent(id)}`)
+export const saveVocabularyAttempt = (id: string, recalled: boolean, csrf: string) =>
+  postJson<void>(`/api/vocabulary/words/${encodeURIComponent(id)}/attempt`, { recalled }, csrf)
+export const saveVocabularyBookmark = (id: string, saved: boolean, csrf: string) =>
+  postJson<void>(`/api/vocabulary/words/${encodeURIComponent(id)}/bookmark`, { saved }, csrf)
+export const getVocabularyHistory = () => getJson<{ week: string; attempts: number; words: number; mistakes: number }[]>('/api/vocabulary/history')
