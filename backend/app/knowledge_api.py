@@ -1,6 +1,7 @@
 """Read API for imported knowledge packages. Content is needs_review, so only Admins (reviewers) see it."""
 
 import json
+from graphlib import TopologicalSorter
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import select
@@ -26,7 +27,7 @@ def _links(db: Session, *relations: str) -> list[ContentLink]:
 
 def _summaries(db: Session) -> tuple[dict[str, dict], list[ContentLink]]:
     topics = _items(db, "topic")
-    links = _links(db, "category", "parent", "formula", "example", "question")
+    links = _links(db, "category", "parent", "formula", "example", "question", "prerequisite")
     counts = {topic_id: {"formulas": 0, "examples": 0, "exercises": 0, "children": 0, "parent_id": None} for topic_id in topics}
     names = {"formula": "formulas", "example": "examples", "question": "exercises"}
     for link in links:
@@ -42,6 +43,14 @@ def _summaries(db: Session) -> tuple[dict[str, dict], list[ContentLink]]:
     return summaries, links
 
 
+def _learning_order(summaries: dict, links: list[ContentLink]) -> list[str]:
+    graph = TopologicalSorter()
+    for link in links:
+        if link.relation == "prerequisite" and link.source_id in summaries and link.target_id in summaries:
+            graph.add(link.source_id, link.target_id)
+    return list(graph.static_order())
+
+
 @router.get("")
 def library(area: str = Query("grammar", pattern="^(grammar|tips)$"), _user: Identity = Depends(admin_read_identity), db: Session = Depends(db_session)) -> dict:
     categories = sorted((entry for entry in _items(db, "category").values() if entry["area"] == area), key=lambda entry: entry["order"])
@@ -51,7 +60,8 @@ def library(area: str = Query("grammar", pattern="^(grammar|tips)$"), _user: Ide
         if link.relation == "category" and link.source_id in summaries:
             members.setdefault(link.target_id, []).append(summaries[link.source_id])
     groups = [{"id": entry["id"], "code": entry["code"], "title_en": entry["title_en"], "title_vi": entry["title_vi"], "topics": members.get(entry["id"], [])} for entry in categories]
-    return {"status": REVIEW, "groups": groups, "total": sum(len(group["topics"]) for group in groups)}
+    order = _learning_order(summaries, links) if area == "grammar" else []
+    return {"status": REVIEW, "groups": groups, "learning_path": [summaries[key] for key in order], "total": sum(len(group["topics"]) for group in groups)}
 
 
 @router.get("/{item_id}")
@@ -71,6 +81,9 @@ def topic(item_id: str, _user: Identity = Depends(admin_read_identity), db: Sess
     category_link = next(link for link in outgoing if link.relation == "category")
     category = {"id": category_link.target_id, **related[category_link.target_id]}
     siblings = [link.source_id for link in links if link.relation == "category" and link.target_id == category["id"] and link.source_id in summaries]
+    order = _learning_order(summaries, links)
+    if topic_id in order:
+        siblings = order
     position = siblings.index(topic_id)
     parent_id = summaries[topic_id]["parent_id"]
     children = [summaries[link.source_id] for link in links if link.relation == "parent" and link.target_id == topic_id and link.source_id in summaries]
@@ -80,6 +93,7 @@ def topic(item_id: str, _user: Identity = Depends(admin_read_identity), db: Sess
         **summaries[topic_id], "status": row.status, **json.loads(row.payload_json), "resolved_from": item_id if alias else None,
         "category": category, "parent": summaries.get(parent_id) if parent_id else None, "children": children,
         "formulas": targets("formula"), "examples": targets("example"), "questions": questions, "sources": sources,
+        "prerequisites": [summaries[link.target_id] for link in outgoing if link.relation == "prerequisite" and link.target_id in summaries],
         "aliases": list(db.scalars(select(ContentAlias.alias_id).where(ContentAlias.item_id == topic_id).order_by(ContentAlias.alias_id))),
         "previous": summaries[siblings[position - 1]] if position > 0 else None,
         "next": summaries[siblings[position + 1]] if position + 1 < len(siblings) else None,

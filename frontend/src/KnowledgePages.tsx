@@ -29,7 +29,7 @@ function contents(topic: TopicSummary): string {
 }
 
 export function KnowledgeLibrary({ area, isAdmin }: { area: Area; isAdmin: boolean }) {
-  if (!isAdmin) return <div className="message-panel" role="status"><div><strong>Kho kiến thức v0.2 đang chờ kiểm duyệt.</strong><p>Nội dung chưa kiểm duyệt chỉ hiển thị cho tài khoản Admin. Learner sẽ thấy sau khi nội dung được duyệt.</p></div></div>
+  if (!isAdmin) return <div className="message-panel" role="status"><div><strong>Kho kiến thức đang chờ kiểm duyệt.</strong><p>Nội dung chưa kiểm duyệt chỉ hiển thị cho tài khoản Admin. Learner sẽ thấy sau khi nội dung được duyệt.</p></div></div>
   return <ReviewLibrary area={area} />
 }
 
@@ -41,7 +41,10 @@ function ReviewLibrary({ area }: { area: Area }) {
     {state.kind === 'ready' && (state.data.total === 0
       ? <div className="message-panel"><div><strong>Chưa có kho kiến thức.</strong><p>Import gói kiến thức bằng lệnh <code>app.content_cli import-knowledge</code>.</p></div></div>
       : <>
-        <div className="kb-summary"><ReviewLabel /><span>Kho kiến thức v0.2 · {state.data.total} chủ điểm trong {state.data.groups.length} nhóm</span></div>
+        <div className="kb-summary"><ReviewLabel /><span>{state.data.total} chủ điểm trong {state.data.groups.length} nhóm</span></div>
+        {state.data.learning_path.length > 0 && <details className="kb-path mb-6" open><summary>Lộ trình theo bài tiên quyết</summary>
+          <ol className="list-decimal pl-6">{state.data.learning_path.map(topic => <li key={topic.id}><TopicRow topic={topic} area="grammar" /></li>)}</ol>
+        </details>}
         <nav className="kb-group-nav" aria-label="Nhóm kiến thức">{state.data.groups.map((group, index) => <a key={group.id} href={`#group-${group.code}`}>{String(index + 1).padStart(2, '0')} · {group.title_vi}</a>)}</nav>
         {state.data.groups.map((group, index) => <GroupSection key={group.id} group={group} index={index} area={area} />)}
         <div className="quiet-note"><CircleHelp size={18} /><p>Thứ tự nhóm là đề xuất từ cơ bản đến nâng cao, chưa phải lộ trình hay mức CEFR chính thức. Toàn bộ nội dung đang ở trạng thái <em>needs_review</em>: chưa được kiểm định độc lập.</p></div>
@@ -111,21 +114,26 @@ function TopicArticle({ topic, csrf }: { topic: KnowledgeDetail; csrf: string })
       {topic.aliases.length > 0 && <span className="kb-origin">Mã cũ: {topic.aliases.join(', ')}</span>}
     </p>
     <div className="article-rule" />
+    {topic.prerequisites.length > 0 && <Section id="prerequisites" title="Bài tiên quyết"><ul>
+      {topic.prerequisites.map(item => <li key={item.id}><Link className="inline-link" to={link(item)}>{item.title_vi} · {item.id}</Link></li>)}
+    </ul></Section>}
     <Section id="theory" title="Lý thuyết · Theory">{topic.content_vi
-      ? <p><Inline text={topic.content_vi} /></p>
+      ? topic.content_vi.split(/\n\s*\n/).map((paragraph, index) => <p key={index} lang="vi"><Inline text={paragraph} /></p>)
       : <p className="kb-empty">Chưa có nội dung lý thuyết cho mục này.</p>}</Section>
     {topic.formulas.length > 0 && <Section id="formulas" title="Công thức · Formulas"><div className="formula-list">{topic.formulas.map(formula => <div className="formula-row" key={formula.id}>
       <small>{formulaKinds[formula.kind] ?? formula.kind}</small><code className="formula-pattern">{formula.pattern}</code>
+      {formula.explanation_vi && <p lang="vi"><Inline text={formula.explanation_vi} /></p>}
     </div>)}</div></Section>}
     {topic.examples.length > 0 && <Section id="examples" title="Ví dụ · Examples">{topic.examples.map(example => <div className="example-block" key={example.id}>
       <small>{example.id}</small><p lang="en">{example.english}</p><p className="example-vi" lang="vi">{example.vietnamese}</p>
+      {example.explanation_vi && <p className="example-vi" lang="vi"><Inline text={example.explanation_vi} /></p>}
     </div>)}</Section>}
     {topic.children.length > 0 && <Section id="children" title="Mục con · Subtopics"><div className="kb-list">{topic.children.map(child => <TopicRow key={child.id} topic={child} area={area} />)}</div></Section>}
     {topic.questions.length > 0 && <Section id="practice" title="Luyện tập · Practice">
       <p className="practice-intro">Tự kiểm tra. Đáp án mẫu và giải thích chỉ hiện sau khi bạn trả lời; không chấm điểm, không lưu lịch sử.</p>
       {topic.questions.map((question, index) => <PracticeQuestion key={question.id} name={`${topic.id}-${question.id}`} question={question} number={index + 1} check={answer => checkTopicPractice(topic.id, question.id, answer, csrf)} />)}
     </Section>}
-    {gaps.length > 0 && <Section id="gaps" title="Cần bổ sung"><p className="kb-gap-note"><CircleAlert size={17} /> Gói v0.2 chưa có {gaps.join(', ')} cho mục này. Nội dung sẽ được bổ sung qua gói kiến thức sau; hệ thống không tự tạo nội dung thay thế.</p></Section>}
+    {gaps.length > 0 && <Section id="gaps" title="Cần bổ sung"><p className="kb-gap-note"><CircleAlert size={17} /> Mục này còn thiếu {gaps.join(', ')}.</p></Section>}
     {topic.review_notes.length > 0 && <Section id="review" title="Ghi chú kiểm duyệt"><ul className="kb-notes">{topic.review_notes.map(note => <li key={note.id}><strong>{note.id}</strong> {note.note} <small>({note.status ?? 'chưa rõ trạng thái'})</small></li>)}</ul></Section>}
     {topic.sources.length > 0 && <Section id="sources" title="Nguồn tham khảo"><ul className="kb-notes">{topic.sources.map(source => <li key={source.id}>
       <a href={source.url} target="_blank" rel="noopener noreferrer">{source.name} <ExternalLink size={13} /></a> <small>{source.relation === 'source_topic' ? 'tham khảo theo chủ đề' : 'chỉ là bối cảnh chung'}{source.scope ? ` · ${source.scope}` : ''}</small>
@@ -135,7 +143,7 @@ function TopicArticle({ topic, csrf }: { topic: KnowledgeDetail; csrf: string })
       {topic.next ? <Link to={link(topic.next)} className="primary-button">Tiếp: {topic.next.title_en} <ArrowRight size={16} /></Link> : <Link to={`/${area}`} className="outline-button">Về thư viện</Link>}
     </div>
   </article>
-  <aside className="article-side"><p className="eyebrow">IN THIS TOPIC</p>{parts.filter(([, , shown]) => shown).map(([key, label]) => <a key={key} href={`#${key}`}>{label}</a>)}<div className="aside-rule" /><p>Nội dung needs_review từ gói kiến thức v0.2, đọc từ SQLite.</p></aside>
+  <aside className="article-side"><p className="eyebrow">IN THIS TOPIC</p>{parts.filter(([, , shown]) => shown).map(([key, label]) => <a key={key} href={`#${key}`}>{label}</a>)}<div className="aside-rule" /><p>Nội dung đang chờ kiểm duyệt.</p></aside>
   </div>
 }
 

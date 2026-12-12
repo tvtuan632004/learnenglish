@@ -15,13 +15,14 @@ def main() -> int:
     parser.add_argument("action", choices=("preview", "import-demo", "preview-knowledge", "import-knowledge"))
     parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE, help="demo manuscript (preview/import-demo)")
     parser.add_argument("--package", type=Path, help="knowledge package zip or knowledge.json (knowledge actions)")
+    parser.add_argument("--upsert", action="store_true", help="Update existing needs_review content by stable ID")
     args = parser.parse_args()
     settings = get_settings()
     try:
         if args.action.endswith("knowledge"):
             if args.package is None:
                 parser.error("--package is required for knowledge actions")
-            result = (preview_knowledge if args.action == "preview-knowledge" else import_knowledge)(settings, args.package)
+            result = (preview_knowledge if args.action == "preview-knowledge" else import_knowledge)(settings, args.package, args.upsert)
         else:
             result = preview(settings, args.source) if args.action == "preview" else import_demo(settings, args.source)
         print(json.dumps(result.public(), ensure_ascii=False, indent=2))

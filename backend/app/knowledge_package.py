@@ -18,7 +18,7 @@ from app.demo_content import ROOT, ContentItem, ContentLink, ContentValidationEr
 
 TAXONOMY = ROOT / "content" / "knowledge-taxonomy.json"
 TABLES = ("metadata", "sources", "knowledge", "formulas", "examples", "knowledge_sources", "aliases", "exercises", "validation_notes")
-SOURCE_RELATIONS = {"topic_reference": "source_topic", "context_only": "source_context"}
+SOURCE_RELATIONS = {"topic_reference": "source_topic", "context_only": "source_context", "reference_index_or_excerpt": "source_context"}
 STATUS = "needs_review"
 
 
@@ -38,13 +38,13 @@ def _check_sqlite(database: bytes, data: dict) -> None:
     with tempfile.TemporaryDirectory() as folder:
         copy = Path(folder) / "knowledge.sqlite3"
         copy.write_bytes(database)
-        connection = sqlite3.connect(f"file:{copy.as_posix()}?mode=ro", uri=True)
+        connection = sqlite3.connect(f"{copy.as_uri()}?mode=ro", uri=True)
         try:
             if connection.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
                 raise ContentValidationError("Package SQLite failed integrity_check")
             if connection.execute("PRAGMA foreign_key_check").fetchall():
                 raise ContentValidationError("Package SQLite failed foreign_key_check")
-            for table in TABLES[1:]:
+            for table in (*TABLES[1:], *(("knowledge_relationships",) if "knowledge_relationships" in data else ())):
                 columns = [row[1] for row in connection.execute(f"PRAGMA table_info({table})")]
                 rows = sorted(tuple(row) for row in connection.execute(f"SELECT * FROM {table}"))
                 if rows != sorted(tuple(entry.get(column) for column in columns) for entry in data[table]):
@@ -95,6 +95,28 @@ def parse_package(path: Path, taxonomy_path: Path = TAXONOMY) -> DemoPackage:
             raise ContentValidationError(f"Validation note {note['id']} points to a missing topic")
         notes.setdefault(note["knowledge_id"], []).append({"id": note["id"], "note": note["note"], "status": note.get("status")})
 
+    dependencies: dict[str, set[str]] = {key: set() for key in knowledge}
+    related: dict[str, list[str]] = {}
+    relationships = data.get("knowledge_relationships", [])
+    seen_relationships = set()
+    for row in relationships:
+        source, target, relation = (row.get(key) for key in ("knowledge_id", "related_id", "relation"))
+        key = (source, target, relation)
+        if source not in knowledge or target not in knowledge or source == target or relation not in {"related", "prerequisite"} or key in seen_relationships:
+            raise ContentValidationError(f"Invalid knowledge relationship: {row}")
+        seen_relationships.add(key)
+        if relation == "prerequisite":
+            dependencies[source].add(target)
+            links.append(ContentLink(source, target, relation, 0))
+        else:
+            related.setdefault(source, []).append(target)
+    pending = {key: set(value) for key, value in dependencies.items()}
+    while pending:
+        ready = {key for key, value in pending.items() if not value}
+        if not ready:
+            raise ContentValidationError("Prerequisite cycle")
+        pending = {key: value - ready for key, value in pending.items() if key not in ready}
+
     in_category: dict[str, int] = {}
     siblings: dict[str, int] = {}
     for entry in data["knowledge"]:
@@ -106,6 +128,8 @@ def parse_package(path: Path, taxonomy_path: Path = TAXONOMY) -> DemoPackage:
         add(entry["id"], "topic", {
             "category": entry["category"], "title_en": entry["title_en"], "title_vi": entry["title_vi"],
             "content_vi": (entry.get("content_vi") or "").strip(), "origin": entry["origin"], "review_notes": notes.get(entry["id"], []),
+            **{key: entry[key] for key in ("entry_type", "cefr", "lesson_json", "content_version") if key in entry},
+            **({"related_ids": related[entry["id"]]} if entry["id"] in related else {}),
         })
         category = category_ids[entry["category"]]
         links.append(ContentLink(entry["id"], category, "category", in_category.get(category, 0)))
@@ -135,24 +159,26 @@ def parse_package(path: Path, taxonomy_path: Path = TAXONOMY) -> DemoPackage:
 
     for formula in data["formulas"]:
         need(formula, "id", "knowledge_id", "kind", "pattern")
-        add(formula["id"], "formula", {"kind": formula["kind"], "pattern": formula["pattern"]})
+        add(formula["id"], "formula", {"kind": formula["kind"], "pattern": formula["pattern"], **({"explanation_vi": formula["explanation_vi"]} if "explanation_vi" in formula else {})})
         attach(formula["knowledge_id"], formula["id"], "formula")
     for example in data["examples"]:
         need(example, "id", "knowledge_id", "en", "vi")
-        add(example["id"], "example", {"english": example["en"], "vietnamese": example["vi"], "origin": example.get("origin")})
+        add(example["id"], "example", {"english": example["en"], "vietnamese": example["vi"], "origin": example.get("origin"), **{key: example[key] for key in ("explanation_vi", "difficulty") if key in example}})
         attach(example["knowledge_id"], example["id"], "example")
     for exercise in data["exercises"]:
         need(exercise, "id", "knowledge_id", "type", "question", "answer")
         answer = exercise["answer"].strip()
         # "Near Future / Be going to" names one answer two ways, as the package's own titles do.
         accepted = list(dict.fromkeys([answer, *(part.strip() for part in answer.split(" / ") if " / " in answer)]))
-        add(exercise["id"], "question", {"type": exercise["type"], "prompt": exercise["question"], "accepted_answers": accepted, "explanation_vi": exercise.get("explanation") or "", "origin": exercise.get("origin")})
+        add(exercise["id"], "question", {"type": exercise["type"], "prompt": exercise["question"], "accepted_answers": accepted, "explanation_vi": exercise.get("explanation") or "", "origin": exercise.get("origin"), **({"difficulty": exercise["difficulty"]} if "difficulty" in exercise else {})})
         attach(exercise["knowledge_id"], exercise["id"], "question")
     for reference in data["knowledge_sources"]:
         relation = SOURCE_RELATIONS.get(reference.get("relation"))
         if relation is None or reference.get("source_id") not in items or items[reference["source_id"]].kind != "source":
             raise ContentValidationError(f"Invalid source reference: {reference}")
         attach(reference["knowledge_id"], reference["source_id"], relation)
+        if reference["relation"] == "reference_index_or_excerpt":
+            items[reference["knowledge_id"]].payload.setdefault("excerpt_source_ids", []).append(reference["source_id"])
 
     aliases = []
     for alias in data["aliases"]:

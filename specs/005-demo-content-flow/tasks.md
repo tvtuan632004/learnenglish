@@ -10,3 +10,4 @@
 - [X] T008 Read package v0.2, compare its schema with the DB, add migration 0004, package validation and the backed-up, idempotent knowledge import with overlap report.
 - [X] T009 Add Admin-only knowledge library/topic/practice API with alias resolution, and the grouped Grammar/Tips library and topic UI with gap labels.
 - [X] T010 Test validation, import/reimport/conflict, downgrade, API and browser flows; migrate and import the live dev DB with backups; update handoff and commit.
+- [X] T011 Import the V0.4 checkpoint over the app's existing review data by stable ID after backup. Compare coverage and prerequisite ordering, preserve review state and account data, verify repeat import and run the Edge upgrade smoke.

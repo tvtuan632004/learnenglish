@@ -45,12 +45,12 @@ def wait_for(url: str, process: subprocess.Popen) -> None:
     raise RuntimeError(f"Service did not become ready: {url}")
 
 
-def main(with_browser: bool) -> None:
+def main(with_browser: bool, upgrade_package: Path | None = None) -> None:
     if not PYTHON.exists() or not VITE.exists():
         raise RuntimeError("Run scripts/setup.ps1 before the smoke check")
     runtime = BACKEND / "runtime"
     runtime.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=runtime) as temporary:
+    with tempfile.TemporaryDirectory(dir=runtime, ignore_cleanup_errors=True) as temporary:
         database = Path(temporary) / "smoke.sqlite3"
         api_port, web_port = free_port(), free_port()
         api_url = f"http://127.0.0.1:{api_port}"
@@ -69,6 +69,16 @@ def main(with_browser: bool) -> None:
         subprocess.run([str(PYTHON), "-m", "app.content_cli", "import-demo"], cwd=BACKEND, env=env, check=True, capture_output=True)
         package = ROOT / "content" / "packages" / "english_knowledge_v0_2.json"
         subprocess.run([str(PYTHON), "-m", "app.content_cli", "import-knowledge", "--package", str(package)], cwd=BACKEND, env=env, check=True, capture_output=True)
+        if upgrade_package:
+            for attempt in range(2):
+                upgrade = subprocess.run(
+                    [str(PYTHON), "-m", "app.content_cli", "import-knowledge", "--upsert", "--package", str(upgrade_package)],
+                    cwd=BACKEND, env=env, check=True, capture_output=True,
+                )
+                result = json.loads(upgrade.stdout)
+                assert not result["conflicts"]
+                if attempt:
+                    assert not (result["new"] or result["updated"] or result["new_links"] or result["new_aliases"] or result["backup_id"])
         subprocess.run(
             [str(PYTHON), "-m", "app.cli", "create-admin", "--username", "smoke_admin", "--password-stdin"],
             cwd=BACKEND, env=env, input=password + "\n", text=True, check=True, capture_output=True,
@@ -105,13 +115,14 @@ def main(with_browser: bool) -> None:
                     "EW_SMOKE_CDP_PORT": str(free_port()),
                     "EW_SMOKE_USERNAME": "smoke_admin", "EW_SMOKE_PASSWORD": password,
                     "EW_SMOKE_LEARNER_PASSWORD": learner_password,
+                    "EW_SMOKE_KNOWLEDGE_UPGRADE": "1" if upgrade_package else "",
                 }
                 result = subprocess.run(
                     ["node", "scripts/browser-smoke.mjs"], cwd=ROOT / "frontend", env=browser_env,
                     capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=90,
                 )
                 if result.returncode:
-                    raise RuntimeError(f"Browser flow failed: {result.stderr[-1500:]}")
+                    raise RuntimeError(f"Browser flow failed: {result.stderr[-3000:]}")
                 print(result.stdout.strip())
         finally:
             for process in (web, api):
@@ -128,9 +139,10 @@ def main(with_browser: bool) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--browser", action="store_true", help="Verify interactive flows in local Edge")
+    parser.add_argument("--upgrade-package", type=Path, help="Import the V0.4 checkpoint over the baseline in the smoke database")
     arguments = parser.parse_args()
     try:
-        main(arguments.browser)
+        main(arguments.browser, arguments.upgrade_package.resolve() if arguments.upgrade_package else None)
     except Exception as error:
         print(f"FAIL: {error}", file=sys.stderr)
         raise SystemExit(1)

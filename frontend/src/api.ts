@@ -31,8 +31,9 @@ export type KnowledgeDetail = Omit<TopicSummary, 'formulas' | 'examples'> & {
   status: string; content_vi: string; resolved_from: string | null; aliases: string[]
   category: { id: string; code: string; area: 'grammar' | 'tips'; title_en: string; title_vi: string }
   parent: TopicSummary | null; children: TopicSummary[]; previous: TopicSummary | null; next: TopicSummary | null
-  formulas: { id: string; kind: string; pattern: string }[]
-  examples: { id: string; english: string; vietnamese: string; origin: string | null }[]
+  prerequisites: TopicSummary[]
+  formulas: { id: string; kind: string; pattern: string; explanation_vi?: string | null }[]
+  examples: { id: string; english: string; vietnamese: string; origin: string | null; explanation_vi?: string | null }[]
   questions: { id: string; type: string; prompt: string; origin: string | null }[]
   review_notes: { id: string; note: string; status: string | null }[]
   sources: { id: string; name: string; url: string; scope: string | null; author: string | null; relation: 'source_topic' | 'source_context' }[]
@@ -63,7 +64,7 @@ export const createLearner = (username: string, password: string, csrf: string) 
 export const getStorage = () => getJson<StorageStatus>('/api/admin/storage')
 export const getBackups = () => getJson<{ items: BackupItem[] }>('/api/admin/backups')
 export const createManualBackup = (csrf: string) => postJson<BackupItem>('/api/admin/backups', {}, csrf)
-export const getKnowledge = (area: 'grammar' | 'tips') => getJson<{ status: string; total: number; groups: KnowledgeGroup[] }>(`/api/knowledge?area=${area}`)
+export const getKnowledge = (area: 'grammar' | 'tips') => getJson<{ status: string; total: number; groups: KnowledgeGroup[]; learning_path: TopicSummary[] }>(`/api/knowledge?area=${area}`)
 export const getTopic = (id: string) => getJson<KnowledgeDetail>(`/api/knowledge/${encodeURIComponent(id)}`)
 export const checkTopicPractice = (topicId: string, questionId: string, answer: string, csrf: string) =>
   postJson<PracticeResult>(`/api/knowledge/${encodeURIComponent(topicId)}/questions/${encodeURIComponent(questionId)}/check`, { answer }, csrf)
