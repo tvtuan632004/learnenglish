@@ -2153,6 +2153,28 @@ a:focus-visible,button:focus-visible {
   color: var(--forest);
 }
 
+.guided-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.guided-controls .back-link,
+.guided-controls .primary-button {
+  margin: 0;
+}
+
+.guided-sources {
+  margin-top: 24px;
+}
+
+.guided-sources summary {
+  cursor: pointer;
+}
+
 .dark .grammar-topic-footer {
   border-color: #48594b;
 }

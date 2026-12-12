@@ -183,7 +183,7 @@ function TopicDetail({ area, csrf }: { area: Area; csrf: string }) {
     if (topic?.resolved_from) navigate(`/${topic.category.area}/topic/${topic.id}`, { replace: true, state: { from: topic.resolved_from } })
   }, [topic, navigate])
   const back = `/${topic?.category.area ?? area}`
-  return <><Link to={back} className="back-link">← Back to {area === 'grammar' ? 'Grammar' : 'Tips & Tricks'}</Link>
+  return <>{(!topic || topic.category.area !== 'grammar') && <Link to={back} className="back-link">← Back to {area === 'grammar' ? 'Grammar' : 'Tips & Tricks'}</Link>}
     <LoadMessage state={state} retry={retry} missing="Không tìm thấy chủ điểm." back={back} />
     {topic && <>{topic.category.area === 'grammar' && <GrammarCrumb category={topic.category} lesson={topic.title_vi} />}<TopicArticle key={topic.id} topic={topic} csrf={csrf} /></>}
   </>
@@ -194,14 +194,15 @@ type GuidedStep = {
   title: string
   preview: string
   requiresCheck?: boolean
-  render: (checked: () => void) => ReactNode
+  render: (setChecked: (checked: boolean) => void) => ReactNode
 }
 
-function GuidedLesson({ steps }: { steps: GuidedStep[] }) {
+function GuidedLesson({ steps, children }: { steps: GuidedStep[]; children: ReactNode }) {
   const [index, setIndex] = useState(-1)
-  const [checked, setChecked] = useState<number[]>([])
+  const [checked, setChecked] = useState(false)
   const step = steps[index]
   const move = (next: number) => {
+    setChecked(false)
     setIndex(next)
     requestAnimationFrame(() => document.getElementById('guided-lesson-title')?.focus())
   }
@@ -211,20 +212,22 @@ function GuidedLesson({ steps }: { steps: GuidedStep[] }) {
       {steps.filter((item, position) => steps.findIndex(candidate => candidate.id === item.id) === position).map(item => (
         <div className="message-panel" key={item.id}>
           <div><strong>{item.id === 'examples' ? 'Ví dụ' : item.id === 'practice' ? 'Luyện tập' : item.title}</strong><p><Inline text={item.preview} /></p></div>
-          {item === steps[0] && <button className="outline-button" onClick={() => move(0)}>Mở lý thuyết <ArrowRight size={16} /></button>}
+          {item === steps[0] && <button className="primary-button" onClick={() => move(0)}>Mở lý thuyết <ArrowRight size={16} /></button>}
         </div>
       ))}
     </div>
+    {children}
   </section>
   return <div id={step.id} className="lesson-section">
     <h2 id="guided-lesson-title" tabIndex={-1}>{step.title}</h2>
     {step.requiresCheck && <p className="practice-intro">Thử trả lời rồi bấm Kiểm tra để xem giải thích và sang câu tiếp theo.</p>}
-    {step.render(() => setChecked(previous => previous.includes(index) ? previous : [...previous, index]))}
-    <div className="lesson-pager">
-      <button className="outline-button" onClick={() => move(index - 1)}><ArrowLeft size={16} /> {index === 0 ? 'Về tóm tắt' : 'Bước trước'}</button>
-      <button className="primary-button" disabled={step.requiresCheck && !checked.includes(index)} onClick={() => move(index === steps.length - 1 ? -1 : index + 1)}>
-        {index === steps.length - 1 ? 'Về tóm tắt bài' : 'Tiếp tục'} <ArrowRight size={16} />
-      </button>
+    {step.render(setChecked)}
+    <div className="guided-controls">
+      <button className="back-link" onClick={() => move(index - 1)}><ArrowLeft size={16} /> {index === 0 ? 'Về tóm tắt' : 'Bước trước'}</button>
+      {(!step.requiresCheck || checked) &&
+        <button className="primary-button" onClick={() => move(index === steps.length - 1 ? -1 : index + 1)}>
+          {index === steps.length - 1 ? 'Về tóm tắt bài' : 'Tiếp tục'} <ArrowRight size={16} />
+        </button>}
     </div>
   </div>
 }
@@ -249,18 +252,25 @@ function TopicArticle({ topic, csrf }: { topic: KnowledgeDetail; csrf: string })
       <small>{example.id}</small><p lang="en">{example.english}</p><p className="example-vi" lang="vi">{example.vietnamese}</p>
       {example.explanation_vi && <p className="example-vi" lang="vi"><Inline text={example.explanation_vi} /></p>}
     </div>
-  const renderQuestion = (question: KnowledgeDetail['questions'][number], index: number, checked?: () => void) =>
-    <PracticeQuestion key={question.id} name={`${topic.id}-${question.id}`} question={question} number={index + 1} check={async answer => {
+  const renderQuestion = (question: KnowledgeDetail['questions'][number], index: number, setChecked?: (checked: boolean) => void) =>
+    <PracticeQuestion key={question.id} name={`${topic.id}-${question.id}`} question={question} number={index + 1} guided={area === 'grammar'} onAnswerChange={() => setChecked?.(false)} check={async answer => {
       const result = await checkTopicPractice(topic.id, question.id, answer, csrf)
-      checked?.()
+      setChecked?.(true)
       return result
     }} />
   const steps: GuidedStep[] = [
     { id: 'theory', title: 'Lý thuyết', preview: topic.content_vi ? topic.content_vi.split(/\s+/).slice(0, 16).join(' ') + '…' : 'Xem nội dung hiện có', render: () => theory },
     ...(topic.formulas.length ? [{ id: 'formulas', title: 'Công thức', preview: `${topic.formulas.length} công thức`, render: () => formulas }] : []),
     ...topic.examples.map((example, index) => ({ id: 'examples', title: `Ví dụ ${index + 1} / ${topic.examples.length}`, preview: `${topic.examples.length} ví dụ song ngữ`, render: () => renderExample(example) })),
-    ...topic.questions.map((question, index) => ({ id: 'practice', title: `Luyện tập ${index + 1} / ${topic.questions.length}`, preview: `${topic.questions.length} câu tự kiểm tra`, requiresCheck: true, render: (checked: () => void) => renderQuestion(question, index, checked) })),
+    ...topic.questions.map((question, index) => ({ id: 'practice', title: `Luyện tập ${index + 1} / ${topic.questions.length}`, preview: `${topic.questions.length} câu tự kiểm tra`, requiresCheck: true, render: (setChecked: (checked: boolean) => void) => renderQuestion(question, index, setChecked) })),
   ]
+  const sources = <><ul className="kb-notes">{topic.sources.map(source => <li key={source.id}>
+      <a href={source.url} target="_blank" rel="noopener noreferrer">{source.name} <ExternalLink size={13} /></a> <small>{source.relation === 'source_topic' ? 'tham khảo theo chủ đề' : 'chỉ là bối cảnh chung'}{source.scope ? ` · ${source.scope}` : ''}</small>
+    </li>)}</ul><p className="practice-intro">Nguồn liên kết theo chủ đề, không phải trích dẫn từng câu. Nội dung được tự diễn đạt, không sao chép nguyên văn.</p></>
+  const pager = <div className="lesson-pager">
+      {topic.previous ? <Link to={link(topic.previous)} className={area === 'grammar' ? 'back-link' : 'outline-button'}><ArrowLeft size={16} /> {topic.previous.title_en}</Link> : <span />}
+      {topic.next ? <Link to={link(topic.next)} className={area === 'grammar' ? 'back-link' : 'primary-button'}>Tiếp: {topic.next.title_en} <ArrowRight size={16} /></Link> : <Link to={`/${area}`} className={area === 'grammar' ? 'back-link' : 'outline-button'}>Về thư viện</Link>}
+    </div>
   return <div className="article-layout"><article className="article lesson-article">
     <div className="article-meta"><ReviewLabel /><span>{topic.category.title_vi.toUpperCase()} · {topic.id}</span></div>
     <h1>{topic.title_en}</h1>
@@ -275,7 +285,10 @@ function TopicArticle({ topic, csrf }: { topic: KnowledgeDetail; csrf: string })
     {topic.prerequisites.length > 0 && <Section id="prerequisites" title="Bài tiên quyết"><ul>
       {topic.prerequisites.map(item => <li key={item.id}><Link className="inline-link" to={link(item)}>{item.title_vi} · {item.id}</Link></li>)}
     </ul></Section>}
-    {area === 'grammar' ? <GuidedLesson steps={steps} /> : <>
+    {area === 'grammar' ? <GuidedLesson steps={steps}>
+      {topic.sources.length > 0 && <details className="guided-sources"><summary>Nguồn tham khảo</summary>{sources}</details>}
+      {pager}
+    </GuidedLesson> : <>
       <Section id="theory" title="Lý thuyết · Theory">{theory}</Section>
       {topic.formulas.length > 0 && <Section id="formulas" title="Công thức · Formulas">{formulas}</Section>}
       {topic.examples.length > 0 && <Section id="examples" title="Ví dụ · Examples">{topic.examples.map(renderExample)}</Section>}
@@ -284,15 +297,9 @@ function TopicArticle({ topic, csrf }: { topic: KnowledgeDetail; csrf: string })
     {topic.children.length > 0 && <Section id="children" title="Mục con · Subtopics"><div className="kb-list">{topic.children.map(child => <TopicRow key={child.id} topic={child} area={area} />)}</div></Section>}
     {gaps.length > 0 && <Section id="gaps" title="Cần bổ sung"><p className="kb-gap-note"><CircleAlert size={17} /> Mục này còn thiếu {gaps.join(', ')}.</p></Section>}
     {topic.review_notes.length > 0 && <Section id="review" title="Ghi chú kiểm duyệt"><ul className="kb-notes">{topic.review_notes.map(note => <li key={note.id}><strong>{note.id}</strong> {note.note} <small>({note.status ?? 'chưa rõ trạng thái'})</small></li>)}</ul></Section>}
-    {topic.sources.length > 0 && <Section id="sources" title="Nguồn tham khảo"><ul className="kb-notes">{topic.sources.map(source => <li key={source.id}>
-      <a href={source.url} target="_blank" rel="noopener noreferrer">{source.name} <ExternalLink size={13} /></a> <small>{source.relation === 'source_topic' ? 'tham khảo theo chủ đề' : 'chỉ là bối cảnh chung'}{source.scope ? ` · ${source.scope}` : ''}</small>
-    </li>)}</ul><p className="practice-intro">Nguồn liên kết theo chủ đề, không phải trích dẫn từng câu. Nội dung được tự diễn đạt, không sao chép nguyên văn.</p></Section>}
-    <div className="lesson-pager">
-      {topic.previous ? <Link to={link(topic.previous)} className="outline-button"><ArrowLeft size={16} /> {topic.previous.title_en}</Link> : <span />}
-      {topic.next ? <Link to={link(topic.next)} className="primary-button">Tiếp: {topic.next.title_en} <ArrowRight size={16} /></Link> : <Link to={`/${area}`} className="outline-button">Về thư viện</Link>}
-    </div>
+    {area === 'tips' && <>{topic.sources.length > 0 && <Section id="sources" title="Nguồn tham khảo">{sources}</Section>}{pager}</>}
   </article>
-  <aside className="article-side"><p className="eyebrow">IN THIS TOPIC</p>{parts.filter(([id, , shown]) => shown && (area !== 'grammar' || !['theory', 'formulas', 'examples', 'practice'].includes(id))).map(([key, label]) => <a key={key} href={`#${key}`}>{label}</a>)}<div className="aside-rule" /><p>Nội dung đang chờ kiểm duyệt.</p></aside>
+  {area === 'tips' && <aside className="article-side"><p className="eyebrow">IN THIS TOPIC</p>{parts.filter(([, , shown]) => shown).map(([key, label]) => <a key={key} href={`#${key}`}>{label}</a>)}<div className="aside-rule" /><p>Nội dung đang chờ kiểm duyệt.</p></aside>}
   </div>
 }
 

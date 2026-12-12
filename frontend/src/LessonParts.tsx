@@ -23,11 +23,16 @@ export function Section({ id, title, children }: { id: string; title: string; ch
   return <section id={id} className="lesson-section" aria-labelledby={`${id}-title`}><h2 id={`${id}-title`}>{title}</h2>{children}</section>
 }
 
-export function PracticeQuestion({ name, question, number, check }: { name: string; question: PracticeItem; number: number; check: (answer: string) => Promise<PracticeResult> }) {
+export function PracticeQuestion({ name, question, number, check, guided = false, onAnswerChange }: { name: string; question: PracticeItem; number: number; check: (answer: string) => Promise<PracticeResult>; guided?: boolean; onAnswerChange?: () => void }) {
   const [answer, setAnswer] = useState('')
   const [result, setResult] = useState<PracticeResult | null>(null)
   const [failed, setFailed] = useState(false)
   const [busy, setBusy] = useState(false)
+  const changeAnswer = (value: string) => {
+    setAnswer(value)
+    setResult(null)
+    onAnswerChange?.()
+  }
   const submit = async (event: FormEvent) => {
     event.preventDefault()
     if (!answer.trim()) return
@@ -42,11 +47,11 @@ export function PracticeQuestion({ name, question, number, check }: { name: stri
     <p className="practice-prompt"><Inline text={question.prompt} /></p>
     {options.length > 0
       ? <div className="practice-options" role="radiogroup" aria-label={`Lựa chọn câu ${number}`}>{options.map(option => <label key={option.key} className={answer === option.key ? 'selected' : ''}>
-        <input type="radio" name={name} value={option.key} checked={answer === option.key} onChange={() => { setAnswer(option.key); setResult(null) }} />
+        <input type="radio" name={name} value={option.key} checked={answer === option.key} disabled={busy} onChange={() => changeAnswer(option.key)} />
         <span>{option.key}.</span> {option.text}
       </label>)}</div>
-      : <input className="practice-input" value={answer} onChange={event => { setAnswer(event.target.value); setResult(null) }} aria-label={`Câu trả lời câu ${number}`} placeholder={{ 'error correction': 'Viết lại câu đúng…', tense_identification: 'Nhập tên thì bằng tiếng Anh…' }[question.type] ?? 'Nhập từ cần điền…'} maxLength={500} />}
-    <button className="primary-button" type="submit" disabled={busy || !answer.trim()}>{busy ? 'Đang kiểm tra…' : 'Kiểm tra'}</button>
+      : <input className="practice-input" value={answer} readOnly={busy} onChange={event => changeAnswer(event.target.value)} aria-label={`Câu trả lời câu ${number}`} placeholder={{ 'error correction': 'Viết lại câu đúng…', tense_identification: 'Nhập tên thì bằng tiếng Anh…' }[question.type] ?? 'Nhập từ cần điền…'} maxLength={500} />}
+    <button className={guided && result ? 'outline-button' : 'primary-button'} type="submit" disabled={busy || !answer.trim()}>{busy ? 'Đang kiểm tra…' : 'Kiểm tra'}</button>
     {failed && <p className="practice-error" role="alert">Không kiểm tra được câu trả lời. Thử lại sau.</p>}
     {result && <div className={`practice-feedback ${result.matches_sample_answer ? 'good' : 'retry'}`} role="status">
       <strong>{result.matches_sample_answer ? <><Check size={16} /> Khớp đáp án mẫu</> : <><X size={16} /> Chưa khớp đáp án mẫu</>}</strong>
