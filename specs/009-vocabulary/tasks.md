@@ -1,0 +1,12 @@
+# Tasks: 009 Vocabulary Module
+
+- [X] T001 Recover Codex's unfinished vocabulary start (migration, importer, API and UI stub, committed by the Product Owner as `e776d7e`), verify it and list the gaps.
+- [X] T002 Keep `vocab.txt` byte-for-byte in `content/sources/` (`-text` in `.gitattributes`). Parse topics and rows, deduplicate by word and meaning, keep IPA variants and different meanings separate. Report the real counts: 4,064 rows, 33 topics, 3,825 entries, 4,059 memberships, 239 merged rows.
+- [X] T003 Rewrite migration 0005 (never applied anywhere) with progress, sessions, attempts, bookmarks and weeks. The importer backs up only on change, upserts by stable ID and never deletes.
+- [X] T004 Add the domain rules: typed-answer variants, configurable spaced schedule and Mastered rule, questions built from real data, grading and recommendation scoring with reasons.
+- [X] T005 Add the API: overview, topics, words (search, filters, sort, pagination, facets), detail, bookmark, recommendations (kinds, status filter, refresh, exclude and replace), sessions (practice and assessment), week, week settings and week detail.
+- [X] T006 Add backend tests: parse counts and merges, import, backup and reimport, downgrade, typed variants, schedule, questions and grading, the full API learning flow with a moving clock, and admin-only and per-account scoping. Result: 26 passed.
+- [X] T007 Build the UI: overview, topic, library, word detail, study setup, session player (7 exercise types), summary with wrong-word retry, review hub, week and week detail. Uses the editorial styles, dark mode and narrow layout.
+- [X] T008 Extend the Edge smoke with the vocabulary flows (catalog, search, select, bookmark, setup with resize, skip and replace, practice with reload, retry, assessment with hidden answers, review, week goal persistence, learner gate) and narrow and dark checks. Result: PASS.
+- [X] T009 Live dev DB: stop, start to migrate 0004 → 0005 (`pre-migration` backup), import (`pre-import` backup), then reimport (unchanged, no backup). Account, sessions, demo and knowledge content are unchanged; FK and integrity checks are clean.
+- [ ] T010 Product Owner: review the defaults (intervals 1/3/7/14/30/60 days, Mastered at stage 4, stale after 21 days), the Admin-only gate while `needs_review`, and the duplicate policy. Deferred until enrichment data exists: Grammar ↔ Vocabulary links and fill-in-the-blank.

@@ -80,6 +80,8 @@ Decisions are listed in the order the features need them. Proposed defaults are 
 
 **Implementation checkpoint (2026-12-11):** Features 002–004 are verified; final Editorial V4 UI acceptance by the Product Owner is pending. The Product Owner approved the four lessons in `content/foundation-sample.md` as development demo data, and the bounded 005 demo slice (`specs/005-demo-content-flow/`) is verified: import → SQLite → API → Grammar UI. D3/D4 remain open for the official content schema, package format and full CMS. Knowledge package v0.2 is imported into the dev DB as `needs_review` (Admin-only review); its taxonomy order is a proposal awaiting Product Owner review.
 
+**Vocabulary checkpoint (2026-12-12):** 009 is implemented on the imported `vocab.txt` catalog (`needs_review`, Admin-only), ahead of a general 006 engine; its practice and assessment logic is vocabulary-specific. The Product Owner's 2026-12-12 task partly settles D6: there is no fixed curriculum or quota, goals are optional, nothing is locked by week or topic, the cycle only prioritises reviewing the week's words, and nothing resets at a week boundary. The weeks start on the learner's first study or goal date. Still open: approval of the review intervals, the Mastered rule and a pass threshold for weekly assessments (none is applied).
+
 | ID | Decision (Master Spec §17) | Needed by | Proposed default |
 | --- | --- | --- | --- |
 | D1 | Auth: how the first admin is created, session lifetime, local password reset, network exposure | 002 | Admin created by a local CLI command; 7-day session cookie that can be revoked; password reset only by a local CLI command; access from `127.0.0.1` only |
