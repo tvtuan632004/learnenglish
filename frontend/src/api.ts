@@ -96,19 +96,62 @@ export function useLoaded<T>(load: () => Promise<T>): [Loaded<T>, () => void] {
 }
 
 export const splitTitle = (title: string) => { const [english, vietnamese] = title.split(' / '); return { english, vietnamese } }
-export type VocabularyWord = {
+// Vocabulary (needs_review catalog from vocab.txt; learning records are per account)
+export type VocabStatus = 'new' | 'learning' | 'reviewing' | 'mastered'
+export type VocabWord = {
   id: string; english: string; ipa: string; vietnamese: string; status: string
-  attempts: number; mistakes: number; studied_at: string | null; bookmarked: boolean
-  learning_status: 'new' | 'forgotten' | 'due' | 'studied'
+  stage: number | null; attempts: number | null; correct: number | null; incorrect: number | null; last_correct: 0 | 1 | null
+  first_studied_at: string | null; last_studied_at: string | null; last_reviewed_at: string | null; next_review_at: string | null
+  bookmarked: boolean; topic_ids: string[]; learning_status: VocabStatus; due: boolean
+  part_of_speech: string | null; difficulty: string | null
 }
-export type VocabularyTopic = { id: string; english: string; vietnamese: string; total: number; studied: number; review: number }
-export const getVocabularyTopics = () => getJson<VocabularyTopic[]>('/api/vocabulary/topics')
-export const getVocabularyWords = (query: URLSearchParams) =>
-  getJson<{ total: number; page: number; items: VocabularyWord[] }>(`/api/vocabulary/words?${query}`)
-export const getVocabularyWord = (id: string) =>
-  getJson<VocabularyWord & { topics: (VocabularyTopic & { source: string; source_line: number })[] }>(`/api/vocabulary/words/${encodeURIComponent(id)}`)
-export const saveVocabularyAttempt = (id: string, recalled: boolean, csrf: string) =>
-  postJson<void>(`/api/vocabulary/words/${encodeURIComponent(id)}/attempt`, { recalled }, csrf)
-export const saveVocabularyBookmark = (id: string, saved: boolean, csrf: string) =>
-  postJson<void>(`/api/vocabulary/words/${encodeURIComponent(id)}/bookmark`, { saved }, csrf)
-export const getVocabularyHistory = () => getJson<{ week: string; attempts: number; words: number; mistakes: number }[]>('/api/vocabulary/history')
+export type VocabRecommendation = VocabWord & { reasons: string[] }
+export type VocabTopic = { id: string; english: string; vietnamese: string; ordinal: number; total: number; studied: number; review: number; mastered: number }
+export type VocabExpected = { id: string; english: string; ipa: string; vietnamese: string }
+export type VocabDetail = VocabWord & {
+  details: Record<string, unknown>; meanings: string[]
+  topics: { id: string; english: string; vietnamese: string; source: string; source_line: number }[]
+  other_meanings: VocabWord[]; related: VocabWord[]; grammar: { id: string; title_en: string; title_vi: string }[]
+  history: { created_at: string; exercise: string; mode: string; correct: 0 | 1; answer: string }[]
+}
+export type VocabExercise = 'flashcard' | 'en_vi' | 'vi_en' | 'typing' | 'recognition' | 'matching' | 'listening'
+export type VocabOption = { id: string; text: string }
+export type VocabAnswer = { option?: string; text?: string; pairs?: Record<string, string>; recalled?: boolean }
+export type VocabFeedback = { correct: boolean; entries: { id: string; correct: boolean; answer: string }[]; expected: VocabExpected[] }
+export type VocabItem = {
+  type: VocabExercise; entries: string[]; prompt?: string; ipa?: string; back?: string; first_letter?: string; speak?: string
+  options?: VocabOption[]; left?: VocabOption[]; response?: VocabAnswer; result?: VocabFeedback & { tries?: number }
+}
+export type VocabSession = {
+  id: number; kind: string; mode: 'practice' | 'assessment'; position: number; created_at: string; completed_at: string | null
+  answered: number; items: VocabItem[]
+  summary: null | { correct: number; total: number; wrong: VocabExpected[]; skipped: string[] }
+}
+export type VocabSessionSummary = { id: number; kind: string; mode: 'practice' | 'assessment'; created_at: string; completed_at: string | null; correct: number | null; total: number; questions: number; answered: number }
+export type VocabWeek = {
+  start: string; end: string; goal: number | null; topics: { id: string; english: string; vietnamese: string }[]
+  new_words: number; remembered: number; not_remembered: number; attempts: number; words: number; correct: number
+  assessments: { id: number; kind: string; correct: number; total: number; completed_at: string }[]
+  days: { date: string; attempts: number }[]
+}
+export type VocabRules = { review_intervals_days: number[]; mastery_stage: number; approved: boolean; note: string }
+export type VocabCounts = Record<'total' | 'studied' | 'learning' | 'reviewing' | 'mastered' | 'due' | 'forgotten' | 'mistakes' | 'stale' | 'bookmarked', number>
+export type VocabOverview = { counts: VocabCounts; topics: number; open_sessions: VocabSessionSummary[]; week: VocabWeek; rules: VocabRules }
+export type VocabPage = { total: number; page: number; limit: number; items: VocabWord[]; facets: { part_of_speech: string[]; difficulty: string[] } }
+
+const vocab = '/api/vocabulary'
+export const getVocabOverview = () => getJson<VocabOverview>(`${vocab}/overview`)
+export const getVocabTopics = () => getJson<VocabTopic[]>(`${vocab}/topics`)
+export const getVocabWords = (query: URLSearchParams) => getJson<VocabPage>(`${vocab}/words?${query}`)
+export const getVocabWord = (id: string) => getJson<VocabDetail>(`${vocab}/words/${encodeURIComponent(id)}`)
+export const saveVocabBookmark = (id: string, saved: boolean, csrf: string) => postJson<void>(`${vocab}/words/${encodeURIComponent(id)}/bookmark`, { saved }, csrf)
+export const getVocabRecommendations = (query: URLSearchParams) => getJson<{ kind: string; available: number; items: VocabRecommendation[] }>(`${vocab}/recommendations?${query}`)
+export const createVocabSession = (body: { kind: string; mode: 'practice' | 'assessment'; entry_ids: string[]; exercises: VocabExercise[] }, csrf: string) => postJson<VocabSession>(`${vocab}/sessions`, body, csrf)
+export const getVocabSessions = (state: 'open' | 'done') => getJson<VocabSessionSummary[]>(`${vocab}/sessions?state=${state}`)
+export const getVocabSession = (id: string) => getJson<VocabSession>(`${vocab}/sessions/${encodeURIComponent(id)}`)
+export const answerVocab = (id: number, index: number, answer: VocabAnswer | null, csrf: string) =>
+  postJson<Partial<VocabFeedback> & { saved?: boolean; first_try?: boolean; first_try_correct?: boolean }>(`${vocab}/sessions/${id}/answer`, { index, answer }, csrf)
+export const completeVocabSession = (id: number, csrf: string) => postJson<VocabSession>(`${vocab}/sessions/${id}/complete`, {}, csrf)
+export const getVocabWeek = () => getJson<{ current: VocabWeek & { saved: boolean }; history: VocabWeek[] }>(`${vocab}/week`)
+export const saveVocabWeek = (goal: number | null, topicIds: string[], csrf: string) => postJson<{ current: VocabWeek & { saved: boolean }; history: VocabWeek[] }>(`${vocab}/week`, { goal, topic_ids: topicIds }, csrf)
+export const getVocabWeekDetail = (start: string) => getJson<VocabWeek & { words: VocabWord[] }>(`${vocab}/weeks/${encodeURIComponent(start)}`)

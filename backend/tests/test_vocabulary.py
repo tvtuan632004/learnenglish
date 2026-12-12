@@ -201,6 +201,8 @@ def test_learning_flow_through_api(settings, monkeypatch):
     review = client.get("/api/vocabulary/recommendations?kind=review&size=5").json()["items"]
     assert review[0]["id"] == ids[1] and "Bạn đã trả lời sai ở lần kiểm tra trước" in review[0]["reasons"]
     assert client.get("/api/vocabulary/words?status=forgotten").json()["total"] == 1
+    forgotten = client.get("/api/vocabulary/recommendations?kind=review&status=forgotten&size=10").json()["items"]
+    assert [item["id"] for item in forgotten] == [ids[1]]
 
     # Assessment: answers hidden until submit, self-rated flashcards not allowed.
     assert client.post("/api/vocabulary/sessions", json={"kind": "review", "mode": "assessment", "entry_ids": ids, "exercises": ["flashcard"]}, headers=headers).status_code == 422

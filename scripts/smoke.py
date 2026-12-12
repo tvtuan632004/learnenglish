@@ -69,6 +69,7 @@ def main(with_browser: bool, upgrade_package: Path | None = None) -> None:
         subprocess.run([str(PYTHON), "-m", "app.content_cli", "import-demo"], cwd=BACKEND, env=env, check=True, capture_output=True)
         package = ROOT / "content" / "packages" / "english_knowledge_v0_2.json"
         subprocess.run([str(PYTHON), "-m", "app.content_cli", "import-knowledge", "--package", str(package)], cwd=BACKEND, env=env, check=True, capture_output=True)
+        subprocess.run([str(PYTHON), "-m", "app.vocab_import"], cwd=BACKEND, env=env, check=True, capture_output=True)
         if upgrade_package:
             for attempt in range(2):
                 upgrade = subprocess.run(

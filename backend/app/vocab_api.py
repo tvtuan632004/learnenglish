@@ -246,9 +246,16 @@ def recommendations(
     kind: str = Query("recommended", pattern="^(recommended|topic|new|review|mixed|daily|weekly|custom)$"),
     topics: str = Query("", max_length=4000), entries: str = Query("", max_length=20000), exclude: str = Query("", max_length=20000),
     size: int = Query(10, ge=1, le=MAX_SESSION), new_ratio: float = Query(0.5, ge=0, le=1), seed: str = Query("", max_length=40),
+    status: str = Query("all", pattern="^(all|due|forgotten|mistakes|stale|bookmarked|learning|reviewing|mastered)$"),
     identity=Depends(admin_read_identity), db: Session = Depends(db_session),
 ):
     user, now, rule = identity.user.id, clock(), rules()
+    stale = stamp(now - timedelta(days=STALE_DAYS))
+    keep = {"all": lambda row: True, "due": lambda row: row["due"], "forgotten": lambda row: row["last_correct"] == 0,
+            "mistakes": lambda row: (row["incorrect"] or 0) >= 2, "bookmarked": lambda row: row["bookmarked"],
+            "stale": lambda row: row["stage"] is not None and not row["due"] and row["last_studied_at"] <= stale,
+            "learning": lambda row: row["learning_status"] == "learning", "reviewing": lambda row: row["learning_status"] == "reviewing",
+            "mastered": lambda row: row["learning_status"] == "mastered"}[status]
     current = _week(db, user)
     topic_filter = {value for value in topics.split(",") if value}
     excluded = {value for value in exclude.split(",") if value}
@@ -266,7 +273,7 @@ def recommendations(
         raise HTTPException(422, "Choose at least one topic")
     if topic_filter:
         rows = [row for row in rows if row["topics"] & topic_filter]
-    rows = [row for row in rows if row["id"] not in excluded]
+    rows = [row for row in rows if row["id"] not in excluded and keep(row)]
     week_start, today_start = day_start(current["start"]), day_start(local_day(now))
     context = dict(now=now, week_start=week_start, today_start=today_start, preferred=set(current["topic_ids"]) | topic_filter,
                    open_entries=_open_entries(db, user), seed=seed, rule=rule)

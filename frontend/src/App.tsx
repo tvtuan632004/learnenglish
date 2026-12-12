@@ -1,13 +1,16 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactElement } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { ArrowRight, BookOpen, ChevronDown, ChevronRight, Database, Feather, Home, Layers3, Lightbulb, Menu, Moon, Settings2, Shield, Sparkles, Sun, UserRound, X } from 'lucide-react'
 import { getAccount, loadFoundation, type AuthState } from './api'
 import { SectionHeading, type LoadState, type Theme } from './ui'
 import { LoginPage, AccountPage } from './AccountPages'
-import { HomePage, VocabularyPage, WordPage, MyLearning, ContentPage } from './LearningPages'
+import { HomePage, MyLearning, ContentPage } from './LearningPages'
 import { StoragePage } from './StoragePage'
 import { GrammarPage, GrammarLesson } from './GrammarPages'
 import { GrammarNavigation, KnowledgeTopicPage, TipsPage } from './KnowledgePages'
+import { VocabLibraryPage, VocabReviewPage, VocabTopicPage, VocabWeekDetailPage, VocabWeekPage, VocabWordPage, VocabularyHome } from './VocabularyPages'
+import { VocabSessionPage, VocabStudyPage } from './VocabularySession'
+import { VocabPending } from './VocabParts'
 
 const mainLinks = [
   { to: '/', label: 'Home', icon: Home },
@@ -41,7 +44,7 @@ function App() {
   useEffect(() => { document.documentElement.classList.toggle('dark', theme === 'dark'); localStorage.setItem('ew-theme', theme) }, [theme])
   useEffect(() => { setMenuOpen(false) }, [location.pathname])
   useEffect(() => {
-    if (location.pathname === '/grammar' || location.pathname.startsWith('/grammar/')) {
+    if (/^\/(grammar|vocabulary)(\/|$)/.test(location.pathname)) {
       window.scrollTo(0, 0)
     }
   }, [location.pathname])
@@ -50,6 +53,8 @@ function App() {
   if (auth === undefined) return <div className="auth-loading" role="status">Opening your workspace…</div>
   if (auth === null) return <LoginPage onLogin={setAuth} />
   const isAdmin = auth.user.role === 'admin'
+  // The vocabulary catalog is needs_review source data: Admin-only until it is approved, like the knowledge library.
+  const vocab = (page: ReactElement) => isAdmin ? <div className="vocab-page">{page}</div> : <VocabPending />
   return <div className="app-shell antialiased">
     <button className="mobile-menu" aria-label="Open navigation" onClick={() => setMenuOpen(true)}><Menu size={22} /></button>
     {menuOpen && <button className="mobile-scrim" aria-label="Close navigation" onClick={() => setMenuOpen(false)} />}
@@ -67,8 +72,15 @@ function App() {
         <Route path="/grammar/path" element={<GrammarNavigation view="path" isAdmin={isAdmin} />} />
         <Route path="/grammar/topic/:topicId" element={<KnowledgeTopicPage area="grammar" csrf={auth.csrf_token} isAdmin={isAdmin} />} />
         <Route path="/grammar/:lessonId" element={<GrammarLesson csrf={auth.csrf_token} />} />
-        <Route path="/vocabulary" element={<VocabularyPage demo={demo} state={state} retry={reload} />} />
-        <Route path="/vocabulary/word" element={<WordPage demo={demo} state={state} retry={reload} />} />
+        <Route path="/vocabulary" element={vocab(<VocabularyHome />)} />
+        <Route path="/vocabulary/topic/:topicId" element={vocab(<VocabTopicPage csrf={auth.csrf_token} />)} />
+        <Route path="/vocabulary/library" element={vocab(<VocabLibraryPage csrf={auth.csrf_token} />)} />
+        <Route path="/vocabulary/entry/:entryId" element={vocab(<VocabWordPage csrf={auth.csrf_token} />)} />
+        <Route path="/vocabulary/study" element={vocab(<VocabStudyPage csrf={auth.csrf_token} />)} />
+        <Route path="/vocabulary/session/:sessionId" element={vocab(<VocabSessionPage csrf={auth.csrf_token} />)} />
+        <Route path="/vocabulary/review" element={vocab(<VocabReviewPage />)} />
+        <Route path="/vocabulary/week" element={vocab(<VocabWeekPage csrf={auth.csrf_token} />)} />
+        <Route path="/vocabulary/week/:start" element={vocab(<VocabWeekDetailPage />)} />
         <Route path="/tips" element={<TipsPage isAdmin={isAdmin} />} />
         <Route path="/tips/topic/:topicId" element={<KnowledgeTopicPage area="tips" csrf={auth.csrf_token} isAdmin={isAdmin} />} />
         <Route path="/ielts" element={<ComingSoon title="IELTS" description="A focused IELTS space is planned for a later release." />} />
