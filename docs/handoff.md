@@ -4,6 +4,8 @@ Updated: 2026-12-11 (Asia/Bangkok). The active feature's `tasks.md` is the progr
 
 ## Active checkpoint
 
+- Grammar knowledge topic pages now start with a short preview and guide readers through theory, formulas, one example at a time, and one practice question at a time. Practice advances after checking an answer, with no passing threshold or saved learner progress. Edge V0.4 smoke verified the preview, sequence and practice gate. Frontend lint and build passed.
+
 - Grammar category pages now show responsive topic cards using the overview grid. Edge with V0.4 verified 11 word-class cards, search filtering and lesson navigation. Frontend lint and build passed.
 
 - **2026-12-12 · Grammar navigation:** Admin overview shows seven category cards. Each category has its own route, bilingual search and CEFR when available. Existing lesson URLs, aliases and prerequisite ordering remain available. Edge verified V0.4 overview → category → lesson, the separate learning path, and the category/overview at 390 px in dark mode. Backend tests passed (18); frontend lint and build passed. No database changes.
