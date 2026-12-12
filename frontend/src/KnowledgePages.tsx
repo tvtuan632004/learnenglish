@@ -1,6 +1,6 @@
-import { useCallback, useEffect } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, CircleAlert, CircleHelp, ExternalLink } from 'lucide-react'
+import { ArrowLeft, ArrowRight, BookOpen, CircleAlert, CircleHelp, Clock, ExternalLink, GitBranch, Layers3, Network, Shapes, Split } from 'lucide-react'
 import { checkTopicPractice, getKnowledge, getTopic, useLoaded, type KnowledgeDetail, type KnowledgeGroup, type TopicSummary } from './api'
 import { Inline, LoadMessage, PracticeQuestion, Section } from './LessonParts'
 import { SectionHeading } from './ui'
@@ -30,7 +30,87 @@ function contents(topic: TopicSummary): string {
 
 export function KnowledgeLibrary({ area, isAdmin }: { area: Area; isAdmin: boolean }) {
   if (!isAdmin) return <div className="message-panel" role="status"><div><strong>Kho kiến thức đang chờ kiểm duyệt.</strong><p>Nội dung chưa kiểm duyệt chỉ hiển thị cho tài khoản Admin. Learner sẽ thấy sau khi nội dung được duyệt.</p></div></div>
+  if (area === 'grammar') return <GrammarNavigation />
   return <ReviewLibrary area={area} />
+}
+
+const categoryPresentation = {
+  word_classes: [Shapes, 'Nhận biết từ loại và cách chúng hoạt động trong câu.'],
+  foundations: [Layers3, 'Tìm hiểu thành phần câu, mẫu câu và nền tảng động từ.'],
+  tenses: [Clock, 'Diễn đạt thời gian và góc nhìn về hành động.'],
+  comparison: [Split, 'Phân biệt cách dùng của những thì dễ nhầm.'],
+  other_structures: [BookOpen, 'Khám phá các cấu trúc ngữ pháp thường gặp.'],
+  sentence_structures: [Network, 'Tìm hiểu cách tổ chức và biến đổi câu.'],
+  relative_clauses: [GitBranch, 'Nối thông tin bằng mệnh đề quan hệ.'],
+} as const
+
+const categoryUrl = (code: string) => `/grammar/category/${encodeURIComponent(code)}`
+const loadGrammar = () => getKnowledge('grammar')
+const searchKey = (text: string) => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd')
+
+function GrammarCrumb({ category, lesson }: { category?: { code: string; title_vi: string }; lesson?: string }) {
+  return <nav className="kb-crumbs grammar-crumb" aria-label="Đường dẫn Grammar">
+    <Link to="/grammar">Grammar</Link><span aria-hidden="true">›</span>
+    {category && (lesson ? <Link to={categoryUrl(category.code)}>{category.title_vi}</Link> : <span aria-current="page">{category.title_vi}</span>)}
+    {lesson && <><span aria-hidden="true">›</span><span aria-current="page">{lesson}</span></>}
+    {!category && <span aria-current="page">Lộ trình học</span>}
+  </nav>
+}
+
+export function GrammarNavigation({ view = 'overview', isAdmin = true }: { view?: 'overview' | 'category' | 'path'; isAdmin?: boolean }) {
+  if (!isAdmin) return <><Link to="/grammar" className="back-link">← Về Grammar</Link><KnowledgeLibrary area="grammar" isAdmin={false} /></>
+  return <GrammarReview view={view} />
+}
+
+function GrammarReview({ view }: { view: 'overview' | 'category' | 'path' }) {
+  const { categoryCode } = useParams()
+  const [state, retry] = useLoaded(loadGrammar)
+  return <>
+    {view !== 'overview' && <Link to="/grammar" className="back-link">← Về Grammar</Link>}
+    <LoadMessage state={state} retry={retry} missing="Không tìm thấy kho kiến thức." />
+    {state.kind === 'ready' && (() => {
+      const { groups, learning_path: path } = state.data
+      if (view === 'category') {
+        const group = groups.find(group => group.code === categoryCode)
+        return group ? <GrammarCategory key={group.id} group={group} /> : <p role="status">Không tìm thấy nhóm kiến thức.</p>
+      }
+      if (view === 'path') return <>
+        <GrammarCrumb />
+        <SectionHeading eyebrow="GRAMMAR" title="Lộ trình theo bài tiên quyết" detail="Các chủ điểm có liên kết tiên quyết được xếp theo thứ tự học." />
+        {path.length ? <ol className="kb-path list-decimal pl-6">{path.map(topic => <li key={topic.id}><TopicRow topic={topic} area="grammar" /></li>)}</ol> : <p>Chưa có lộ trình tiên quyết.</p>}
+      </>
+      return <>
+        <div className="kb-summary"><ReviewLabel /><span>{state.data.total} chủ điểm trong {groups.length} nhóm</span></div>
+        <div className="grammar-card-grid">{groups.map(group => {
+          const [Icon, description] = categoryPresentation[group.code as keyof typeof categoryPresentation] ?? [BookOpen, 'Khám phá các chủ điểm trong nhóm này.']
+          return <Link key={group.id} to={categoryUrl(group.code)} className="grammar-category-card">
+            <Icon size={22} aria-hidden="true" />
+            <h2>{group.title_vi}</h2>
+            <span lang="en">{group.title_en}</span>
+            <p>{description}</p>
+            <strong>{group.topics.length} chủ điểm <ArrowRight size={16} aria-hidden="true" /></strong>
+          </Link>
+        })}</div>
+        {path.length > 0 && <section className="grammar-path-entry"><Link className="outline-button" to="/grammar/path"><GitBranch size={17} /> Lộ trình theo bài tiên quyết <ArrowRight size={16} /></Link></section>}
+      </>
+    })()}
+  </>
+}
+
+function GrammarCategory({ group }: { group: KnowledgeGroup }) {
+  const [query, setQuery] = useState('')
+  const terms = searchKey(query).trim().split(/\s+/).filter(Boolean)
+  const matches = group.topics.filter(topic => terms.every(term => searchKey(`${topic.id} ${topic.title_vi} ${topic.title_en} ${topic.cefr ?? ''}`).includes(term)))
+  return <>
+    <GrammarCrumb category={group} />
+    <SectionHeading eyebrow={group.title_en} title={group.title_vi} />
+    <label className="grammar-search"><span>Tìm chủ điểm trong nhóm</span>
+      <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Tên tiếng Việt, tiếng Anh hoặc mã" />
+    </label>
+    <div className="kb-summary"><ReviewLabel /><span role="status">{terms.length ? `${matches.length} / ${group.topics.length}` : group.topics.length} chủ điểm</span></div>
+    {matches.length ? <div className="kb-list">{matches.map(topic => <TopicRow key={topic.id} topic={topic} area="grammar" />)}</div>
+      : <p>{terms.length ? 'Không có chủ điểm khớp với tìm kiếm.' : 'Nhóm này chưa có chủ điểm.'}</p>}
+  </>
 }
 
 function ReviewLibrary({ area }: { area: Area }) {
@@ -42,9 +122,6 @@ function ReviewLibrary({ area }: { area: Area }) {
       ? <div className="message-panel"><div><strong>Chưa có kho kiến thức.</strong><p>Import gói kiến thức bằng lệnh <code>app.content_cli import-knowledge</code>.</p></div></div>
       : <>
         <div className="kb-summary"><ReviewLabel /><span>{state.data.total} chủ điểm trong {state.data.groups.length} nhóm</span></div>
-        {state.data.learning_path.length > 0 && <details className="kb-path mb-6" open><summary>Lộ trình theo bài tiên quyết</summary>
-          <ol className="list-decimal pl-6">{state.data.learning_path.map(topic => <li key={topic.id}><TopicRow topic={topic} area="grammar" /></li>)}</ol>
-        </details>}
         <nav className="kb-group-nav" aria-label="Nhóm kiến thức">{state.data.groups.map((group, index) => <a key={group.id} href={`#group-${group.code}`}>{String(index + 1).padStart(2, '0')} · {group.title_vi}</a>)}</nav>
         {state.data.groups.map((group, index) => <GroupSection key={group.id} group={group} index={index} area={area} />)}
         <div className="quiet-note"><CircleHelp size={18} /><p>Thứ tự nhóm là đề xuất từ cơ bản đến nâng cao, chưa phải lộ trình hay mức CEFR chính thức. Toàn bộ nội dung đang ở trạng thái <em>needs_review</em>: chưa được kiểm định độc lập.</p></div>
@@ -68,7 +145,7 @@ function TopicRow({ topic, area }: { topic: TopicSummary; area: Area }) {
   return <Link to={`/${area}/topic/${topic.id}`} className="kb-row">
     <span className="kb-id">{topic.id}</span>
     <span className="kb-title"><strong>{topic.title_en}</strong><em>{topic.title_vi}</em></span>
-    <span className="kb-meta">{contents(topic) && <small>{contents(topic)}</small>}{gaps.length > 0 && <small className="kb-gap">Cần bổ sung: {gaps.join(', ')}</small>}</span>
+    <span className="kb-meta">{area === 'grammar' && topic.cefr && <small>CEFR {topic.cefr}</small>}{area === 'grammar' ? <small>{topic.formulas} công thức · {topic.examples} ví dụ · {topic.exercises} bài tập{topic.children > 0 && ` · ${topic.children} mục con`}</small> : contents(topic) && <small>{contents(topic)}</small>}{gaps.length > 0 && <small className="kb-gap">Cần bổ sung: {gaps.join(', ')}</small>}</span>
     <ArrowRight size={16} />
   </Link>
 }
@@ -90,7 +167,7 @@ function TopicDetail({ area, csrf }: { area: Area; csrf: string }) {
   const back = `/${topic?.category.area ?? area}`
   return <><Link to={back} className="back-link">← Back to {area === 'grammar' ? 'Grammar' : 'Tips & Tricks'}</Link>
     <LoadMessage state={state} retry={retry} missing="Không tìm thấy chủ điểm." back={back} />
-    {topic && <TopicArticle topic={topic} csrf={csrf} />}
+    {topic && <>{topic.category.area === 'grammar' && <GrammarCrumb category={topic.category} lesson={topic.title_vi} />}<TopicArticle topic={topic} csrf={csrf} /></>}
   </>
 }
 
@@ -108,7 +185,7 @@ function TopicArticle({ topic, csrf }: { topic: KnowledgeDetail; csrf: string })
     <h1>{topic.title_en}</h1>
     <p className="lesson-vi-title">{topic.title_vi}</p>
     <p className="kb-crumbs">
-      <Link to={`/${area}#group-${topic.category.code}`}>{topic.category.title_vi}</Link>
+      {area === 'tips' && <Link to={`/${area}#group-${topic.category.code}`}>{topic.category.title_vi}</Link>}
       {topic.parent && <> › <Link to={link(topic.parent)}>{topic.parent.title_en} · {topic.parent.title_vi}</Link></>}
       <span className="kb-origin">{origins[topic.origin] ?? topic.origin}</span>
       {topic.aliases.length > 0 && <span className="kb-origin">Mã cũ: {topic.aliases.join(', ')}</span>}

@@ -7,7 +7,7 @@ import { LoginPage, AccountPage } from './AccountPages'
 import { HomePage, VocabularyPage, WordPage, MyLearning, ContentPage } from './LearningPages'
 import { StoragePage } from './StoragePage'
 import { GrammarPage, GrammarLesson } from './GrammarPages'
-import { KnowledgeTopicPage, TipsPage } from './KnowledgePages'
+import { GrammarNavigation, KnowledgeTopicPage, TipsPage } from './KnowledgePages'
 
 const mainLinks = [
   { to: '/', label: 'Home', icon: Home },
@@ -40,6 +40,11 @@ function App() {
   useEffect(() => { getAccount().then(setAuth).catch(() => setAuth(null)) }, [])
   useEffect(() => { document.documentElement.classList.toggle('dark', theme === 'dark'); localStorage.setItem('ew-theme', theme) }, [theme])
   useEffect(() => { setMenuOpen(false) }, [location.pathname])
+  useEffect(() => {
+    if (location.pathname === '/grammar' || location.pathname.startsWith('/grammar/')) {
+      window.scrollTo(0, 0)
+    }
+  }, [location.pathname])
 
   const demo = state.kind === 'ready' ? state.demo : null
   if (auth === undefined) return <div className="auth-loading" role="status">Opening your workspace…</div>
@@ -57,6 +62,9 @@ function App() {
       <div className="page-content"><Routes>
         <Route path="/" element={<HomePage state={state} demo={demo} retry={reload} />} />
         <Route path="/grammar" element={<GrammarPage isAdmin={isAdmin} />} />
+        <Route path="/grammar/demo" element={<GrammarPage isAdmin={isAdmin} demoOnly />} />
+        <Route path="/grammar/category/:categoryCode" element={<GrammarNavigation view="category" isAdmin={isAdmin} />} />
+        <Route path="/grammar/path" element={<GrammarNavigation view="path" isAdmin={isAdmin} />} />
         <Route path="/grammar/topic/:topicId" element={<KnowledgeTopicPage area="grammar" csrf={auth.csrf_token} isAdmin={isAdmin} />} />
         <Route path="/grammar/:lessonId" element={<GrammarLesson csrf={auth.csrf_token} />} />
         <Route path="/vocabulary" element={<VocabularyPage demo={demo} state={state} retry={reload} />} />

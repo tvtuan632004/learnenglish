@@ -25,7 +25,7 @@ export type Lesson = LessonSummary & {
   prerequisite: { id: string; title: string } | null; next: { id: string; title: string } | null
   examples: Example[]; questions: Question[]; tips: { id: string; title: string; body: string }[]
 }
-export type TopicSummary = { id: string; title_en: string; title_vi: string; origin: string; has_content: boolean; formulas: number; examples: number; exercises: number; children: number; parent_id: string | null }
+export type TopicSummary = { id: string; title_en: string; title_vi: string; origin: string; has_content: boolean; cefr?: string | null; formulas: number; examples: number; exercises: number; children: number; parent_id: string | null }
 export type KnowledgeGroup = { id: string; code: string; title_en: string; title_vi: string; topics: TopicSummary[] }
 export type KnowledgeDetail = Omit<TopicSummary, 'formulas' | 'examples'> & {
   status: string; content_vi: string; resolved_from: string | null; aliases: string[]

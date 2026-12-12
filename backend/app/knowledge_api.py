@@ -39,7 +39,9 @@ def _summaries(db: Session) -> tuple[dict[str, dict], list[ContentLink]]:
             counts[link.source_id]["parent_id"] = link.target_id
             counts[link.target_id]["children"] += 1
     summaries = {topic_id: {"id": topic_id, "title_en": topic["title_en"], "title_vi": topic["title_vi"], "origin": topic["origin"],
-                            "has_content": bool(topic["content_vi"]), **counts[topic_id]} for topic_id, topic in topics.items()}
+                            "has_content": bool(topic["content_vi"]),
+                            **({"cefr": topic["cefr"]} if topic.get("cefr") else {}),
+                            **counts[topic_id]} for topic_id, topic in topics.items()}
     return summaries, links
 
 

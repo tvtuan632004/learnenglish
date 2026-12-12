@@ -6,12 +6,17 @@ import { Inline, LoadMessage, PracticeQuestion, Section } from './LessonParts'
 import { KnowledgeLibrary } from './KnowledgePages'
 import { DemoLabel, SectionHeading } from './ui'
 
-export function GrammarPage({ isAdmin }: { isAdmin: boolean }) {
-  const [state, retry] = useLoaded(getLessons)
-  return <><SectionHeading eyebrow="THE LIBRARY · THƯ VIỆN" title="Grammar, made clearer." detail="Kho kiến thức ngữ pháp theo nhóm từ cơ bản đến nâng cao: lý thuyết tiếng Việt, công thức, ví dụ song ngữ và bài luyện tập khi đã có dữ liệu." />
-    <div className="content-heading"><span>Kho kiến thức ngữ pháp</span></div>
+export function GrammarPage({ isAdmin, demoOnly = false }: { isAdmin: boolean; demoOnly?: boolean }) {
+  if (demoOnly) return <><Link to="/grammar" className="back-link">← Về Grammar</Link><DemoGrammarLibrary /></>
+  return <><SectionHeading eyebrow="THE LIBRARY · THƯ VIỆN" title="Grammar, made clearer." detail="Chọn một nhóm để khám phá các chủ điểm ngữ pháp." />
     <KnowledgeLibrary area="grammar" isAdmin={isAdmin} />
-    <div className="content-heading kb-heading"><span>Bài học mẫu đầy đủ</span><DemoLabel /></div>
+    {isAdmin ? <Link to="/grammar/demo" className="inline-link">Bài học mẫu <ArrowRight size={16} /></Link> : <DemoGrammarLibrary />}
+  </>
+}
+
+function DemoGrammarLibrary() {
+  const [state, retry] = useLoaded(getLessons)
+  return <><div className="content-heading kb-heading"><span>Bài học mẫu đầy đủ</span><DemoLabel /></div>
     <LoadMessage state={state} retry={retry} missing="Không tìm thấy thư viện." />
     {state.kind === 'ready' && (state.data.length === 0
       ? <div className="message-panel"><div><strong>Chưa có bài học.</strong><p>Chạy lệnh import dữ liệu demo để thêm bài vào cơ sở dữ liệu.</p></div></div>
